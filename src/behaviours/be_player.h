@@ -37,10 +37,38 @@ private:
   // in this behaviour.
   csStringID id_pckeyinput_forward1;
   csStringID id_pckeyinput_forward0;
+  csStringID id_pckeyinput_backward1;
+  csStringID id_pckeyinput_backward0;
+  csStringID id_pckeyinput_rotateleft1;
+  csStringID id_pckeyinput_rotateleft0;
+  csStringID id_pckeyinput_rotateright1;
+  csStringID id_pckeyinput_rotateright0;
+  csStringID id_pckeyinput_strafeleft1;
+  csStringID id_pckeyinput_strafeleft0;
+  csStringID id_pckeyinput_straferight1;
+  csStringID id_pckeyinput_straferight0;
+  csStringID id_pckeyinput_jump1;
+  csStringID id_pckeyinput_jump0;
+  csStringID id_pckeyinput_run1;
+  csStringID id_pckeyinput_run0;
+  csStringID id_pckeyinput_cammode1;
 
   csRef<iPcLinearMovement> pclinmove;
 
   iPcLinearMovement* GetLinMove ();
+
+  // State we keep for movement.
+  bool forward;
+  bool backward;
+  bool straferight;
+  bool strafeleft;
+  bool rotateright;
+  bool rotateleft;
+  bool autorun;
+  bool running;
+
+  // Handle movement.
+  void HandleMovement (bool jump);
 
 public:
   // Constructor.

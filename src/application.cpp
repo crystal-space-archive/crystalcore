@@ -119,6 +119,14 @@ bool CrystalCore::CreatePlayer (const char* playername)
   csRef<iPcCommandInput> pcinput = CEL_QUERY_PROPCLASS_ENT (player,
   	iPcCommandInput);
   pcinput->Bind ("up", "forward");
+  pcinput->Bind ("down", "backward");
+  pcinput->Bind ("left", "rotateleft");
+  pcinput->Bind ("right", "rotateright");
+  pcinput->Bind ("a", "strafeleft");
+  pcinput->Bind ("d", "straferight");
+  pcinput->Bind ("shift", "run");
+  pcinput->Bind ("m", "cammode");
+  pcinput->Bind (" ", "jump");
 
   return true;
 }
