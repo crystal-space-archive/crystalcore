@@ -15,4 +15,4 @@ Anders Stenberg (andersstenberg@telia.com): shaders, textures, and materials
 Xotic (Snowboard20_86@hotmail.com): models
 (infinity@infinityanalog.com): models, effects
 Indrek42 (indrek@mare.ee): sausages
-
+Joseph Connolly (JosephMConnolly@eircom.net): ugly creatures
