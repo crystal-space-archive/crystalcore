@@ -61,18 +61,21 @@ MSVCGEN_BUILD_TEMP ?= [ ConcatDirs $(MSVCGEN_BUILD_ROOT) msvcgen ] ;
 ##   configure script, which the Jamfiles reference via the ExternalLibs rule.
 ##   Such fallbacks consist of variables named TAG.CFLAGS, TAG.LFLAGS, and
 ##   TAG.LIBS, where TAG represents the library's identifier exported by the
-##   configure script.  For instance, to provide MSVC-specific fallback values
-##   for the FreeType2 library, which the configure script might identify as
-##   FT2, you can define variables named FT2.CFLAGS, FT2.LFLAGS, and FT2.LIBS.
-##   The msvcgen process will consult these variables when it encounters
-##   invocations of the ExternalLibs rule, and apply the overrides to the
-##   generated project files.  If yours is a multi-platform project which
-##   conditionally defines Application, Plugin, and Library targets based upon
-##   the platform, then you should also define whatever additional variables or
-##   properties are needed to ensure that your project's Jamfiles invoke the
-##   Application, Plugin, and Library rules for modules suitable for Windows,
-##   and that they do not invoke those rules for modules specific to other
-##   platforms.
+##   configure script.  Because project generation allows for finer-grained
+##   control, you can also optionally set the variables TAG.DEFINES,
+##   TAG.INCDIRS, and TAG.LIBDIRS.  TAG.DEFINES is a set of tokens of the form
+##   "key" or "key=value".  For instance, to provide MSVC-specific fallback
+##   values for the FreeType2 library, which the configure script might
+##   identify as FT2, you can define variables named FT2.CFLAGS, FT2.LFLAGS,
+##   FT2.LIBS, FT2.DEFINES, FT2.INCDIRS, and FT2.LIBDIRS.  The msvcgen process
+##   will consult these variables when it encounters invocations of the
+##   ExternalLibs rule, and apply the overrides to the generated project files.
+##   If yours is a multi-platform project which conditionally defines
+##   Application, Plugin, and Library targets based upon the platform, then you
+##   should also define whatever additional variables or properties are needed
+##   to ensure that your project's Jamfiles invoke the Application, Plugin, and
+##   Library rules for modules suitable for Windows, and that they do not
+##   invoke those rules for modules specific to other platforms.
 rule MsvcGenConfig { MsvcGenConfig1 $(1) : $(2) ; }
 rule MsvcGenConfig1 { }
 
@@ -179,6 +182,20 @@ rule MsvcCFlags1 { }
 ##   then 'lflags' is used for release and debug.
 rule MsvcLFlags { MsvcLFlags1 $(1) : $(2) : $(3) ; }
 rule MsvcLFlags1 { }
+
+## MsvcGenName target : name
+##   Assign an MSVC project name to 'target'.  Normally, the project name is
+##   'target' with a prefix of "app", "grp", "lib", "plg", or "wks", depending
+##   upon the target's type.  The MsvcGenName rule allows you to override the
+##   default name.  This rule must be invoked prior to the Application,
+##   Library, Plugin, or MsvcGenWorkspace rule for 'target' in order for 'name'
+##   to be accepted.  As an alternative to invoking this rule, if you wish to
+##   change the default prefixes used by all targets you can use the MsvcConfig
+##   rule to set the MSVC.PREFIX.appcon, MSVC.PREFIX.appgui, MSVC.PREFIX.group,
+##   MSVC.PREFIX.library, MSVC.PREFIX.plugin, and MSVC.PREFIX.workspace
+##   variables to whatever values you like.
+rule MsvcGenName { MsvcGenName1 $(1) : $(2) ; }
+rule MsvcGenName1 { }
 
 #------------------------------------------------------------------------------
 # Private utility rules. Common to all phases.
@@ -371,7 +388,7 @@ if ! $(TTREE)
   TT2LIB ?= [ ConcatDirs $(TOP) mk perl5 lib ] ;
 }
 PERL ?= perl ;
-RUN_TTREE ?= $(PERL) -I$(TT2LIB) $(TTREE) ;
+RUN_TTREE ?= $(PERL) -I$(TT2LIB) "\"$(TTREE)\"" ;
 
 # Implementation note: The --strip-root directives are order-sensitive when the
 # build directory is the same as the source directory, in which case TOP is "."
@@ -464,6 +481,13 @@ MSVC.CFLAGS_DEBUG.library ?= ;
 MSVC.DEFINES.library ?= ;
 MSVC.DEFINES_DEBUG.library ?= ;
 
+MSVC.PREFIX.appgui    ?= app ;
+MSVC.PREFIX.appcon    ?= app ;
+MSVC.PREFIX.plugin    ?= plg ;
+MSVC.PREFIX.library   ?= lib ;
+MSVC.PREFIX.group     ?= grp ;
+MSVC.PREFIX.workspace ?= wks ;
+
 SetProperty build : projgen : msvc ;
 SetProperty build : projgen_version : $(MSVC_VERSION) ;
 
@@ -473,6 +497,16 @@ rule MsvcRmTemps
   {
     RmTemps $(<) : $(>) ;
   }
+}
+
+# MsvcAddPrefix name : type
+rule MsvcAddPrefix
+{
+  local name = $(1) ;
+  local type = $(2) ;
+  local prefix = $(MSVC.PREFIX.$(type)) ;
+  if $(prefix) { name = "$(prefix)$(name)" ; }
+  return $(name) ;
 }
 
 #----------------------------------------------------------------------------
@@ -499,9 +533,10 @@ rule MsvcGenWorkspace1
   local name = $(1) ;
   local accepts = $(2) ;
   local rejects = $(3) ;
-  local wksname = "wks$(name)" ;
   local builddir = [ msvcgen_build_dir $(MSVC_VERSION) ] ;
   local workdir = [ msvcgen_work_dir $(MSVC_VERSION) ] ;
+  local wksname = $(MSVC.NAME_OVERRIDE.$(name)) ;
+  if ! $(wksname) { wksname = [ MsvcAddPrefix $(name) : workspace ] ; }
 
   MSVC.WORKSPACES += $(name) ;
 
@@ -566,6 +601,13 @@ rule MsvcGenTemplateDir1
   MSVCGEN_TEMPLATEDIR = [ Property msvcgen : templatedir ] ;
 }
 
+## MsvcGenName target : name
+##   (See documentation above.)
+rule MsvcGenName1
+{
+  MSVC.NAME_OVERRIDE.$(<) = $(>) ;
+}
+
 ## MsvcProject target : type : target-with-ext : sources
 ##   Create a project file for 'target', which is the project's raw name.
 ##   'sources' is a list of files comprising the target.
@@ -580,22 +622,8 @@ rule MsvcProject
   local builddir = [ msvcgen_build_dir $(MSVC_VERSION) ] ;
   local workdir = [ msvcgen_work_dir $(MSVC_VERSION) ] ;
 
-  local msvcname ;
-  switch $(type)
-  {
-    case appgui :
-      msvcname = app$(rawname) ;
-    case appcon :
-      msvcname = app$(rawname) ;
-    case plugin :
-      msvcname = plg$(rawname) ;
-    case library :
-      msvcname = lib$(rawname) ;
-    case group :
-      msvcname = grp$(rawname) ;
-    case * :
-      exit "Unknown msvc projecttype: $(type) specified!" ;
-  }
+  local msvcname = $(MSVC.NAME_OVERRIDE.$(rawname)) ;
+  if ! $(msvcname) { msvcname = [ MsvcAddPrefix $(rawname) : $(type) ] ; }
   $(rawname)_MSVCNAME = $(msvcname) ;
       
   local respdir = $(workdir) ;
@@ -641,7 +669,7 @@ rule MsvcProject
   local i ;
   for i in $(sources)
   {
-    if [ IsElem $(i:S) : .h .hpp .H .c .cc .cpp .C .m .mm .M ]
+    if [ IsElem $(i:S) : .h .hpp .hxx .H .c .cc .cpp .cxx .C .m .mm .M ]
     {
       ResponseFile $(respfile) : "file|$(i:R=$(SEARCH_SOURCE))" : notfile :
 	$(respdir) ;
@@ -878,22 +906,40 @@ rule MsvcClassifyMode
   return $(c) ;
 }
 
+# _MsvcRespEmit target : items : tag [ : mode [ : options ]]
+#   Emit `items' to the response file for `target' using the response file tag
+#   `tag'. `mode' is either "release", "debug", or empty, in which case it
+#   applies to release and debug modes. If options contains "ignoremode", then
+#   `mode' is not consulted.
+rule _MsvcRespEmit
+{
+  local target = $(1) ;
+  local items = $(2) ;
+  local tag = $(3) ;
+  local mode = $(4) ;
+  local options = $(5) ;
+  local modes = "" ;
+
+  CheckOptions ignoremode : $(options) : $(target) ;
+  if ! [ IsElem ignoremode ] { modes = [ MsvcClassifyMode $(mode) ] ; }
+
+  local item ;
+  for item in $(items)
+  {
+    local m ;
+    for m in $(modes)
+    {
+      ResponseFile $($(target)_PRJ_RESPFILE) : "$(tag)$(m)|$(item)" :
+	notfile : $($(target)_PRJ_RESPDIR) ;
+    }
+  }
+}
+
 # MsvcExternalLibrary target [ : libs [ : mode ]]
 #   (See documentation above.)
 rule MsvcExternalLibrary1
 {
-  local target = $(1) ;
-  local libs = $(2) ;
-  local mode = $(3) ;
-  if $(libs)
-  {
-    local m ;
-    for m in [ MsvcClassifyMode $(mode) ]
-    {
-      ResponseFile $($(target)_PRJ_RESPFILE) : "library$(m)|$(libs)" :
-	notfile : $($(target)_PRJ_RESPDIR) ;
-    }
-  }
+  _MsvcRespEmit $(1) : $(2) : library : $(3) ;
 }
 
 # MsvcDefine target [ : key [ : value [ : mode ]]]
@@ -915,49 +961,64 @@ rule MsvcDefine1
     {
       def = $(key) ;
     }
-
-    local m ;
-    for m in [ MsvcClassifyMode $(mode) ]
-    {
-      ResponseFile $($(target)_PRJ_RESPFILE) : "define$(m)|$(def)" :
-	notfile : $($(target)_PRJ_RESPDIR) ;
-    }
+    _MsvcRespEmit $(target) : $(def) : define : $(mode) ;
   }
+}
+
+# _MsvcDefine target : tuples [ : mode ]
+#   Similar to MsvcDefine, but works with a list of `key=value' tuples. Also
+#   understands `key' with no value.
+rule _MsvcDefine
+{
+  _MsvcRespEmit $(1) : $(2) : define : $(3) ;
 }
 
 # MsvcCFLags target [ : cflags [ : mode ]]
 #   (See documentation above.)
 rule MsvcCFlags1
 {
-  local target = $(1) ;
-  local flags = $(2) ;
-  local mode = $(3) ;
-  if $(flags)
-  {
-    local m ;
-    for m in [ MsvcClassifyMode $(mode) ]
-    {
-      ResponseFile $($(target)_PRJ_RESPFILE) : "cflags$(m)|$(flags)" :
-	notfile : $($(target)_PRJ_RESPDIR) ;
-    }
-  }
+  _MsvcRespEmit $(1) : $(2) : cflags : $(3) ;
 }
 
 # MsvcLFlags target [ : lflags [ : mode ]]
 #   (See documentation above.)
 rule MsvcLFlags1
 {
+  _MsvcRespEmit $(1) : $(2) : lflags : $(3) ;
+}
+
+# _MsvcIncDirs target : incdirs [ : mode ]
+#   Helper for ExternalLibs which processes the contents of TAG.INCDIRS for
+#   an external library.
+rule _MsvcIncDirs
+{
+  _MsvcRespEmit $(1) : $(2) : include : : ignoremode ;
+}
+
+# _MsvcLibDirs target : libdirs [ : mode ]
+#   Helper for ExternalLibs which processes the contents of TAG.LIBDIRS for
+#   an external library.
+rule _MsvcLibDirs
+{
+  _MsvcRespEmit $(1) : $(2) : libdir : : ignoremode ;
+}
+
+# _ExternalLibsHelperMsvc target : libtag : subrule : attribute
+rule _ExternalLibsHelperMsvc
+{
   local target = $(1) ;
-  local flags = $(2) ;
-  local mode = $(3) ;
-  if $(flags)
+  local lib = $(2) ;
+  local rulename = $(3) ;
+  local attrib = $(4) ;
+
+  if $($(lib).$(attrib).DEBUG)
   {
-    local m ;
-    for m in [ MsvcClassifyMode $(mode) ]
-    {
-      ResponseFile $($(target)_PRJ_RESPFILE) : "lflags$(m)|$(flags)" :
-	notfile : $($(target)_PRJ_RESPDIR) ;
-    }
+    $(rulename) $(target) : $($(lib).$(attrib)) : release ;
+    $(rulename) $(target) : $($(lib).$(attrib).DEBUG) : debug ;
+  }
+  else
+  {
+    $(rulename) $(target) : $($(lib).$(attrib)) ;
   }
 }
 
@@ -966,33 +1027,12 @@ rule ExternalLibs
   local i ;
   for i in $(>)
   {
-    if $($(i).CFLAGS.DEBUG)
-    {
-      MsvcCFlags $(<) : $($(i).CFLAGS) : release ;
-      MsvcCFlags $(<) : $($(i).CFLAGS.DEBUG) : debug ;
-    }
-    else
-    {
-      MsvcCFlags $(<) : $($(i).CFLAGS) ;
-    }
-    if $($(i).LFLAGS.DEBUG)
-    {
-      MsvcLFlags $(<) : $($(i).LFLAGS) : release ;
-      MsvcLFlags $(<) : $($(i).LFLAGS.DEBUG) : debug ;
-    }
-    else
-    {
-      MsvcLFlags $(<) : $($(i).LFLAGS) ;
-    }
-    if $($(i).LIBS.DEBUG)
-    {
-      MsvcExternalLibrary $(<) : $($(i).LIBS) : release ;
-      MsvcExternalLibrary $(<) : $($(i).LIBS.DEBUG) : debug ;
-    }
-    else
-    {
-      MsvcExternalLibrary $(<) : $($(i).LIBS) ;
-    }
+    _ExternalLibsHelperMsvc $(<) : $(i) : MsvcCFlags : CFLAGS ;
+    _ExternalLibsHelperMsvc $(<) : $(i) : MsvcLFlags : LFLAGS ;
+    _ExternalLibsHelperMsvc $(<) : $(i) : MsvcExternalLibrary : LIBS ;
+    _ExternalLibsHelperMsvc $(<) : $(i) : _MsvcDefine  : DEFINES ;
+    _ExternalLibsHelperMsvc $(<) : $(i) : _MsvcIncDirs : INCDIRS ;
+    _ExternalLibsHelperMsvc $(<) : $(i) : _MsvcLibDirs : LIBDIRS ;
     
     if $($(<)_TYPE) = library
     {

@@ -29,10 +29,10 @@
 				StringPooling="TRUE"
 				EnableFunctionLevelLinking="TRUE"
 				RuntimeLibrary="2"
-				PreprocessorDefinitions="NDEBUG;_WINDOWS;WIN32;CS_WIN32_CSCONFIG;__CRYSTAL_SPACE__"
+				PreprocessorDefinitions="NDEBUG;_WINDOWS;USE_CEL;WIN32;CS_WIN32_CSCONFIG;__CRYSTAL_SPACE__"
 				OptimizeForProcessor="1"
-				AdditionalOptions="/D &quot;CS_USE_NEW_RENDERER&quot; /D &quot;USE_CEL&quot;"
-				AdditionalIncludeDirectories=".;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..;..\..\src;..\..\src\behaviours"
+				AdditionalOptions=""
+				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel"
 				PrecompiledHeaderFile="..\..\out\release\build\appcrystalcore\appcrystalcore.pch"
 				AssemblerListingLocation="..\..\out\release\build\appcrystalcore\"
 				ObjectFile="..\..\out\release\build\appcrystalcore\"
@@ -53,7 +53,7 @@
 				AdditionalDependencies="libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib libceltool.lib"
 				IgnoreImportLibrary="TRUE"
 				SuppressStartupBanner="TRUE"
-				AdditionalLibraryDirectories=""
+				AdditionalLibraryDirectories="..\..\..\CS\out\release\libs;..\..\..\CS\libs\csutil\win32;$(CRYSTAL)\out\release\libs;$(CRYSTAL)\libs;$(CRYSTAL)\libs\csutil\win32;..\..\..\CS\out\debug\libs;$(CRYSTAL)\out\debug\libs;..\..\..\cel\out\release\libs;$(CEL)\out\release\libs;$(CEL)\libs;..\..\..\cel\out\debug\libs;$(CEL)\out\debug\libs"
 				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMT,LIBCMTD"
 				ProgramDatabaseFile="..\..\out\release\build\appcrystalcore\appcrystalcore.pdb"
 				TargetMachine="1"/>
@@ -62,7 +62,7 @@
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCMIDLTool"
-				PreprocessorDefinitions="NDEBUG;_WINDOWS"
+				PreprocessorDefinitions="NDEBUG;_WINDOWS;USE_CEL"
 				MkTypLibCompatible="TRUE"
 				SuppressStartupBanner="TRUE"
 				TargetEnvironment="1"
@@ -76,8 +76,8 @@
 				Name="VCPreLinkEventTool"/>
 			<Tool
 				Name="VCResourceCompilerTool"
-				PreprocessorDefinitions="NDEBUG;_WINDOWS"
-				AdditionalIncludeDirectories=".;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..;..\..\src;..\..\src\behaviours"
+				PreprocessorDefinitions="NDEBUG;_WINDOWS;USE_CEL"
+				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel"
 				Culture="1033"/>
 			<Tool
 				Name="VCWebServiceProxyGeneratorTool"/>
@@ -100,10 +100,10 @@
 				DebugInformationFormat="4"
 				RuntimeTypeInfo="TRUE"
 				RuntimeLibrary="3"
-				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;WIN32;CS_WIN32_CSCONFIG;__CRYSTAL_SPACE__"
+				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;USE_CEL;WIN32;CS_WIN32_CSCONFIG;__CRYSTAL_SPACE__"
 				OptimizeForProcessor="1"
-				AdditionalOptions="/D &quot;CS_USE_NEW_RENDERER&quot; /D &quot;USE_CEL&quot;"
-				AdditionalIncludeDirectories=".;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..;..\..\src;..\..\src\behaviours"
+				AdditionalOptions=""
+				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel"
 				PrecompiledHeaderFile="..\..\out\debug\build\appcrystalcore\appcrystalcore.pch"
 				AssemblerListingLocation="..\..\out\debug\build\appcrystalcore\"
 				ObjectFile="..\..\out\debug\build\appcrystalcore\"
@@ -124,7 +124,7 @@
 				AdditionalDependencies="libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib libceltool_d.lib"
 				IgnoreImportLibrary="TRUE"
 				SuppressStartupBanner="TRUE"
-				AdditionalLibraryDirectories=""
+				AdditionalLibraryDirectories="..\..\..\CS\out\release\libs;..\..\..\CS\libs\csutil\win32;$(CRYSTAL)\out\release\libs;$(CRYSTAL)\libs;$(CRYSTAL)\libs\csutil\win32;..\..\..\CS\out\debug\libs;$(CRYSTAL)\out\debug\libs;..\..\..\cel\out\release\libs;$(CEL)\out\release\libs;$(CEL)\libs;..\..\..\cel\out\debug\libs;$(CEL)\out\debug\libs"
 				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMT,LIBCMTD"
 				ProgramDatabaseFile="..\..\out\debug\build\appcrystalcore\appcrystalcore.pdb"
 				TargetMachine="1"/>
@@ -133,7 +133,7 @@
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCMIDLTool"
-				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS"
+				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;USE_CEL"
 				MkTypLibCompatible="TRUE"
 				SuppressStartupBanner="TRUE"
 				TargetEnvironment="1"
@@ -147,8 +147,8 @@
 				Name="VCPreLinkEventTool"/>
 			<Tool
 				Name="VCResourceCompilerTool"
-				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS"
-				AdditionalIncludeDirectories=".;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..;..\..\src;..\..\src\behaviours"
+				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;USE_CEL"
+				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel"
 				Culture="1033"/>
 			<Tool
 				Name="VCWebServiceProxyGeneratorTool"/>

@@ -10,11 +10,11 @@ AC_PREREQ([2.54])
 AC_INIT(
     [crystalcore],
     [0.0],
-    [Jorrit.Tyberghein@uz.kuleuven.ac.be])
+    [jorrit.tyberghein@gmail.com])
 CS_PACKAGEINFO(
     [Crystal Core: FPS Demo Game for Crystal Space],
     [(C)2004 Jorrit Tyberghein and others],
-    [http://crystal.sf.net])
+    [http://www.crystalspace3d.org/])
 AC_CONFIG_SRCDIR([mk/jam/build.jam])
 AC_CONFIG_AUX_DIR([mk/autoconf])
 AC_CANONICAL_HOST
@@ -75,7 +75,7 @@ AS_IF([test $with_cs != no],
 [CS_PATH_CRYSTAL_JAM([0.99], [],
   [AC_MSG_ERROR([
 *** Crystal Space could not be found. The latest version is always available
-*** from http://crystal.sourceforge.net/
+*** from http://www.crystalspace3d.org/
 *** Also, be sure that you have either installed Crystal Space or set the
 *** CRYSTAL environment variable properly.
 ])], [cstool csgfx csgeom csutil])])

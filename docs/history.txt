@@ -1,8 +1,19 @@
 Crystal Core detailed change log.
-http://crystal.sourceforge.net/
+http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+29-Nov-2004
+	- Eric Sunshine made the following changes:
+	    - Upgraded msvcgen so that synthesized project files search for
+	      CRYSTAL and CEL link libraries in likely locations: ../CS,
+	      ../cel, $(CRYSTAL), $(CEL)
+	    - Updated project for new official crystalspace3d.org domain.
+	    - Updated out-of-date README.txt.
+	    - Updated to reflect that new-renderer is now default (no longer
+	      required to request it explicitly).
+	    - Updated Autoconf files from master copies in CS repository.
+	    - Updated Jam files from master copies in CS repository.
 14-Oct-2004
 	- Eric Sunshine updated Autoconf and Jam utility files from master
 	  copies in CS repository.

@@ -31,7 +31,7 @@
 				PreprocessorDefinitions="NDEBUG;WIN32;CS_WIN32_CSCONFIG;__CRYSTAL_SPACE__"
 				OptimizeForProcessor="1"
 				AdditionalOptions=""
-				AdditionalIncludeDirectories=".;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..;..\..\src;..\..\src\behaviours"
+				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours"
 				PrecompiledHeaderFile="..\..\out\release\build\grpapps_crystalcore\grpapps_crystalcore.pch"
 				AssemblerListingLocation="..\..\out\release\build\grpapps_crystalcore\"
 				ObjectFile="..\..\out\release\build\grpapps_crystalcore\"
@@ -75,7 +75,7 @@
 			<Tool
 				Name="VCResourceCompilerTool"
 				PreprocessorDefinitions="NDEBUG"
-				AdditionalIncludeDirectories=".;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..;..\..\src;..\..\src\behaviours"
+				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours"
 				Culture="1033"/>
 			<Tool
 				Name="VCWebServiceProxyGeneratorTool"/>
@@ -100,7 +100,7 @@
 				PreprocessorDefinitions="_DEBUG;CS_DEBUG;WIN32;CS_WIN32_CSCONFIG;__CRYSTAL_SPACE__"
 				OptimizeForProcessor="1"
 				AdditionalOptions=""
-				AdditionalIncludeDirectories=".;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..;..\..\src;..\..\src\behaviours"
+				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours"
 				PrecompiledHeaderFile="..\..\out\debug\build\grpapps_crystalcore\grpapps_crystalcore.pch"
 				AssemblerListingLocation="..\..\out\debug\build\grpapps_crystalcore\"
 				ObjectFile="..\..\out\debug\build\grpapps_crystalcore\"
@@ -144,7 +144,7 @@
 			<Tool
 				Name="VCResourceCompilerTool"
 				PreprocessorDefinitions="_DEBUG;CS_DEBUG"
-				AdditionalIncludeDirectories=".;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..;..\..\src;..\..\src\behaviours"
+				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours"
 				Culture="1033"/>
 			<Tool
 				Name="VCWebServiceProxyGeneratorTool"/>
