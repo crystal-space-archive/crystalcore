@@ -22,6 +22,8 @@
 
 // CS Includes
 #include "csgeom/vector3.h"
+#include "csutil/scfstr.h"
+#include "csutil/scfstringarray.h"
 
 #include "iengine/mesh.h"
 #include "imesh/object.h"
@@ -33,8 +35,11 @@
 #include "physicallayer/entity.h"
 #include "propclass/actormove.h"
 #include "propclass/camera.h"
+#include "propclass/zone.h"
+#include "propclass/mesh.h"
 
 // CC Includes
+#include "application.h"
 #include "be_player.h"
 
 ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
@@ -63,6 +68,8 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   id_pckeyinput_clip_2 = pl->FetchStringID ("pckeyinput_clip_21");
   id_pckeyinput_clip_3 = pl->FetchStringID ("pckeyinput_clip_31");
   id_pckeyinput_clip_4 = pl->FetchStringID ("pckeyinput_clip_41");
+
+  id_pckeyinput_teleport1 = pl->FetchStringID ("pckeyinput_teleport1");
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
@@ -150,6 +157,37 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
     pccamera->EnableAdaptiveDistanceClipping (40.0, 50.0, 20.0);
     printf ("Adaptive clipping: minfps=40 maxfps=50 mindist=20!\n");
     fflush (stdout);
+  }
+  else if (msg_id == id_pckeyinput_teleport1)
+  {
+    csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (entity, iPcMesh);
+    csRef<iPcZoneManager> pczonemanager = CEL_QUERY_PROPCLASS_ENT (
+    	bl->GetApplication ()->GetLevelEntity (),
+    	iPcZoneManager);
+
+    scfStringArray regionnames;
+    scfStringArray startnames;
+    scfString last_regionname;
+    scfString last_startname;
+    pczonemanager->GetLastStartLocation (&last_regionname, &last_startname);
+    pczonemanager->FindStartLocations (&regionnames, &startnames);
+
+    size_t i;
+    size_t curidx = 0;
+    for (i = 0 ; i < regionnames.Length () ; i++)
+    {
+      if (strcmp (last_regionname, regionnames.Get (i)) == 0 &&
+          strcmp (last_startname, startnames.Get (i)) == 0)
+        curidx = i;
+    }
+    curidx++;
+    if (curidx >= regionnames.Length ()) curidx = 0;
+    if (pczonemanager->PointMesh (pcmesh, regionnames.Get (curidx),
+    	startnames.Get (curidx)) != CEL_ZONEERROR_OK)
+      return bl->GetApplication ()->ReportError (
+      	"Error teleporting to region '%s' (start '%s')!",
+	regionnames.Get (curidx),
+	startnames.Get (curidx));
   }
   else
   {

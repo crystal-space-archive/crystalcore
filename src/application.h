@@ -165,6 +165,11 @@ public:
   iConfigManager* GetAppCfg () const { return app_cfg; }
 
   /**
+   * Get the level entity.
+   */
+  iCelEntity* GetLevelEntity () const { return level; }
+
+  /**
    * Final cleanup.
    */
   virtual void OnExit ();

@@ -59,6 +59,8 @@ private:
   csStringID id_pckeyinput_clip_3;
   csStringID id_pckeyinput_clip_4;
 
+  csStringID id_pckeyinput_teleport1;
+
   csRef<iPcActorMove> pcactormove;
   iPcActorMove* GetActorMove ();
 

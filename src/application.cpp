@@ -256,8 +256,10 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_no", "f1"), "clip_no");
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_1", "f2"), "clip_1");
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_2", "f3"), "clip_2");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_3","f4"), "clip_3");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_4","f5"), "clip_4");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_3", "f4"), "clip_3");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_4", "f5"), "clip_4");
+
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.teleport", "t"), "teleport");
 
   return true;
 }

@@ -3,6 +3,18 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+30-Aug-2004
+	- Jorrit added a new data/levels/level.xml file which describes
+	  the real game levels. The level zip files are not in cvs but you
+	  can download those from
+	  ftp://sunsite/dk/pub/projects/crystal/crystalcore. There is a
+	  README.TXT there which tells you what you need (currently
+	  textures.zip, cc_comcenter_in.zip, and cc_ground.zip).
+	- Jorrit changed the map loader code so it gives instructions on where
+	  to find the CC levels in case they are not found in data/levels.
+	- Jorrit added a new teleport function (assigned to 't' key) so
+	  that one can easily teleport between the different loaded
+	  start locations.
 20-Aug-2004
 	- Jorrit added the option to mount paths in level.xml. That way
 	  CC can now load maps from zip files.
