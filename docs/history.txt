@@ -3,6 +3,9 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+21-Sep-2004
+	- Eric Sunshine updated msvcgen templates from master copies in CS
+	  respository.
 19-Sep-2004
 	- Eric Sunshine updated msvcgen templates from master copies in CS
 	  respository.
