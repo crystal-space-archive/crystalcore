@@ -9,6 +9,9 @@ The history order is reversed so that new features are at the top.
 	- Jorrit changed the cel cc_level behaviour so that it now reacts
 	  to the new pczonemanager_addregion message from CEL to create
 	  entities. Removed the callback system that did the same. 
+	- Jorrit changed the cc_level behaviour so it prints a message
+	  upon receival of the new startloading/stoploading/errorloading
+	  messages from CEL.
 8-Jul-2004
 	- Jorrit implemented a completely new system to load levels based
 	  on the new pczonemanager property class in CEL. Basically with

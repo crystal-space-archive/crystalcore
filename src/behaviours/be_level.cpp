@@ -39,6 +39,12 @@ ccBehaviourLevel::ccBehaviourLevel (ccBehaviourLayer* bl, iCelEntity* entity) :
 {
   id_pczonemanager_addregion = pl->FetchStringID ("pczonemanager_addregion");
   id_pczonemanager_remregion = pl->FetchStringID ("pczonemanager_remregion");
+  id_pczonemanager_startloading = pl->FetchStringID (
+  	"pczonemanager_startloading");
+  id_pczonemanager_stoploading = pl->FetchStringID (
+	"pczonemanager_stoploading");
+  id_pczonemanager_errorloading = pl->FetchStringID (
+  	"pczonemanager_errorloading");
   id_par_region = pl->FetchStringID ("cel.parameter.region");
 }
 
@@ -81,6 +87,24 @@ bool ccBehaviourLevel::SendMessage (csStringID msg_id,
     	iCelRegion);
     CS_ASSERT ((iCelRegion*)region != 0);
     LoadEntitiesInRegion (region);
+    return true;
+  }
+  else if (msg_id == id_pczonemanager_startloading)
+  {
+    printf ("Start loading!\n");
+    fflush (stdout);
+    return true;
+  }
+  else if (msg_id == id_pczonemanager_stoploading)
+  {
+    printf ("Stop loading!\n");
+    fflush (stdout);
+    return true;
+  }
+  else if (msg_id == id_pczonemanager_errorloading)
+  {
+    printf ("Error loading!\n");
+    fflush (stdout);
     return true;
   }
   return false;

@@ -37,6 +37,9 @@ private:
   // in this behaviour.
   csStringID id_pczonemanager_addregion;
   csStringID id_pczonemanager_remregion;
+  csStringID id_pczonemanager_startloading;
+  csStringID id_pczonemanager_stoploading;
+  csStringID id_pczonemanager_errorloading;
 
   csStringID id_par_region;
 
