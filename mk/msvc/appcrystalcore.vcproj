@@ -119,7 +119,7 @@
 				LinkIncremental="2"
 				GenerateDebugInformation="TRUE"
 				OutputFile="..\..\crystalcore.exe"
-				SubSystem="2"
+				SubSystem="1"
 				AdditionalOptions=""
 				AdditionalDependencies="libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib libceltool_d.lib"
 				IgnoreImportLibrary="TRUE"
@@ -182,6 +182,9 @@
 				RelativePath="..\..\src\behaviours\be_player.cpp">
 			</File>
 			<File
+				RelativePath="..\..\src\behaviours\be_teleport.cpp">
+			</File>
+			<File
 				RelativePath="..\..\src\behaviours\be_weaponeffect.cpp">
 			</File>
 			<File
@@ -214,6 +217,9 @@
 			</File>
 			<File
 				RelativePath="..\..\src\behaviours\be_player.h">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_teleport.h">
 			</File>
 			<File
 				RelativePath="..\..\src\behaviours\be_weaponeffect.h">

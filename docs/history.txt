@@ -3,6 +3,9 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+19-Sep-2004
+	- Eric Sunshine updated msvcgen templates from master copies in CS
+	  respository.
 17-Sep-2004
 	- Jorrit made the teleporter actually work using the new
 	  CEL pctrigger property class. Added a few portals to the CC

@@ -55,8 +55,8 @@ LIB32=link.exe -lib
 # ADD BASE LIB32 /nologo
 # ADD LIB32 /nologo 
 LINK32=link.exe
-# ADD BASE LINK32 user32.lib gdi32.lib advapi32.lib /nologo /subsystem:windows /machine:I386
-# ADD LINK32 shell32.lib user32.lib gdi32.lib advapi32.lib libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib libceltool.lib  /nologo /version:4.0 /subsystem:windows /machine:I386 /OPT:NOREF /out:"..\..\crystalcore.exe"  
+# ADD BASE LINK32 user32.lib gdi32.lib advapi32.lib /nologo /machine:I386
+# ADD LINK32 shell32.lib user32.lib gdi32.lib advapi32.lib libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib libceltool.lib  /nologo /version:4.0 /machine:I386 /OPT:NOREF /subsystem:windows  
 # Begin Special Build Tool
 SOURCE="$(InputPath)"
 # End Special Build Tool
@@ -87,8 +87,8 @@ LIB32=link.exe -lib
 # ADD BASE LIB32 /nologo
 # ADD LIB32 /nologo 
 LINK32=link.exe
-# ADD BASE LINK32 user32.lib gdi32.lib advapi32.lib /nologo /subsystem:windows /machine:I386
-# ADD LINK32 shell32.lib user32.lib gdi32.lib advapi32.lib libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib libceltool_d.lib  /nologo /version:4.0 /subsystem:windows /machine:I386 /debug /pdbtype:sept /out:"..\..\crystalcore.exe"  
+# ADD BASE LINK32 user32.lib gdi32.lib advapi32.lib /nologo /machine:I386
+# ADD LINK32 shell32.lib user32.lib gdi32.lib advapi32.lib libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib libceltool_d.lib  /nologo /version:4.0 /machine:I386 /debug /pdbtype:sept /subsystem:console  
 # Begin Special Build Tool
 SOURCE="$(InputPath)"
 # End Special Build Tool
@@ -129,6 +129,10 @@ SOURCE=..\..\src\behaviours\be_level.cpp
 # Begin Source File
 
 SOURCE=..\..\src\behaviours\be_player.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_teleport.cpp
 # End Source File
 # Begin Source File
 
@@ -173,6 +177,10 @@ SOURCE=..\..\src\behaviours\be_level.h
 # Begin Source File
 
 SOURCE=..\..\src\behaviours\be_player.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_teleport.h
 # End Source File
 # Begin Source File
 
