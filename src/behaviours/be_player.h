@@ -73,13 +73,13 @@ private:
 
   csStringID id_pckeyinput_teleport1;
 
-  csRef<iPcActorMove> pcactormove;
+  csWeakRef<iPcActorMove> pcactormove;
   iPcActorMove* GetActorMove ();
 
-  csRef<iPcCamera> pccamera;
+  csWeakRef<iPcCamera> pccamera;
   iPcCamera* GetCamera ();
 
-  csRef<iPcMesh> pcmesh;
+  csWeakRef<iPcMesh> pcmesh;
   iPcMesh* GetMesh ();
 
   // Start firing out current weapon.
