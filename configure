@@ -3802,7 +3802,7 @@ fi
 
 if test "x$no_cs" = "x"
 then
-    min_cs_version=0.96
+    min_cs_version=0.99
     echo "$as_me:$LINENO: checking for Crystal Space - version >= $min_cs_version" >&5
 echo $ECHO_N "checking for Crystal Space - version >= $min_cs_version... $ECHO_C" >&6
 
@@ -4148,8 +4148,8 @@ echo "$as_me: WARNING: Can't find cel-config script" >&2;}
 fi
 
 if test "$no_cel" = "no" ; then
-    echo "$as_me:$LINENO: checking for CEL - version >= 0.98" >&5
-echo $ECHO_N "checking for CEL - version >= 0.98... $ECHO_C" >&6
+    echo "$as_me:$LINENO: checking for CEL - version >= 0.99" >&5
+echo $ECHO_N "checking for CEL - version >= 0.99... $ECHO_C" >&6
     CEL_CFLAGS=`$CELCONFIG --cflags`
     CEL_LIBS=`$CELCONFIG --libs`
     CEL_LFLAGS=`$CELCONFIG --lflags`
