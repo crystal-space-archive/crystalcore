@@ -3,6 +3,8 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+30-May-2004
+	- Eric Sunshine upgraded Jam build system from master copies in CS.
 21-May-2004
 	- Eric Sunshine fixed problem where sources in src/behaviours/
 	  subdirectory were unable to find src/crystalcore.h header.
