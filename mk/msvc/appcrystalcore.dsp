@@ -116,6 +116,10 @@ SOURCE=..\..\src\behaviours\be_base.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\src\behaviours\be_comscreenctrl.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\src\behaviours\be_creature.cpp
 # End Source File
 # Begin Source File
@@ -161,6 +165,10 @@ SOURCE=..\..\src\behaviourlayer.h
 # Begin Source File
 
 SOURCE=..\..\src\behaviours\be_base.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_comscreenctrl.h
 # End Source File
 # Begin Source File
 

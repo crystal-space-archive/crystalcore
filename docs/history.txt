@@ -3,6 +3,10 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+14-Oct-2004
+	- Eric Sunshine updated Autoconf and Jam utility files from master
+	  copies in CS repository.
+	- Eric Sunshine re-generated MSVC project files.
 27-Sep-2004
 	- Jorrit added a new laboratory level (cc_lab.zip).
 	- Jorrit reduced the texture sizes a bit for various textures

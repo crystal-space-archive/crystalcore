@@ -170,6 +170,9 @@
 				RelativePath="..\..\src\behaviours\be_base.cpp">
 			</File>
 			<File
+				RelativePath="..\..\src\behaviours\be_comscreenctrl.cpp">
+			</File>
+			<File
 				RelativePath="..\..\src\behaviours\be_creature.cpp">
 			</File>
 			<File
@@ -205,6 +208,9 @@
 			</File>
 			<File
 				RelativePath="..\..\src\behaviours\be_base.h">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_comscreenctrl.h">
 			</File>
 			<File
 				RelativePath="..\..\src\behaviours\be_creature.h">
