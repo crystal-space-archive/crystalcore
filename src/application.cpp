@@ -51,6 +51,7 @@
 #include "imap/loader.h"
 
 // CEL Includes
+#include "celtool/initapp.h"
 #include "physicallayer/persist.h"
 #include "physicallayer/propclas.h"
 #include "propclass/camera.h"
@@ -430,28 +431,15 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
       GetApplicationName ()))
     return ReportError ("Can't initialize configuration manager!");
 
-  // Instruct SCF to also scan for CEL plugins.
-  csPluginPaths cel_paths;
-  csString cel_path = getenv("CEL");
-  if (!cel_path.IsEmpty())
-  {
-    cel_paths.AddOnce(cel_path, false, "cel");
-    cel_path << CS_PATH_SEPARATOR << "lib";
-    cel_paths.AddOnce(cel_path, false, "cel");
-    cel_path << CS_PATH_SEPARATOR << "cel";
-    cel_paths.AddOnce(cel_path, false, "cel");
-  }
-#ifdef CEL_PLUGIN_DIR
-  cel_paths.AddOnce(CEL_PLUGIN_DIR, false, "cel");
-#endif
-  scfInitialize(&cel_paths);
-
-  // RequestPlugins() will load all plugins we specify. In addition
-  // it will also check if there are plugins that need to be loaded
-  // from the config system (both the application config and CS or
-  // global configs). In addition it also supports specifying plugins
-  // on the commandline.
-  if (!csInitializer::RequestPlugins (object_reg,
+  // RequestPlugins() will load all plugins we specify. We call
+  // celInitializer::RequestPlugins() rather than
+  // csInitializer::RequestPlugins() in order to ensure that SCF also scans the
+  // CEL plugin directories (as well as the CS plugin directories).  In
+  // addition it will also check if there are plugins that need to be loaded
+  // from the config system (both the application config and CS or global
+  // configs). In addition it also supports specifying plugins on the
+  // commandline.
+  if (!celInitializer::RequestPlugins (object_reg,
   	CS_REQUEST_VFS,
 	CS_REQUEST_OPENGL3D,
 	CS_REQUEST_ENGINE,

@@ -10,6 +10,10 @@ The history order is reversed so that new features are at the top.
 	  always undesirable because they are specific to the host's build
 	  tools -- the one running 'msvcgen' -- rather than to MSVC.)
 	- Eric Sunshine updated Jam files from master copies in CS repository.
+	- Eric Sunshine augmented CrystalCore::OnInitialize() so that it
+	  invokes the new celInitializer::SetupCelPluginDirs() rather than
+	  manually attempting to figure out where the CEL plugins are located
+	  and telling SCF where to scan.
 29-Nov-2004
 	- Eric Sunshine made the following changes:
 	    - Upgraded msvcgen so that synthesized project files search for
