@@ -16,7 +16,7 @@ FILEFLAGS 0x0
       VALUE "ProductName", "Crystal Core: FPS Demo Game for Crystal Space"
       VALUE "ProductVersion", "0.0"
       VALUE "FileVersion", "0.0"
-      VALUE "LegalCopyright", "(C) Jorrit Tyberghein"
+      VALUE "LegalCopyright", "(C)2004 Jorrit Tyberghein and others"
       VALUE "FileDescription", "Crystal Core: FPS Demo Game for Crystal Space"
 #ifdef CS_DEBUG
       VALUE "Comments", "Debug build"
