@@ -4148,8 +4148,8 @@ echo "$as_me: WARNING: Can't find cel-config script" >&2;}
 fi
 
 if test "$no_cel" = "no" ; then
-    echo "$as_me:$LINENO: checking for CEL - version >= 0.97" >&5
-echo $ECHO_N "checking for CEL - version >= 0.97... $ECHO_C" >&6
+    echo "$as_me:$LINENO: checking for CEL - version >= 0.98" >&5
+echo $ECHO_N "checking for CEL - version >= 0.98... $ECHO_C" >&6
     CEL_CFLAGS=`$CELCONFIG --cflags`
     CEL_LIBS=`$CELCONFIG --libs`
     CEL_LFLAGS=`$CELCONFIG --lflags`
@@ -4282,6 +4282,17 @@ cs_jamconfig_text="${cs_jamconfig_text}CEL.VERSION ?= \"$CEL_VERSION\" ;
 "
 cs_jamconfig_text="${cs_jamconfig_text}CEL.AVAILABLE ?= \"$CEL_AVAILABLE\" ;
 "
+
+
+
+cat >>confdefs.h <<\_ACEOF
+#define USE_CEL
+_ACEOF
+
+
+cat >>confdefs.h <<_ACEOF
+#define CEL_PLUGIN_DIR "$CEL_PLUGIN_DIR"
+_ACEOF
 
 
 fi

@@ -1,5 +1,8 @@
 /* config.h.in.  Generated from configure.ac by autoheader.  */
 
+/* Define with path to CEL plugins. */
+#undef CEL_PLUGIN_DIR
+
 /* define when compiling for MacOS/X */
 #undef OS_MACOSX
 
@@ -23,3 +26,6 @@
 
 /* Define to the version of this package. */
 #undef PACKAGE_VERSION
+
+/* Define to enable CEL. */
+#undef USE_CEL

@@ -82,11 +82,15 @@ AC_ARG_WITH([cel], [AC_HELP_STRING([--without-cel],
 AS_IF([test -z "$with_cel"], [with_cel=yes])
 
 AS_IF([test $with_cel != no],
-[CS_PATH_CEL([0.97], [],
+[CS_PATH_CEL([0.98], [],
   [AC_MSG_ERROR([
 *** CEL could not be found. The latest version is always available from
 *** http://cel.sourceforge.net/
-])])])
+])])
+AC_DEFINE([USE_CEL], [], [Define to enable CEL.])
+AC_DEFINE_UNQUOTED([CEL_PLUGIN_DIR], ["$CEL_PLUGIN_DIR"],
+  [Define with path to CEL plugins.])
+])
 
 #----------------------------------------------------------------------------
 # Package configuration switches

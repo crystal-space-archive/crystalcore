@@ -3,6 +3,15 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+22-Jun-2004
+	- Eric Sunshine augmented configure.ac so that it invokes AC_DEFINE()
+	  for CEL_PLUGIN_DIR.  This provides C++ code with the path to the CEL
+	  plugins as determined by "cel-config --plugindir".
+	- Eric Sunshine fixed CrystalCore::OnInitialize() so that it searches
+	  CEL_PLUGIN_DIR, as well as $CEL/lib and $CEL/lib/cel for plugins,
+	  rather than only searching $CEL.  This will allow SCF to locate CEL
+	  plugins when CEL is installed.  Previously, it was able to locate CEL
+	  plugins only if $CEL pointed at the CEL build tree.
 13-Jun-2004
 	- Eric sunshine upgraded msvcgen facility from master copy in CS.
 3-Jun-2004

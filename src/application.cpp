@@ -67,7 +67,7 @@ CrystalCore::~CrystalCore ()
 {
 }
 
-// Conveniance function to get a csVector3 from a config file.
+// Convenience function to get a csVector3 from a config file.
 static csVector3 GetConfigVector (csConfigAccess& config,
 	const char* key, const char* def)
 {
@@ -216,7 +216,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   pcmesh->SetMesh (
 	config->GetStr (cfgkey+"ModelName", "box"),
 	config->GetStr (cfgkey+"ModelFile", "/this/data/testlevel/box"));
-  pcmesh->MoveMesh (pcregion->GetStartSector (), pcregion->GetStartPosition ());
+  pcmesh->MoveMesh (pcregion->GetStartSector(), pcregion->GetStartPosition ());
 
   // Get iPcLinearMovement so we can setup the movement system.
   csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (player,
@@ -227,26 +227,34 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   	GetConfigVector (config, cfgkey+"Offset", "0,0,0"));
 
   // Get the iPcActorMove interface so that we can set movement speed.
-  csRef<iPcActorMove> pcactormove = CEL_QUERY_PROPCLASS_ENT (player, iPcActorMove);
+  csRef<iPcActorMove> pcactormove =
+    CEL_QUERY_PROPCLASS_ENT (player, iPcActorMove);
   pcactormove->SetMovementSpeed (config->GetFloat (cfgkey+"MoveSpeed", 2.0f));
   pcactormove->SetRunningSpeed (config->GetFloat (cfgkey+"RunSpeed", 5.0f));
-  pcactormove->SetRotationSpeed (config->GetFloat (cfgkey+"RotationSpeed", 1.75f));
-  pcactormove->SetJumpingVelocity (config->GetFloat (cfgkey+"JumpingVelocity", 6.31f));
+  pcactormove->SetRotationSpeed (config->GetFloat (
+    cfgkey+"RotationSpeed", 1.75f));
+  pcactormove->SetJumpingVelocity (config->GetFloat (
+    cfgkey+"JumpingVelocity", 6.31f));
 
   // Get iPcCommandInput so we can do key bindings. The behaviour layer
   // will interprete the commands so the actor can move.
   csRef<iPcCommandInput> pcinput = CEL_QUERY_PROPCLASS_ENT (player,
   	iPcCommandInput);
   // We read the key bindings from the standard config file.
-  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.forward", "up"), "forward");
-  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.backward", "down"), "backward");
-  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.rotateleft", "left"), "rotateleft");
-  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.rotateright", "right"), "rotateright");
-  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.strafeleft", "a"), "strafeleft");
-  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.straferight", "d"), "straferight");
-  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.run", "shift"), "run");
-  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.cammode", "m"), "cammode");
-  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.jump", "space"), "jump");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.forward", "up"), "forward");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.backward", "down"),
+    "backward");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.rotateleft", "left"),
+    "rotateleft");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.rotateright", "right"),
+    "rotateright");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.strafeleft", "a"),
+    "strafeleft");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.straferight", "d"),
+    "straferight");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.run", "shift"), "run");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.cammode", "m"), "cammode");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.jump", "space"), "jump");
 
   return true;
 }
@@ -368,20 +376,26 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
   // Setup config manager sets up an application specific configuration
   // file. In that config file we can add various tweaks and other
   // options for the game.
-  // @@@ /this is not good! Need to fix!
+  // @@@ /this is not good! Need to fix! Much better would be to mount a
+  // virtual path at $* (application resource directory), and read the file
+  // from that location.
   if (!csInitializer::SetupConfigManager (object_reg, "/this/crystalcore.cfg", 
       GetApplicationName ()))
     return ReportError ("Can't initialize configuration manager!");
 
-  /*
-   * Check if a CEL environment variable is present, and if yes,
-   * add it as a plugin path.
-   */
-  const char* celPath = getenv ("CEL");
-  if (celPath != 0)
+  // Instruct SCF to also scan for CEL plugins.
+  csString cel_path = getenv("CEL");
+  if (!cel_path.IsEmpty())
   {
-    iSCF::SCF->ScanPluginsPath (celPath, false, "cel");
+    iSCF::SCF->ScanPluginsPath(cel_path, false, "cel");
+    cel_path << PATH_SEPARATOR << "lib";
+    iSCF::SCF->ScanPluginsPath(cel_path, false, "cel");
+    cel_path << PATH_SEPARATOR << "cel";
+    iSCF::SCF->ScanPluginsPath(cel_path, false, "cel");
   }
+#ifdef CEL_PLUGIN_DIR
+  iSCF::SCF->ScanPluginsPath(CEL_PLUGIN_DIR, false, "cel");
+#endif
 
   // RequestPlugins() will load all plugins we specify. In addition
   // it will also check if there are plugins that need to be loaded
@@ -494,4 +508,3 @@ bool CrystalCore::Application ()
 
   return true;
 }
-
