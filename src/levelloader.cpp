@@ -23,6 +23,7 @@
 // CS Includes
 #include "iutil/vfs.h"
 #include "iutil/document.h"
+#include "iutil/cfgmgr.h"
 
 // CEL Includes
 #include "propclass/zone.h"
@@ -51,6 +52,28 @@ ccLevelLoader::ccLevelLoader (CrystalCore* cc)
 
 ccLevelLoader::~ccLevelLoader ()
 {
+}
+
+csPtr<iDocument> ccLevelLoader::LoadXML (const char* file)
+{
+  csRef<iDocumentSystem> docsys = CS_QUERY_REGISTRY ((iObjectRegistry*)*cc,
+  	iDocumentSystem);
+  csRef<iDocument> doc = docsys->CreateDocument ();
+  // First read the file from vfs.
+  csRef<iDataBuffer> buf = cc->GetVFS ()->ReadFile (file);
+  if (!buf)
+  {
+    cc->ReportError ("Couldn't load XML file '%s'!", file);
+    return 0;
+  }
+  // Then parse it.
+  const char* error = doc->Parse (buf);
+  if (error != 0)
+  {
+    cc->ReportError ("XML parser error for file '%s': %s!", file, error);
+    return 0;
+  }
+  return csPtr<iDocument> (doc);
 }
 
 bool ccLevelLoader::ParseRegion (iDocumentNode* regionnode, iCelRegion* region)
@@ -203,5 +226,36 @@ bool ccLevelLoader::ParseLevel (iDocumentNode* levelnode,
   }
 
   return true;
+}
+
+iDocumentNode* ccLevelLoader::LoadEntityLoader (const char* entity_type)
+{
+  iDocumentNode* node = docnodes_hash.Get (entity_type, 0);
+  if (node) return node;
+
+  iConfigManager* app_cfg = cc->GetAppCfg ();
+
+  // Now we construct the config name based on entity type.
+  // on the playername.
+  csString cfgkey = "CrystalCore.Entity.";
+  cfgkey += entity_type;
+
+  // Load the document node as specified in config.
+  const char* filename = app_cfg->GetStr (cfgkey);
+  if (!filename)
+  {
+    cc->ReportError ("Can't find entity type '%s'!", entity_type);
+    return 0;
+  }
+  csRef<iDocument> doc = LoadXML (filename);
+  if (!doc)
+  {
+    cc->ReportError ("Can't load entity file '%s'!", filename);
+    return 0;
+  }
+  csRef<iDocumentNode> entitynode = doc->GetRoot ()->GetNode ("entity");
+  docnodes.Push (entitynode);
+  docnodes_hash.Put (entity_type, entitynode);
+  return entitynode;
 }
 

@@ -25,6 +25,9 @@
 #include "csutil/ref.h"
 #include "csutil/strhash.h"
 #include "csutil/csstring.h"
+#include "csutil/refarr.h"
+#include "csutil/hash.h"
+#include "csutil/hashhandlers.h"
 
 // CC Includes
 #include "application.h"
@@ -33,10 +36,12 @@ struct iDocumentNode;
 struct iPcZoneManager;
 struct iCelRegion;
 struct iCelZone;
+struct iDocumentNode;
 
 /**
  * This class is responsible for parsing the level.xml and setting up
  * the iPcZoneManager property class.
+ * This class also maintains a list of document nodes for entity creation.
  */
 class ccLevelLoader
 {
@@ -45,6 +50,12 @@ private:
   csStringHash xmltokens;
   csString start_name;
   csString start_region;
+
+  // Document nodes for creation of entities. The array
+  // is used to keep the references to our document nodes. The
+  // hash is used for quick finding.
+  csRefArray<iDocumentNode> docnodes;
+  csHash<iDocumentNode*, csStrKey, csConstCharHashKeyHandler> docnodes_hash;
 
   bool ParseRegion (iDocumentNode* regionnode, iCelRegion* region);
   bool ParseZone (iDocumentNode* zonenode, iCelZone* zone,
@@ -58,6 +69,12 @@ public:
    */
   ccLevelLoader (CrystalCore* cc);
   ~ccLevelLoader ();
+
+  /**
+   * Load an XML document from a file. Returns 0 on failure.
+   * Error will be reported already.
+   */
+  csPtr<iDocument> LoadXML (const char* file);
 
   /**
    * Parse the given 'level' node and initialize the zone manager
@@ -77,6 +94,12 @@ public:
    * there was none.
    */
   const csString& GetStartName () const { return start_name; }
+
+  /**
+   * Load the entity loader for a given entity type.
+   * Returns 0 on failure. Error already reported.
+   */
+  iDocumentNode* LoadEntityLoader (const char* entity_type);
 };
 
 #endif

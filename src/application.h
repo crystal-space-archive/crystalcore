@@ -44,6 +44,9 @@ struct iCelPlLayer;
 struct iCelBlLayer;
 struct iCelEntity;
 struct iCelRegion;
+struct iEntityLoader;
+
+class ccLevelLoader;
 
 /**
  * This is the main class of the Crystal Core project. It contains the
@@ -92,9 +95,16 @@ private:
    * The reference to our level entity. This is created by StartLevel().
    */
   csRef<iCelEntity> level;
-  /// Start location in our level.
-  csString level_start_region;
-  csString level_start_name;
+
+  /**
+   * Our Crystal Core specific level loader class.
+   */
+  ccLevelLoader* levelloader;
+
+  /**
+   * The entity loader.
+   */
+  csRef<iEntityLoader> entityloader;
 
   /**
    * The reference to our player entity. This is created by CreatePlayer().
@@ -142,6 +152,16 @@ public:
    * Get the physical layer.
    */
   iCelPlLayer* GetPL () const { return pl; }
+
+  /**
+   * Get VFS.
+   */
+  iVFS* GetVFS () const { return vfs; }
+
+  /**
+   * Get application config.
+   */
+  iConfigManager* GetAppCfg () const { return app_cfg; }
 
   /**
    * Final cleanup.
@@ -201,11 +221,6 @@ public:
    * equal to 'CrystalCore.Entity'). Returns false on failure.
    */
   bool CreateEntitiesFromMap (iSector* sector, iCelRegion* region);
-
-  /**
-   * Load an XML file in a document. Returns 0 on failure.
-   */
-  csPtr<iDocument> LoadXML (const char* file);
 
   /**
    * Set the VFS current directory to the given path. Path can be a
