@@ -56,7 +56,7 @@ LIB32=link.exe -lib
 # ADD LIB32 /nologo 
 LINK32=link.exe
 # ADD BASE LINK32 user32.lib gdi32.lib advapi32.lib /nologo /machine:I386
-# ADD LINK32 shell32.lib user32.lib gdi32.lib advapi32.lib advapi32.lib user32.lib gdi32.lib shell32.lib libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib libceltool.lib  /nologo /version:4.0 /machine:I386 /OPT:NOREF /out:"..\..\crystalcore.exe" /subsystem:windows /libpath:"..\..\..\CS\out\release\libs" /libpath:"..\..\..\CS\libs\csutil\win32" /libpath:"$(CRYSTAL)\out\release\libs" /libpath:"$(CRYSTAL)\libs" /libpath:"$(CRYSTAL)\libs\csutil\win32" /libpath:"..\..\..\cel\out\release\libs" /libpath:"$(CEL)\out\release\libs" /libpath:"$(CEL)\libs" 
+# ADD LINK32 shell32.lib user32.lib gdi32.lib advapi32.lib advapi32.lib user32.lib gdi32.lib shell32.lib libcrystalspace.lib libceltool.lib  /nologo /version:4.0 /machine:I386 /OPT:NOREF /out:"..\..\crystalcore.exe" /subsystem:windows /libpath:"..\..\..\CS\out\release\libs" /libpath:"..\..\..\CS\libs\csutil\win32" /libpath:"$(CRYSTAL)\out\release\libs" /libpath:"$(CRYSTAL)\libs" /libpath:"$(CRYSTAL)\libs\csutil\win32" /libpath:"..\..\..\cel\out\release\libs" /libpath:"$(CEL)\out\release\libs" /libpath:"$(CEL)\libs" 
 # Begin Special Build Tool
 SOURCE="$(InputPath)"
 # End Special Build Tool
@@ -88,7 +88,7 @@ LIB32=link.exe -lib
 # ADD LIB32 /nologo 
 LINK32=link.exe
 # ADD BASE LINK32 user32.lib gdi32.lib advapi32.lib /nologo /machine:I386
-# ADD LINK32 shell32.lib user32.lib gdi32.lib advapi32.lib advapi32.lib user32.lib gdi32.lib shell32.lib libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib libceltool_d.lib  /nologo /version:4.0 /machine:I386 /debug /pdbtype:sept /out:"..\..\crystalcore.exe" /subsystem:console /libpath:"..\..\..\CS\out\debug\libs" /libpath:"..\..\..\CS\libs\csutil\win32" /libpath:"$(CRYSTAL)\out\debug\libs" /libpath:"$(CRYSTAL)\libs" /libpath:"$(CRYSTAL)\libs\csutil\win32" /libpath:"..\..\..\cel\out\debug\libs" /libpath:"$(CEL)\out\debug\libs" /libpath:"$(CEL)\libs" 
+# ADD LINK32 shell32.lib user32.lib gdi32.lib advapi32.lib advapi32.lib user32.lib gdi32.lib shell32.lib libcrystalspace_d.lib libceltool_d.lib  /nologo /version:4.0 /machine:I386 /debug /pdbtype:sept /out:"..\..\crystalcore.exe" /subsystem:console /libpath:"..\..\..\CS\out\debug\libs" /libpath:"..\..\..\CS\libs\csutil\win32" /libpath:"$(CRYSTAL)\out\debug\libs" /libpath:"$(CRYSTAL)\libs" /libpath:"$(CRYSTAL)\libs\csutil\win32" /libpath:"..\..\..\cel\out\debug\libs" /libpath:"$(CEL)\out\debug\libs" /libpath:"$(CEL)\libs" 
 # Begin Special Build Tool
 SOURCE="$(InputPath)"
 # End Special Build Tool
