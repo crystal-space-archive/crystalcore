@@ -1,0 +1,5 @@
+SubDir TOP src ;
+
+Description crystalcore : "Crystal Core: FPS Demo Game for Crystal Space" ;
+Application crystalcore : [ Wildcard *.cpp *.h ] ;
+ExternalLibs crystalcore : CRYSTAL CEL ;

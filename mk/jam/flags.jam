@@ -1,0 +1,107 @@
+#============================================================================
+# Rules for specifying compiler and linker flags
+# Copyright (C)2003 by Matze Braun <matzebraun@users.sourceforge.net>
+#
+#    This library is free software; you can redistribute it and/or modify it
+#    under the terms of the GNU Library General Public License as published by
+#    the Free Software Foundation; either version 2 of the License, or (at your
+#    option) any later version.
+#
+#    This library is distributed in the hope that it will be useful, but
+#    WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+#    or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+#    License for more details.
+#
+#    You should have received a copy of the GNU Library General Public License
+#    along with this library; if not, write to the Free Software Foundation,
+#    Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+#
+#============================================================================
+
+##  LinkWith appname : libs
+##    Link an application with libraries. The specified libraries should have
+##    build rules in the same project. For external libraries use the
+##    ExternalLibs rule. Specify the library names without any extensions or
+##    the leading "lib".
+rule LinkWith
+{
+  local i libs ;
+  for i in $(>) {
+      libs += $(i) $($(i)_depends) ;
+  }
+  # We must eliminate the duplicates in reverse order in order to ensure that
+  # we do not destroy the overall library ordering since Unix linkers are
+  # order-sensitive.
+  libs = [ Reverse [ RemoveDups [ Reverse $(libs) ] ] ] ;
+  if $($(<)_TYPE) = library
+  {
+    LibDepends $(<) : $(libs) ;
+  }                           
+  
+  LFlags $(<) : $($($(libs).EXTERNALLIBS).LFLAGS) ;
+  
+  libs = lib$(libs)$(SUFLIB) ;
+      
+  DEPENDS $($(<)_TARGET) : $(libs) ;
+  NEEDLIBS on $($(<)_TARGET) += $(libs) ;
+
+  if $($(<)_TYPE) = plugin
+  {
+    $(<)_static.NEEDLIBS += $(>) ;
+  }
+}
+
+##  CFlags target : flags
+##    Sets cflags on all sourcefiles of a library, plugin or application target
+##    This rule affects c++ and c compiler flags.
+rule CFlags
+{
+  CCFLAGS on $($(<)_OBJECTS) += $(>) ;
+  C++FLAGS on $($(<)_OBJECTS) += $(>) ;
+
+  if $($(<)_TYPE) = plugin
+  {
+    CFlags $(<)_static : $(>) ;
+  }
+}
+
+##  LFlags target : flags
+##    Sets linker flags for a library, plugin or application target
+rule LFlags
+{
+  LINKLIBS on $($(<)_TARGET) += $(>) ;
+}
+
+##  ExternalLibs appname : linkerflags
+##    Link an application/library/plugin with external libraries. It is
+##    possible to give a set of flags which will be passed to the linker when
+##    building the application (typically -L and -l flags).
+rule ExternalLibs
+{
+  local i ;
+  
+  for i in $(>)
+  {
+    CFlags $(<) : $($(i).CFLAGS) ;
+    LFlags $(<) : $($(i).LFLAGS) ;
+    
+    if $($(<)_TYPE) = plugin
+    {
+      $(<)_static.LFLAGS += $($(i).LFLAGS) ;
+    }
+    if $($(<)_TYPE) = library
+    {
+      $(<).EXTERNALLIBS += $(i) ;
+    }
+  }
+}
+
+##  ExtraObjects target : objectfiles
+##    Link additional object files with a target
+rule ExtraObjects
+{
+  EXTRAOBJECTS on $($(<)_TARGET) += $(>) ;
+  Depends $($(<)_TARGET) : $(>) ;
+  Clean $(<)clean : $(>) ;
+  Clean clean : $(>) ;
+}
