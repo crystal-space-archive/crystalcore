@@ -30,8 +30,11 @@
 #include "csutil/csstring.h"
 #include "csutil/scanstr.h"
 #include "csutil/syspath.h"
+
 #include "iutil/event.h"
 #include "iutil/eventq.h"
+#include "iutil/document.h"
+#include "iutil/cmdline.h"
 #include "iengine/engine.h"
 #include "iengine/sector.h"
 #include "iengine/region.h"
@@ -48,16 +51,72 @@
 // CEL Includes
 #include "physicallayer/persist.h"
 #include "physicallayer/propclas.h"
-#include "propclass/region.h"
 #include "propclass/camera.h"
 #include "propclass/mesh.h"
 #include "propclass/input.h"
 #include "propclass/linmove.h"
 #include "propclass/actormove.h"
+#include "propclass/zone.h"
 
 // CC Includes
 #include "application.h"
 #include "behaviourlayer.h"
+#include "levelloader.h"
+
+//------------------------------------------------------------------------
+
+class celZoneCallback : public iCelZoneCallback
+{
+private:
+  CrystalCore* cc;
+  csRef<iEngine> engine;
+
+public:
+  celZoneCallback (CrystalCore* cc)
+  {
+    SCF_CONSTRUCT_IBASE (0);
+    celZoneCallback::cc = cc;
+    engine = CS_QUERY_REGISTRY ((iObjectRegistry*)*cc, iEngine);
+  }
+  virtual ~celZoneCallback ()
+  {
+    SCF_DESTRUCT_IBASE ();
+  }
+
+  SCF_DECLARE_IBASE;
+
+  virtual void RegionLoaded (iCelRegion* region)
+  {
+    // @@@@@ We need some kind of error reporting!!!
+
+    // Now we traverse all newly loaded sectors so that we can
+    // create the requested entities in them.
+    // Find our region (CreateRegion() will find the region if the region
+    // already exists).
+    const char* regname = region->GetName ();
+    iRegion* reg = engine->CreateRegion (regname);
+    int i;
+    iSectorList* sl = engine->GetSectors ();
+    for (i = 0 ; i < sl->GetCount () ; i++)
+    {
+      iSector* sector = sl->Get (i);
+      // Only create entities if the sector is in the current region.
+      if (reg->IsInRegion (sector->QueryObject ()))
+        if (!cc->CreateEntitiesFromMap (sector, region))
+          return;
+    }
+  }
+
+  virtual void RegionUnloaded (iCelRegion* region)
+  {
+  }
+};
+
+SCF_IMPLEMENT_IBASE (celZoneCallback)
+  SCF_IMPLEMENTS_INTERFACE (iCelZoneCallback)
+SCF_IMPLEMENT_IBASE_END
+
+//------------------------------------------------------------------------
 
 CrystalCore::CrystalCore () : csApplicationFramework()
 {
@@ -77,53 +136,125 @@ static csVector3 GetConfigVector (csConfigAccess& config,
   return v;
 }
 
-bool CrystalCore::StartLevel (const char* regionname, const char* configname)
+// Transform a path so that every \ or / is replaced with $/.
+// If 'add_end' is true there will also be a $/ at the end if there
+// is not already one there.
+// The result of this function must be deleted with delete[].
+static char* TransformPath (const char* path, bool add_end)
 {
-  // First we add our configuration file to the system.
-  // After doing this we can get the values from that file.
-  csConfigAccess config;
-  config.AddConfig (object_reg, configname);
+  // The length we allocate below is enough in all cases.
+  char* npath = new char [strlen (path)*2+2+1];
+  char* np = npath;
+  bool lastispath = false;
+  while (*path)
+  {
+    if (*path == '/' || *path=='\\')
+    {
+      *np++ = '$';
+      *np++ = '/';
+      lastispath = true;
+    }
+    else
+    {
+      *np++ = *path;
+      lastispath = false;
+    }
+    path++;
+  }
+  if (add_end && !lastispath)
+  {
+    *np++ = '$';
+    *np++ = '/';
+  }
+  *np++ = 0;
+  return npath;
+}
 
-  // Now we construct the first part of our config name which is based
-  // on the regionname.
-  csString cfgkey = "CrystalCore.";
-  cfgkey += regionname;
-  cfgkey += ".";
+bool CrystalCore::SetVFSDirectory (const char* path)
+{
+  if (vfs->Exists (path))
+  {
+    if (!vfs->ChDir (path))
+      return ReportError ("Couldn't open '%s'!", path);
+    return true;
+  }
+
+  // First check if it is a zip file.
+  int pathlen = strlen (path);
+  bool is_zip = pathlen >= 5 && !strcmp (path+pathlen-4, ".zip");
+  char* npath = TransformPath (path, !is_zip);
+  bool rc = vfs->Mount ("/lev/cc", npath);
+  delete[] npath;
+  if (!rc)
+    return ReportError ("Couldn't mount '%s'!", path);
+  if (!vfs->ChDir ("/lev/cc"))
+    return ReportError ("Couldn't open '%s'!", path);
+  return true;
+}
+
+csPtr<iDocument> CrystalCore::LoadXML (const char* file)
+{
+  csRef<iDocumentSystem> docsys = CS_QUERY_REGISTRY (object_reg,
+  	iDocumentSystem);
+  csRef<iDocument> doc = docsys->CreateDocument ();
+  // First read the file from vfs.
+  csRef<iDataBuffer> buf = vfs->ReadFile (file);
+  if (!buf)
+  {
+    ReportError ("Couldn't load XML file '%s'!", file);
+    return 0;
+  }
+  // Then parse it.
+  const char* error = doc->Parse (buf);
+  if (error != 0)
+  {
+    ReportError ("XML parser error for file '%s': %s!", file, error);
+    return 0;
+  }
+  return csPtr<iDocument> (doc);
+}
+
+bool CrystalCore::StartLevel (const char* leveldir)
+{
+  // Make 'leveldir' current vfs directory.
+  if (!SetVFSDirectory (leveldir))
+    return false;
+
+  // Load 'level.xml' there.
+  csRef<iDocument> leveldoc = LoadXML ("level.xml");
+  if (!leveldoc)
+    return false;
+  csRef<iDocumentNode> levelnode = leveldoc->GetRoot ()->GetNode ("level");
+  if (!levelnode)
+    return ReportError ("level.xml in '%s' is not a valid level file!",
+    	leveldir);
 
   // To start a level we basically create the level entity,
-  // assign it the cc_level behaviour and then setup the pcregion
-  // property class which will load the actual map.
-  level = pl->CreateEntity ("ent_level", bl,
-  	config->GetStr (cfgkey+"Behaviour", "cc_level"),
-  	"pcregion",	// Keep level data in this property class.
+  // assign it the cc_level behaviour and then setup the pczonemanager
+  // property class which will load the actual levels.
+  level = pl->CreateEntity ("ent_level", bl, "cc_level",
+  	"pczonemanager",	// Keep level data in this property class.
 	0);
   if (!level) return false;
 
-  // Now get the iPcRegion interface so we can set the file to load.
-  csRef<iPcRegion> pcregion = CEL_QUERY_PROPCLASS_ENT (level, iPcRegion);
-  csString vfspath = config->GetStr (cfgkey+"VFSPath");
-  pcregion->SetWorldFile (vfspath, "world");
-  pcregion->SetRegionName (regionname);
-  if (!pcregion->Load ())
-    return ReportError ("Couldn't load region '%s' at vfs path '%s'!",
-    	regionname, (const char*)vfspath);
+  // Now get the iPcZoneManager interface so we can setup the level.
+  csRef<iPcZoneManager> zonemgr = CEL_QUERY_PROPCLASS_ENT (level,
+  	iPcZoneManager);
 
-  // Now we traverse all newly loaded sectors so that we can
-  // create the requested entities in them.
-  csRef<iEngine> engine = CS_QUERY_REGISTRY (object_reg, iEngine);
-  // Find our region (CreateRegion() will find the region if the region
-  // already exists).
-  iRegion* region = engine->CreateRegion (regionname);
-  int i;
-  iSectorList* sl = engine->GetSectors ();
-  for (i = 0 ; i < sl->GetCount () ; i++)
-  {
-    iSector* sector = sl->Get (i);
-    // Only create entities if the sector is in the current region.
-    if (region->IsInRegion (sector->QueryObject ()))
-      if (!CreateEntitiesFromMap (sector))
-        return false;
-  }
+  // Setup a callback so we can create entities from the loaded map
+  // files. We cannot easily predict when the zone manager loads new
+  // regions so we need to setup a callback so we can create entities
+  // as soon as a new region is created by the zone manager.
+  celZoneCallback* cb = new celZoneCallback (this);
+  zonemgr->AddZoneCallback (cb);
+  cb->DecRef ();
+
+  // Create the levelloader to load our level.
+  ccLevelLoader loader (this);
+  if (!loader.ParseLevel (levelnode, zonemgr))
+    return false;
+  level_start_region = loader.GetStartRegion ();
+  level_start_name = loader.GetStartName ();
 
   return true;
 }
@@ -154,10 +285,12 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
 
   // Get the iPcCamera interface so that we can set the camera.
   csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (player, iPcCamera);
-  // Get the region from the level entity which should have been created
+  // Get the zone manager from the level entity which should have been created
   // by now.
-  csRef<iPcRegion> pcregion = CEL_QUERY_PROPCLASS_ENT (level, iPcRegion);
-  pccamera->SetRegion (pcregion);
+  csRef<iPcZoneManager> pczonemgr = CEL_QUERY_PROPCLASS_ENT (level,
+  	iPcZoneManager);
+  pccamera->SetZoneManager (pczonemgr, true, level_start_region,
+  	level_start_name);
 
   pccamera->SetMode (iPcCamera::firstperson);
   pccamera->SetSpringParameters (
@@ -217,7 +350,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   pcmesh->SetMesh (
 	config->GetStr (cfgkey+"ModelName", "box"),
 	config->GetStr (cfgkey+"ModelFile", "/this/data/testlevel/box"));
-  pcmesh->MoveMesh (pcregion->GetStartSector(), pcregion->GetStartPosition ());
+  pczonemgr->PointMesh (pcmesh, level_start_region, level_start_name);
 
   // Get iPcLinearMovement so we can setup the movement system.
   csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (player,
@@ -261,7 +394,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
 }
 
 bool CrystalCore::CreateEntityFromMap (const char* entityname, iSector* sector,
-  	const csVector3& pos)
+  	const csVector3& pos, iCelRegion* region)
 {
   // First we try to find the config file that belongs to this type of
   // entity.
@@ -291,6 +424,10 @@ bool CrystalCore::CreateEntityFromMap (const char* entityname, iSector* sector,
   	0);
   if (!entity) return false;
 
+  // Associate this entity with the region so that it will be removed
+  // later when the region is unloaded.
+  region->AssociateEntity (entity);
+
   // Get the iPcMesh interface so we can load the right mesh
   // for our entity.
   csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (entity, iPcMesh);
@@ -310,7 +447,7 @@ bool CrystalCore::CreateEntityFromMap (const char* entityname, iSector* sector,
   return true;
 }
 
-bool CrystalCore::CreateEntitiesFromMap (iSector* sector)
+bool CrystalCore::CreateEntitiesFromMap (iSector* sector, iCelRegion* region)
 {
   // We use the iObject system here to find all the key/value pairs
   // in this sector. That way we can find the entities to create.
@@ -329,7 +466,7 @@ bool CrystalCore::CreateEntitiesFromMap (iSector* sector)
 	// csScanStr is a little bit more powerful then sscanf.
 	csScanStr (kp->GetValue ("position"), "%f,%f,%f",
 		&pos.x, &pos.y, &pos.z);
-        if (!CreateEntityFromMap (entityname, sector, pos))
+        if (!CreateEntityFromMap (entityname, sector, pos, region))
 	  return ReportError ("Error creating entity '%s' in sector '%s'!",
 	  	entityname, sector->QueryObject ()->GetName ());
       }
@@ -414,6 +551,8 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
 	CS_REQUEST_LEVELLOADER,
 	CS_REQUEST_REPORTER,
 	CS_REQUEST_REPORTERLISTENER,
+	CS_REQUEST_PLUGIN ("crystalspace.documentsystem.xmlread",
+		iDocumentSystem),
 	CS_REQUEST_PLUGIN ("cel.physicallayer", iCelPlLayer),
 	CS_REQUEST_PLUGIN ("cel.persistance.classic", iCelPersistance),
 	CS_REQUEST_PLUGIN ("crystalspace.collisiondetection.opcode",
@@ -437,7 +576,6 @@ void CrystalCore::OnExit ()
 {
 }
 
-//void CrystalCore::Start ()
 bool CrystalCore::Application ()
 {
   // Open the main system. This will open all the previously loaded plug-ins.
@@ -456,6 +594,10 @@ bool CrystalCore::Application ()
   if (!loader)
     return ReportError ("Can't find the map loader!");
 
+  vfs = CS_QUERY_REGISTRY (object_reg, iVFS);
+  if (!vfs)
+    return ReportError ("Can't find the virtual file system!");
+
   pl = CS_QUERY_REGISTRY (object_reg, iCelPlLayer);
   if (!pl)
     return ReportError ("Can't find the CEL physical layer!");
@@ -466,8 +608,6 @@ bool CrystalCore::Application ()
 
   // For CEL we also need to load all property class factories that
   // we will need in the game.
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.region"))
-    return ReportError ("Error loading pcregion! factory");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.camera"))
     return ReportError ("Error loading pccamera factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.mesh"))
@@ -482,6 +622,8 @@ bool CrystalCore::Application ()
     return ReportError ("Error loading pccolldet factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.actormove"))
     return ReportError ("Error loading pcactormove factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.zonemanager"))
+    return ReportError ("Error loading pczonemanager factory!");
 
   // Here we create an instance of our own behaviour layer and register
   // that to the physical layer.
@@ -494,10 +636,17 @@ bool CrystalCore::Application ()
 
   // This is temporary. In the future we will start levels from within
   // a game menu. But we don't have a menu system yet.
-  if (!StartLevel (
-  	app_cfg->GetStr ("CrystalCore.Level.Name"),
-	app_cfg->GetStr ("CrystalCore.Level.Config")))
-    return ReportError ("Could not open level!");
+  // First we check if there is a level file given on the commandline. If
+  // yes then we use that. Otherwise we use the level file as given
+  // in the 'CrystalCore.DefaultLevel' config. Note that the default level
+  // is a directory in which we will try to find 'level.xml'.
+  csRef<iCommandLineParser> cmdline = CS_QUERY_REGISTRY (object_reg,
+  	iCommandLineParser);
+  const char* level;
+  if (!(level = cmdline->GetName ()))
+    level = app_cfg->GetStr ("CrystalCore.DefaultLevel");
+  if (!StartLevel (level))
+    return ReportError ("Could not open level '%s'!", level);
 
   // Create our player.
   if (!CreatePlayer (

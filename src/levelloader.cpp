@@ -1,0 +1,207 @@
+/*
+    Copyright (C) 2004 by Jorrit Tyberghein
+    
+    This file is part of Crystal Core.
+
+    Crystal Core is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
+
+    Crystal Core is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Crystal Core; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+*/
+
+#include "crystalcore.h"
+
+// CS Includes
+#include "iutil/vfs.h"
+#include "iutil/document.h"
+
+// CEL Includes
+#include "propclass/zone.h"
+
+// CC Includes
+#include "levelloader.h"
+
+enum
+{
+  XMLTOKEN_REGION = 1,
+  XMLTOKEN_ZONE,
+  XMLTOKEN_START,
+  XMLTOKEN_NAME,
+  XMLTOKEN_MAP
+};
+
+ccLevelLoader::ccLevelLoader (CrystalCore* cc)
+{
+  ccLevelLoader::cc = cc;
+  xmltokens.Register ("region", XMLTOKEN_REGION);
+  xmltokens.Register ("zone", XMLTOKEN_ZONE);
+  xmltokens.Register ("start", XMLTOKEN_START);
+  xmltokens.Register ("name", XMLTOKEN_NAME);
+  xmltokens.Register ("map", XMLTOKEN_MAP);
+}
+
+ccLevelLoader::~ccLevelLoader ()
+{
+}
+
+bool ccLevelLoader::ParseRegion (iDocumentNode* regionnode, iCelRegion* region)
+{
+  csRef<iDocumentNodeIterator> it = regionnode->GetNodes ();
+  while (it->HasNext ())
+  {
+    csRef<iDocumentNode> child = it->Next ();
+    if (child->GetType () != CS_NODE_ELEMENT) continue;
+    const char* value = child->GetValue ();
+    csStringID id = xmltokens.Request (value);
+    switch (id)
+    {
+      case XMLTOKEN_MAP:
+	{
+	  const char* file = child->GetAttributeValue ("file");
+	  if (!file)
+            return cc->ReportError ("'file' attribute is missing for the map!");
+	  iCelMapFile* mapfile = region->CreateMapFile ();
+          if (!mapfile)
+            return cc->ReportError ("Error creating map '%s'!", file);
+	  mapfile->SetPath (file);
+	}
+        break;
+      default:
+        return cc->ReportError ("Unknown token '%s' in the region!", value);
+    }
+  }
+
+  return true;
+}
+
+bool ccLevelLoader::ParseZone (iDocumentNode* zonenode, iCelZone* zone,
+	iPcZoneManager* zonemgr)
+{
+  csRef<iDocumentNodeIterator> it = zonenode->GetNodes ();
+  while (it->HasNext ())
+  {
+    csRef<iDocumentNode> child = it->Next ();
+    if (child->GetType () != CS_NODE_ELEMENT) continue;
+    const char* value = child->GetValue ();
+    csStringID id = xmltokens.Request (value);
+    switch (id)
+    {
+      case XMLTOKEN_REGION:
+	{
+	  const char* regionname = child->GetContentsValue ();
+	  if (!regionname)
+            return cc->ReportError ("Region name missing for zone!");
+          iCelRegion* region = zonemgr->FindRegion (regionname);
+          if (!region)
+            return cc->ReportError ("Can't find region '%s'!", regionname);
+	  zone->LinkRegion (region);
+	}
+        break;
+      default:
+        return cc->ReportError ("Unknown token '%s' in the zone!", value);
+    }
+  }
+
+  return true;
+}
+
+bool ccLevelLoader::ParseStart (iDocumentNode* startnode,
+	iPcZoneManager* zonemgr)
+{
+  csRef<iDocumentNodeIterator> it = startnode->GetNodes ();
+  while (it->HasNext ())
+  {
+    csRef<iDocumentNode> child = it->Next ();
+    if (child->GetType () != CS_NODE_ELEMENT) continue;
+    const char* value = child->GetValue ();
+    csStringID id = xmltokens.Request (value);
+    switch (id)
+    {
+      case XMLTOKEN_REGION:
+	{
+	  const char* regionname = child->GetContentsValue ();
+	  if (!regionname)
+            return cc->ReportError ("Region name missing for start!");
+          iCelRegion* region = zonemgr->FindRegion (regionname);
+          if (!region)
+            return cc->ReportError ("Can't find region '%s'!", regionname);
+	  delete[] start_region;
+	  start_region = regionname;
+	}
+        break;
+      case XMLTOKEN_NAME:
+	{
+	  const char* startname = child->GetContentsValue ();
+	  if (!startname)
+            return cc->ReportError ("Name missing for start!");
+	  delete[] start_name;
+	  start_name = startname;
+	}
+        break;
+      default:
+        return cc->ReportError ("Unknown token '%s' in the start section!",
+		value);
+    }
+  }
+
+  return true;
+}
+
+bool ccLevelLoader::ParseLevel (iDocumentNode* levelnode,
+	iPcZoneManager* zonemgr)
+{
+  csRef<iDocumentNodeIterator> it = levelnode->GetNodes ();
+  while (it->HasNext ())
+  {
+    csRef<iDocumentNode> child = it->Next ();
+    if (child->GetType () != CS_NODE_ELEMENT) continue;
+    const char* value = child->GetValue ();
+    csStringID id = xmltokens.Request (value);
+    switch (id)
+    {
+      case XMLTOKEN_REGION:
+	{
+	  const char* regionname = child->GetAttributeValue ("name");
+	  if (!regionname)
+            return cc->ReportError ("Region name missing!");
+          iCelRegion* region = zonemgr->CreateRegion (regionname);
+          if (!region)
+            return cc->ReportError ("Error creating region '%s'!", regionname);
+	  if (!ParseRegion (child, region))
+	    return false;
+	}
+        break;
+      case XMLTOKEN_ZONE:
+        {
+	  const char* zonename = child->GetAttributeValue ("name");
+	  if (!zonename)
+            return cc->ReportError ("Zone name missing!");
+          iCelZone* zone = zonemgr->CreateZone (zonename);
+          if (!zone)
+            return cc->ReportError ("Error creating zone '%s'!", zonename);
+	  if (!ParseZone (child, zone, zonemgr))
+	    return false;
+	}
+        break;
+      case XMLTOKEN_START:
+	if (!ParseStart (child, zonemgr))
+	  return false;
+        break;
+      default:
+        return cc->ReportError ("Unknown token '%s' in the level!",
+		value);
+    }
+  }
+
+  return true;
+}
+

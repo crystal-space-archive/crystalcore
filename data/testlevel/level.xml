@@ -1,0 +1,12 @@
+<level name="test" description="Crystal Core Test Level">
+    <region name="base">
+    	<map name="testworld" file="world" />
+    </region>
+    <zone name="main">
+    	<region>base</region>
+    </zone>
+    <start>
+    	<region>base</region>
+    </start>
+</level>
+

@@ -24,6 +24,7 @@
 // CS Includes
 #include "csutil/ref.h"
 #include "csutil/csbaseeventh.h"
+#include "csutil/csstring.h"
 #include "cstool/csapplicationframework.h"
 
 #include "ivideo/graph3d.h"
@@ -36,9 +37,11 @@
 
 struct iObjectRegistry;
 struct iEvent;
+struct iVFS;
 struct iCelPlLayer;
 struct iCelBlLayer;
 struct iCelEntity;
+struct iCelRegion;
 
 /**
  * This is the main class of the Crystal Core project. It contains the
@@ -59,6 +62,11 @@ private:
   csRef<iLoader> loader;
 
   /**
+   * A pointer to vfs;
+   */
+  csRef<iVFS> vfs;
+
+  /**
    * The app config manager.
    */
   csRef<iConfigManager> app_cfg;
@@ -77,6 +85,9 @@ private:
    * The reference to our level entity. This is created by StartLevel().
    */
   csRef<iCelEntity> level;
+  /// Start location in our level.
+  csString level_start_region;
+  csString level_start_name;
 
   /**
    * The reference to our player entity. This is created by CreatePlayer().
@@ -102,14 +113,6 @@ private:
    * csevKeyboard event.
    */
   virtual bool OnKeyboard (iEvent &event);
-
-  /**
-   * StartLevel() calls this function for a sector to find all
-   * entities in that sector. This will create all entities it
-   * can find in that sector (using key-value pairs with key name
-   * equal to 'CrystalCore.Entity'). Returns false on failure.
-   */
-  bool CreateEntitiesFromMap (iSector* sector);
 
 public:
   /**
@@ -148,19 +151,18 @@ public:
 
   /**
    * Start a level on the given vfs path. This function will load the
-   * requested world file. The world file should contain the needed logic
-   * to fire up the CEL entities.
+   * level.xml file it can find in the given directory. This level
+   * descriptor file will describe the zones, regions, and maps that
+   * are needed to fire a level.
    * This function returns false if there is a failure to load the level.
    * The error will be already reported.
-   * The 'configname' is the name of the configuration file used to
-   * setup this level.
    * This function will also find all entities in the world file and create
    * CEL entities for them. Entities in the world file are are indicated as
    * follows:
    *   <key name="CrystalCore.Entity" type="<type>" position="<x>,<y>,<z>" />
    * These are placed in a sector.
    */
-  bool StartLevel (const char* regionname, const char* configname);
+  bool StartLevel (const char* leveldir);
 
   /**
    * Create the player entity.
@@ -173,7 +175,29 @@ public:
    * Create a entity (usually called from within StartLevel()).
    */
   bool CreateEntityFromMap (const char* entityname, iSector* sector,
-  	const csVector3& pos);
+  	const csVector3& pos, iCelRegion* region);
+
+  /**
+   * StartLevel() calls this function for a sector to find all
+   * entities in that sector. This will create all entities it
+   * can find in that sector (using key-value pairs with key name
+   * equal to 'CrystalCore.Entity'). Returns false on failure.
+   */
+  bool CreateEntitiesFromMap (iSector* sector, iCelRegion* region);
+
+  /**
+   * Load an XML file in a document. Returns 0 on failure.
+   */
+  csPtr<iDocument> LoadXML (const char* file);
+
+  /**
+   * Set the VFS current directory to the given path. Path can be a
+   * VFS directory in which case it will simply be used as is.
+   * Path can also be a real world directory or zip file in which
+   * case the directory will be mounted to a temporary VFS directory.
+   * Returns false on failure.
+   */
+  bool SetVFSDirectory (const char* path);
 };
 
 #endif

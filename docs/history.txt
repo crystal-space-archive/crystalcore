@@ -3,6 +3,19 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+8-Jul-2004
+	- Jorrit implemented a completely new system to load levels based
+	  on the new pczonemanager property class in CEL. Basically with
+	  every level you associate a 'level.xml' descriptor file which will
+	  describe the level, zones, regions, and map files used to build
+	  the level. By using this system, CC levels become fully standalone
+	  (i.e. if you distribute a level with a 'level.xml' file included
+	  then CC can run it) and CC will also support dynamic loading for
+	  big levels. Currently this part is not yet implemented in CEL.
+	- Jorrit changed CC so that by default it loads data/testlevel
+	  but you can now also specify another level on the commandline.
+	  This can be a VFS path (excluding the 'level.xml' name), a real
+	  path, or the name of a zip file.
 6-Jul-2004
 	- Eric Sunshine fixed bug in CrystalCore::OnInitialize() where it asked
 	  SCF to scan CEL plugin directory multiple times.
