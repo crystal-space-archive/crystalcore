@@ -4,8 +4,8 @@ http://www.crystalspaced3d.org/
 The history order is reversed so that new features are at the top.
 
 25-Mar-2005
-	- Eric Sunshine updated Autoconf and Jam files from master copies in CS
-	  repository.
+	- Eric Sunshine updated Autoconf, Jam and msvcgen files from master
+	  copies in CS repository.
 	- Eric Sunshine updated CEL for consolidation of CS libraries (csutil,
 	  etc.) into `crystalspace'.
 2-Mar-2005
