@@ -89,7 +89,7 @@ static csVector3 GetConfigVector (csConfigAccess& config,
 bool CrystalCore::StartLevel (const char* leveldir)
 {
   // Make 'leveldir' current vfs directory.
-  if (!vfs->ChDirAuto (leveldir))
+  if (!vfs->ChDirAuto (leveldir, 0, 0, "world"))
     return false;
 
   // Load 'level.xml' there.
