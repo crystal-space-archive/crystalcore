@@ -23,4 +23,5 @@ Description distclean : "Remove built targets and configuration" ;
 Description maintainerclean :
     "Remove built targets, configuration, and generated files." ;
 
+SubInclude TOP mk ;
 SubInclude TOP src ;

@@ -7,4 +7,4 @@
 	  not LGPL!
 	- Jorrit enhanced Crystal Core so that it does the basic setup,
 	  opens a window and listens for escape to exit.
-
+	- res added some VC projects.
