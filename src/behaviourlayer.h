@@ -21,9 +21,6 @@
 #ifndef __CC_BEHAVIOURLAYER__
 #define __CC_BEHAVIOURLAYER__
 
-// CS Includes
-#include "csutil/strset.h"
-
 // CEL Includes
 #include "behaviourlayer/bl.h"
 
@@ -43,12 +40,6 @@ class ccBehaviourLayer : public iCelBlLayer
 private:
   CrystalCore* app;
 
-  // This is a string set that is used to optimize message handling
-  // for all behaviours. When a message from a property class arrives
-  // to a behaviour this is a string. We map that string to an ID
-  // in this stringset. Then we can use that ID to compare.
-  csStringSet stringset;
-
 public:
   // Constructor.
   ccBehaviourLayer (CrystalCore* app);
@@ -67,9 +58,9 @@ public:
   virtual iCelBehaviour* CreateBehaviour (iCelEntity* entity, const char* name);
 
   /**
-   * Get the string set for behaviour messages.
+   * Get the Crystal Core application class.
    */
-  csStringSet& GetStringSet () { return stringset; }
+  CrystalCore* GetApplication () const { return app; }
 };
 
 #endif

@@ -22,11 +22,13 @@
 
 // CS Includes
 #include "csgeom/vector3.h"
+
 #include "iengine/mesh.h"
 #include "imesh/object.h"
 #include "imesh/spritecal3d.h"
 
 // CEL Includes
+#include "physicallayer/pl.h"
 #include "physicallayer/propclas.h"
 #include "physicallayer/entity.h"
 #include "propclass/actormove.h"
@@ -38,24 +40,23 @@
 ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
 	: ccBehaviourBase (bl, entity)
 {
-  csStringSet& set = bl->GetStringSet ();
-  id_pckeyinput_forward1 = set.Request ("pckeyinput_forward1");
-  id_pckeyinput_forward0 = set.Request ("pckeyinput_forward0");
-  id_pckeyinput_backward1 = set.Request ("pckeyinput_backward1");
-  id_pckeyinput_backward0 = set.Request ("pckeyinput_backward0");
-  id_pckeyinput_rotateleft1 = set.Request ("pckeyinput_rotateleft1");
-  id_pckeyinput_rotateleft0 = set.Request ("pckeyinput_rotateleft0");
-  id_pckeyinput_rotateright1 = set.Request ("pckeyinput_rotateright1");
-  id_pckeyinput_rotateright0 = set.Request ("pckeyinput_rotateright0");
-  id_pckeyinput_strafeleft1 = set.Request ("pckeyinput_strafeleft1");
-  id_pckeyinput_strafeleft0 = set.Request ("pckeyinput_strafeleft0");
-  id_pckeyinput_straferight1 = set.Request ("pckeyinput_straferight1");
-  id_pckeyinput_straferight0 = set.Request ("pckeyinput_straferight0");
-  id_pckeyinput_jump1 = set.Request ("pckeyinput_jump1");
-  id_pckeyinput_jump0 = set.Request ("pckeyinput_jump0");
-  id_pckeyinput_run1 = set.Request ("pckeyinput_run1");
-  id_pckeyinput_run0 = set.Request ("pckeyinput_run0");
-  id_pckeyinput_cammode1 = set.Request ("pckeyinput_cammode1");
+  id_pckeyinput_forward1 = pl->FetchStringID ("pckeyinput_forward1");
+  id_pckeyinput_forward0 = pl->FetchStringID ("pckeyinput_forward0");
+  id_pckeyinput_backward1 = pl->FetchStringID ("pckeyinput_backward1");
+  id_pckeyinput_backward0 = pl->FetchStringID ("pckeyinput_backward0");
+  id_pckeyinput_rotateleft1 = pl->FetchStringID ("pckeyinput_rotateleft1");
+  id_pckeyinput_rotateleft0 = pl->FetchStringID ("pckeyinput_rotateleft0");
+  id_pckeyinput_rotateright1 = pl->FetchStringID ("pckeyinput_rotateright1");
+  id_pckeyinput_rotateright0 = pl->FetchStringID ("pckeyinput_rotateright0");
+  id_pckeyinput_strafeleft1 = pl->FetchStringID ("pckeyinput_strafeleft1");
+  id_pckeyinput_strafeleft0 = pl->FetchStringID ("pckeyinput_strafeleft0");
+  id_pckeyinput_straferight1 = pl->FetchStringID ("pckeyinput_straferight1");
+  id_pckeyinput_straferight0 = pl->FetchStringID ("pckeyinput_straferight0");
+  id_pckeyinput_jump1 = pl->FetchStringID ("pckeyinput_jump1");
+  id_pckeyinput_jump0 = pl->FetchStringID ("pckeyinput_jump0");
+  id_pckeyinput_run1 = pl->FetchStringID ("pckeyinput_run1");
+  id_pckeyinput_run0 = pl->FetchStringID ("pckeyinput_run0");
+  id_pckeyinput_cammode1 = pl->FetchStringID ("pckeyinput_cammode1");
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()

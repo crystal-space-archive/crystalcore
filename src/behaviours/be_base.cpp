@@ -22,6 +22,7 @@
 
 // CC Includes
 #include "be_base.h"
+#include "../application.h"
 
 SCF_IMPLEMENT_IBASE (ccBehaviourBase)
   SCF_IMPLEMENTS_INTERFACE (iCelBehaviour)
@@ -31,6 +32,7 @@ ccBehaviourBase::ccBehaviourBase (ccBehaviourLayer* bl, iCelEntity* entity)
 {
   SCF_CONSTRUCT_IBASE (0);
   ccBehaviourBase::bl = bl;
+  pl = bl->GetApplication ()->GetPL ();
   ccBehaviourBase::entity = entity;
 }
 
@@ -52,7 +54,7 @@ bool ccBehaviourBase::SendMessage (const char* msg_id,
 bool ccBehaviourBase::SendMessageV (const char* msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg)
 {
-  csStringID id = bl->GetStringSet ().Request (msg_id);
+  csStringID id = pl->FetchStringID (msg_id);
   return SendMessage (id, ret, params, arg);
 }
 

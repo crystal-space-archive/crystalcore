@@ -28,6 +28,7 @@
 #include "../behaviourlayer.h"
 
 class ccBehaviourLayer;
+struct iCelPlLayer;
 
 /**
  * This is the base behaviour for all entities in Crystal Core.
@@ -39,6 +40,7 @@ class ccBehaviourBase : public iCelBehaviour
 {
 protected:
   ccBehaviourLayer* bl;
+  iCelPlLayer* pl;
 
   // Entity associated with this behaviour.
   iCelEntity* entity;

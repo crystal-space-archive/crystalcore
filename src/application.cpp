@@ -65,59 +65,6 @@
 
 //------------------------------------------------------------------------
 
-class celZoneCallback : public iCelZoneCallback
-{
-private:
-  CrystalCore* cc;
-  csRef<iEngine> engine;
-
-public:
-  celZoneCallback (CrystalCore* cc)
-  {
-    SCF_CONSTRUCT_IBASE (0);
-    celZoneCallback::cc = cc;
-    engine = CS_QUERY_REGISTRY ((iObjectRegistry*)*cc, iEngine);
-  }
-  virtual ~celZoneCallback ()
-  {
-    SCF_DESTRUCT_IBASE ();
-  }
-
-  SCF_DECLARE_IBASE;
-
-  virtual void RegionLoaded (iCelRegion* region)
-  {
-    // @@@@@ We need some kind of error reporting!!!
-
-    // Now we traverse all newly loaded sectors so that we can
-    // create the requested entities in them.
-    // Find our region (CreateRegion() will find the region if the region
-    // already exists).
-    const char* regname = region->GetName ();
-    iRegion* reg = engine->CreateRegion (regname);
-    int i;
-    iSectorList* sl = engine->GetSectors ();
-    for (i = 0 ; i < sl->GetCount () ; i++)
-    {
-      iSector* sector = sl->Get (i);
-      // Only create entities if the sector is in the current region.
-      if (reg->IsInRegion (sector->QueryObject ()))
-        if (!cc->CreateEntitiesFromMap (sector, region))
-          return;
-    }
-  }
-
-  virtual void RegionUnloaded (iCelRegion* region)
-  {
-  }
-};
-
-SCF_IMPLEMENT_IBASE (celZoneCallback)
-  SCF_IMPLEMENTS_INTERFACE (iCelZoneCallback)
-SCF_IMPLEMENT_IBASE_END
-
-//------------------------------------------------------------------------
-
 CrystalCore::CrystalCore () : csApplicationFramework()
 {
   SetApplicationName ("crystalcore");
@@ -240,14 +187,6 @@ bool CrystalCore::StartLevel (const char* leveldir)
   // Now get the iPcZoneManager interface so we can setup the level.
   csRef<iPcZoneManager> zonemgr = CEL_QUERY_PROPCLASS_ENT (level,
   	iPcZoneManager);
-
-  // Setup a callback so we can create entities from the loaded map
-  // files. We cannot easily predict when the zone manager loads new
-  // regions so we need to setup a callback so we can create entities
-  // as soon as a new region is created by the zone manager.
-  celZoneCallback* cb = new celZoneCallback (this);
-  zonemgr->AddZoneCallback (cb);
-  cb->DecRef ();
 
   // Create the levelloader to load our level.
   ccLevelLoader loader (this);
@@ -589,6 +528,10 @@ bool CrystalCore::Application ()
   g3d = CS_QUERY_REGISTRY (object_reg, iGraphics3D);
   if (!g3d)
     return ReportError ("Can't find 3D renderer!");
+
+  engine = CS_QUERY_REGISTRY (object_reg, iEngine);
+  if (!engine)
+    return ReportError ("Can't find 3D engine!");
 
   loader = CS_QUERY_REGISTRY (object_reg, iLoader);
   if (!loader)

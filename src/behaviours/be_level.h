@@ -24,6 +24,7 @@
 // CC Includes
 #include "be_base.h"
 
+struct iCelRegion;
 class ccBehaviourLayer;
 
 /**
@@ -32,6 +33,17 @@ class ccBehaviourLayer;
 class ccBehaviourLevel : public ccBehaviourBase
 {
 private:
+  // Here we remember all id's that we need for handling messages
+  // in this behaviour.
+  csStringID id_pczonemanager_addregion;
+  csStringID id_pczonemanager_remregion;
+
+  csStringID id_par_region;
+
+  // This function will create all entities in a newly loaded
+  // region. It will be called upon receiving the pczonemanager_addregion
+  // message.
+  void LoadEntitiesInRegion (iCelRegion* region);
 
 public:
   // Constructor.

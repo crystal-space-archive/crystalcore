@@ -38,6 +38,8 @@
 struct iObjectRegistry;
 struct iEvent;
 struct iVFS;
+struct iEngine;
+struct iGraphics3D;
 struct iCelPlLayer;
 struct iCelBlLayer;
 struct iCelEntity;
@@ -55,6 +57,11 @@ private:
    * A pointer to the 3D renderer plugin.
    */
   csRef<iGraphics3D> g3d;
+
+  /**
+   * A pointer to the 3D engine.
+   */
+  csRef<iEngine> engine;
 
   /**
    * A pointer to the map loader plugin.
@@ -125,6 +132,16 @@ public:
    * Destructor.
    */
   virtual ~CrystalCore ();
+
+  /**
+   * Get the engine.
+   */
+  iEngine* GetEngine () const { return engine; }
+
+  /**
+   * Get the physical layer.
+   */
+  iCelPlLayer* GetPL () const { return pl; }
 
   /**
    * Final cleanup.
