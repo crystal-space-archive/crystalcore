@@ -43,6 +43,9 @@
 #include "physicallayer/propclas.h"
 #include "propclass/region.h"
 #include "propclass/camera.h"
+#include "propclass/mesh.h"
+#include "propclass/input.h"
+#include "propclass/linmove.h"
 
 // CC Includes
 #include "application.h"
@@ -51,6 +54,10 @@
 CrystalCore::CrystalCore () : csApplicationFramework()
 {
   SetApplicationName ("crystalcore");
+}
+
+CrystalCore::~CrystalCore ()
+{
 }
 
 bool CrystalCore::StartLevel (const char* regionname, const char* vfspath)
@@ -77,7 +84,10 @@ bool CrystalCore::StartLevel (const char* regionname, const char* vfspath)
 bool CrystalCore::CreatePlayer (const char* playername)
 {
   player = pl->CreateEntity ("ent_player", bl, "cc_player",
-	"pccamera",	// The player has a camera.
+	"pccamera",		// The player has a camera.
+	"pcmesh",		// This is the mesh for the player.
+	"pclinearmovement",	// Movement system property class.
+	"pckeyinput",		// Keyboard movement.
   	0);
   if (!player) return false;
 
@@ -86,8 +96,29 @@ bool CrystalCore::CreatePlayer (const char* playername)
   // Get the region from the level entity which should have been created
   // by now.
   csRef<iPcRegion> pcregion = CEL_QUERY_PROPCLASS_ENT (level, iPcRegion);
-  CS_ASSERT (pcregion != 0);
   pccamera->SetRegion (pcregion);
+  pccamera->SetMode (iPcCamera::follow);
+  pccamera->SetFollowPos (csVector3 (0, 1, 3), csVector3 (0, 0, 0));
+
+  // Get the iPcMesh interface so we can load the right mesh
+  // for our player.
+  csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (player, iPcMesh);
+  // @@@ Don't use /this!
+  pcmesh->SetMesh ("box", "/this/data/testlevel/box");
+  pcmesh->MoveMesh (pcregion->GetStartSector (), pcregion->GetStartPosition ());
+
+  // Get iPcLinearMovement so we can setup the movement system.
+  csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (player,
+  	iPcLinearMovement);
+  pclinmove->InitCD (csVector3 (.5, 1.0 / 3.0, .5),
+  	csVector3 (.5, 2.0 / 3.0, .5),
+	csVector3 (0, 0, 0));
+
+  // Get iPcCommandInput so we can do key bindings. The behaviour layer
+  // will interprete the commands so the actor can move.
+  csRef<iPcCommandInput> pcinput = CEL_QUERY_PROPCLASS_ENT (player,
+  	iPcCommandInput);
+  pcinput->Bind ("up", "forward");
 
   return true;
 }
@@ -221,6 +252,12 @@ bool CrystalCore::Application ()
     return ReportError ("Error loading pcmesh factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.solid"))
     return ReportError ("Error loading pcsolid factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.linmove"))
+    return ReportError ("Error loading pclinmove factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.pckeyinput"))
+    return ReportError ("Error loading pckeyinput factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.colldet"))
+    return ReportError ("Error loading pccolldet factory!");
 
   // Here we create an instance of our own behaviour layer and register
   // that to the physical layer.

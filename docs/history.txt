@@ -10,6 +10,9 @@
 	  which is added to the player. Very primitive still :-)
 	- Jorrit fixed CrystalCore for the reversal of the Free() removal
 	  in csApplicationFramework.
+	- Jorrit changed the player entity to use the linmove system
+	  for movement. There are no key bindings yet so you can no longer
+	  move now.
 10-May-2004
 	- Jorrit added ccBehaviourLevel. This behaviour is responsible for
 	  managing a level.

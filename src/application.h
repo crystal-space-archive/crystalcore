@@ -106,6 +106,11 @@ public:
   CrystalCore ();
 
   /**
+   * Destructor.
+   */
+  virtual ~CrystalCore ();
+
+  /**
    * Final cleanup.
    */
   virtual void OnExit ();
