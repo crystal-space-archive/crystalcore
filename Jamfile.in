@@ -32,8 +32,9 @@ Help maintainerclean :
     "Remove built targets, configuration, and generated files." ;
 
 # Enable msvcgen.
-MsvcGenSubDir TOP mk visualc ;
-MsvcGenTemplateDir TOP mk msvcgen template ;
+MsvcGenSubDir TOP mk msvc : 6 ;
+MsvcGenSubDir TOP mk msvc : 7 ;
+MsvcGenTemplateDir TOP mk msvcgen ;
 MsvcGenWorkspace crystalcore ;
 
 MsvcGenConfig CRYSTAL.AVAILABLE : yes ;

@@ -3,6 +3,13 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+3-Sep-2004
+	- Eric Sunshine upgraded CEL to completely new (from scratch) msvcgen
+	  facility based upon Template Toolkit.
+	- Eric Sunshine relocated the MSVC6 and MSVC7 project files from
+	  mk/visualc6 and visualc7 to the shared directory mk/msvc. This
+	  reduces clutter by eliminating the duplicated .rc files for
+	  application and plugin projects.
 30-Aug-2004
 	- Jorrit added a new data/levels/level.xml file which describes
 	  the real game levels. The level zip files are not in cvs but you

@@ -45,6 +45,9 @@ AS_IF([test -n "$INSTALL"], [CS_JAMCONFIG_PROPERTY([INSTALL], [$INSTALL])])
 AC_PROG_RANLIB
 AS_IF([test -n "$RANLIB"], [CS_JAMCONFIG_PROPERTY([RANLIB], [$RANLIB])])
 
+AC_CHECK_PROGS([PERL], [perl5 perl])
+CS_EMIT_BUILD_PROPERTY([PERL], [$PERL])
+
 #----------------------------------------------------------------------------
 # Determine system type
 #----------------------------------------------------------------------------
@@ -91,6 +94,19 @@ AC_DEFINE([USE_CEL], [], [Define to enable CEL.])
 AC_DEFINE_UNQUOTED([CEL_PLUGIN_DIR], ["$CEL_PLUGIN_DIR"],
   [Define with path to CEL plugins.])
 ])
+
+#------------------------------------------------------------------------------
+# Check if TemplateToolkit2 is installed (needed for MSVC project generation).
+#------------------------------------------------------------------------------
+AS_IF([test -n "$PERL"],
+    [AC_CACHE_CHECK([for TemplateToolkit], [cs_cv_perl_tt2],
+	[AS_IF([AC_RUN_LOG(
+	    [$PERL -M'Template 2.11' -MTemplate::Plugin -e 0 1>&2])],
+	    [cs_cv_perl_tt2=yes],
+	    [cs_cv_perl_tt2=no])])
+    AC_PATH_PROGS([TTREE], [ttree])
+    AS_IF([test $cs_cv_perl_tt2 = yes && test -n "$TTREE"],
+	[CS_EMIT_BUILD_PROPERTY([TTREE], [$TTREE])])])
 
 #----------------------------------------------------------------------------
 # Package configuration switches
