@@ -34,6 +34,8 @@ The history order is reversed so that new features are at the top.
 	- Jorrit made the laser beam work more or less. It is a repeating
 	  laser and it will stop as soon as it hits an obstacle. Releasing
 	  'ctrl' will make the laser stop.
+	- Jorrit added support for the first alien in Crystal Core. Requires
+	  new models.zip and entities.zip.
 8-Sep-2004
 	- Jorrit added new 'x' key to center camera and also 'pgdn'/'pgup'
 	  to change the pitch of the camera.

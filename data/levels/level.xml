@@ -11,6 +11,10 @@
     </region>
     <region name="ground">
     	<map
+		name="entities_ground"
+		path="/cc/entities"
+		file="cc_ground_entities" />
+    	<map
 		name="world_ground"
 		path="/cc/ground"
 		file="world" />

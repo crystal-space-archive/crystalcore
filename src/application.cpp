@@ -554,6 +554,8 @@ bool CrystalCore::Application ()
     return ReportError ("Error loading pccolldet factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.actormove"))
     return ReportError ("Error loading pcactormove factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.npcmove"))
+    return ReportError ("Error loading pcnpcmove factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.zonemanager"))
     return ReportError ("Error loading pczonemanager factory!");
 

@@ -18,7 +18,7 @@
     </start>
     <sector name="room1">
         <key name="CrystalCore.Entity"
-		type="UglyBastard"
+		type="RockAlien"
 		position="-10,0,-10" />
 	<!--
 	<key name="CrystalCore.Entity"
