@@ -1,0 +1,56 @@
+/*
+    Copyright (C) 2004 by Jorrit Tyberghein
+    
+    This file is part of Crystal Core.
+
+    Crystal Core is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
+
+    Crystal Core is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Foobar; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+*/
+
+// CEL Includes
+#include "behaviourlayer/behave.h"
+
+// CC Includes
+#include "../behaviourlayer.h"
+
+class ccBehaviourLayer;
+
+/**
+ * This is the base behaviour for all entities in Crystal Core.
+ * It contains all common functionality for all entities.
+ * Instances of this class (or subclasses of this class) are
+ * created by ccBehaviourLayer.
+ */
+class ccBehaviourBase : public iCelBehaviour
+{
+private:
+  ccBehaviourLayer* bl;
+
+public:
+  // Constructor.
+  ccBehaviourBase (ccBehaviourLayer* bl);
+  // Destructor.
+  virtual ~ccBehaviourBase ();
+
+  SCF_DECLARE_IBASE;
+
+  virtual const char* GetName () const { return "cc_base"; }
+  virtual iCelBlLayer* GetBehaviourLayer () const { return bl; }
+  virtual bool SendMessage (const char* msg_id,
+  	celData& ret, iCelParameterBlock* params, ...);
+  virtual bool SendMessageV (const char* msg_id,
+  	celData& ret, iCelParameterBlock* params, va_list arg);
+  virtual void* GetInternalObject () { return 0; }
+};
+

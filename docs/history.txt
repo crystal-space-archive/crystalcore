@@ -3,6 +3,8 @@
 	- Jorrit added the behaviour layer for Crystal Core. Currently
 	  this doesn't do anything yet but in the future it will create
 	  the behaviours that are responsible for the game logic.
+	- Jorrit added ccBehaviourBase. This is the base behaviour class
+	  that will be used by all behaviours in Crystal Core.
 7-May-2004
 	- Eric Sunshine fixed bug in Jamfile which prevented 'clean' targets
 	  from being removed when 'distclean' was invoked.
