@@ -44,8 +44,7 @@ ccBehaviourLaserBeam::ccBehaviourLaserBeam (ccBehaviourLayer* bl,
 {
   iCelPropertyClass* pc = pl->CreatePropertyClass (entity, "pctimer");
   csRef<iPcTimer> pctimer = SCF_QUERY_INTERFACE (pc, iPcTimer);
-  pctimer->WakeUp (500, false);
-printf ("START TIMER entity=%p pc=%p!\n", entity, pc); fflush (stdout);
+  pctimer->WakeUp (1000, false);
 
   id_pctimer_wakeup = pl->FetchStringID ("pctimer_wakeup");
 }
@@ -60,7 +59,6 @@ bool ccBehaviourLaserBeam::SendMessage (csStringID msg_id,
   if (msg_id == id_pctimer_wakeup)
   {
     // Time to remove our effect.
-printf ("FIRE TIMER!\n"); fflush (stdout);
     StopEffect ();
     return true;
   }

@@ -231,7 +231,6 @@ void ccBehaviourPlayer::StopFiringWeapon ()
   	  weapon_effect->GetBehaviour (), iCCBehaviourWeaponEffect);
     if (effect_behaviour)
     {
-      printf ("Manual stop!\n"); fflush (stdout);
       effect_behaviour->StopEffect ();
     }
   }

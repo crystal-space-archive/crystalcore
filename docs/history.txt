@@ -16,6 +16,11 @@ The history order is reversed so that new features are at the top.
 	- Jorrit added ccBehaviourLaserBeam which is the first instance
 	  of a weapon effect behaviour. Currently the only thing this
 	  weapon effect does is print out 'Woosh!' :-)
+	- Jorrit increased timer of laser to one second. Now that CEL has
+	  been fixed with regards to a big timer bug this feature now
+	  works well (if you keep ctrl pressed then the 'laser' will fire
+	  for one second, if you release ctrl before that second has
+	  expired the laser will stop sooner).
 3-Sep-2004
 	- Eric Sunshine upgraded CEL to completely new (from scratch) msvcgen
 	  facility based upon Template Toolkit.
