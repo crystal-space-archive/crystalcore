@@ -3,6 +3,11 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+3-Jun-2004
+	- Jorrit started work on generalizing the creation of entities
+	  from the map file. This system will work not only for creatures
+	  but for all kinds of entities. Currently still only works for
+	  creatures though.
 2-Jun-2004
 	- Jorrit switched back to OPCODE. It is now working.
 1-Jun-2004

@@ -58,6 +58,8 @@ iCelBehaviour* ccBehaviourLayer::CreateBehaviour (iCelEntity* entity,
     behave = new ccBehaviourPlayer (this, entity);
   else if (!strcmp (name, "cc_creature"))
     behave = new ccBehaviourCreature (this, entity);
+  else if (!strcmp (name, "cc_base"))
+    behave = new ccBehaviourBase (this, entity);
 
   if (behave)
   {

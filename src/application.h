@@ -105,11 +105,11 @@ private:
 
   /**
    * StartLevel() calls this function for a sector to find all
-   * creatures in that sector. This will create all creatures it
+   * entities in that sector. This will create all entities it
    * can find in that sector (using key-value pairs with key name
-   * equal to 'CrystalCore.Creature'). Returns false on failure.
+   * equal to 'CrystalCore.Entity'). Returns false on failure.
    */
-  bool CreateCreatures (iSector* sector);
+  bool CreateEntitiesFromMap (iSector* sector);
 
 public:
   /**
@@ -154,10 +154,10 @@ public:
    * The error will be already reported.
    * The 'configname' is the name of the configuration file used to
    * setup this level.
-   * This function will also find all creatures in the world file and create
-   * entities for them. Creatures in the world file are are indicated as
+   * This function will also find all entities in the world file and create
+   * CEL entities for them. Entities in the world file are are indicated as
    * follows:
-   *   <key name="CrystalCore.Creature" value="<name>,<x>,<y>,<z>" />
+   *   <key name="CrystalCore.Entity" type="<type>" position="<x>,<y>,<z>" />
    * These are placed in a sector.
    */
   bool StartLevel (const char* regionname, const char* configname);
@@ -170,9 +170,9 @@ public:
   bool CreatePlayer (const char* playername, const char* configname);
 
   /**
-   * Create a creature entity (usually called from within StartLevel()).
+   * Create a entity (usually called from within StartLevel()).
    */
-  bool CreateCreature (const char* creaturename, iSector* sector,
+  bool CreateEntityFromMap (const char* entityname, iSector* sector,
   	const csVector3& pos);
 };
 

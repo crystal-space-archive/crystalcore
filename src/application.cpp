@@ -108,7 +108,7 @@ bool CrystalCore::StartLevel (const char* regionname, const char* configname)
     	regionname, (const char*)vfspath);
 
   // Now we traverse all newly loaded sectors so that we can
-  // create the requested creatures in them.
+  // create the requested entities in them.
   csRef<iEngine> engine = CS_QUERY_REGISTRY (object_reg, iEngine);
   // Find our region (CreateRegion() will find the region if the region
   // already exists).
@@ -118,9 +118,9 @@ bool CrystalCore::StartLevel (const char* regionname, const char* configname)
   for (i = 0 ; i < sl->GetCount () ; i++)
   {
     iSector* sector = sl->Get (i);
-    // Only create creatures if the sector is in the current region.
+    // Only create entities if the sector is in the current region.
     if (region->IsInRegion (sector->QueryObject ()))
-      if (!CreateCreatures (sector))
+      if (!CreateEntitiesFromMap (sector))
         return false;
   }
 
@@ -251,47 +251,47 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   return true;
 }
 
-bool CrystalCore::CreateCreature (const char* creaturename, iSector* sector,
+bool CrystalCore::CreateEntityFromMap (const char* entityname, iSector* sector,
   	const csVector3& pos)
 {
   // First we try to find the config file that belongs to this type of
-  // creature.
-  csString creatureconfig = "CrystalCore.Creature.";
-  creatureconfig += creaturename;
-  csString creatureconfigfile = app_cfg->GetStr (creatureconfig, "");
-  if (creatureconfigfile.IsEmpty ())
-    return ReportError ("Can't find config file for creature '%s'!",
-    	creaturename);
+  // entity.
+  csString entityconfig = "CrystalCore.Entity.";
+  entityconfig += entityname;
+  csString entityconfigfile = app_cfg->GetStr (entityconfig, "");
+  if (entityconfigfile.IsEmpty ())
+    return ReportError ("Can't find config file for entity '%s'!",
+    	entityname);
 
   // Then we add our configuration file to the system.
   // After doing this we can get the values from that file.
   csConfigAccess config;
-  config.AddConfig (object_reg, creatureconfigfile);
+  config.AddConfig (object_reg, entityconfigfile);
 
   // Now we construct the first part of our config name which is based
   // on the playername.
-  csString cfgkey = "CrystalCore.Creature.";
-  cfgkey += creaturename;
+  csString cfgkey = "CrystalCore.Entity.";
+  cfgkey += entityname;
   cfgkey += ".";
 
-  // Create the creature entity.
-  csRef<iCelEntity> creature = pl->CreateEntity ("ent_creature", bl,
-  	config->GetStr (cfgkey+"Behaviour", "cc_creature"),
-	"pcmesh",		// This is the mesh for the creature.
+  // Create the entity.
+  csRef<iCelEntity> entity = pl->CreateEntity ("ent_entity", bl,
+  	config->GetStr (cfgkey+"Behaviour", "cc_base"),
+	"pcmesh",		// This is the mesh for the entity.
 	"pclinearmovement",	// Movement system property class.
   	0);
-  if (!creature) return false;
+  if (!entity) return false;
 
   // Get the iPcMesh interface so we can load the right mesh
-  // for our creature.
-  csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (creature, iPcMesh);
+  // for our entity.
+  csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (entity, iPcMesh);
   pcmesh->SetMesh (
 	config->GetStr (cfgkey+"ModelName", "box"),
 	config->GetStr (cfgkey+"ModelFile", "/this/data/testlevel/box"));
   pcmesh->MoveMesh (sector, pos);
 
   // Get iPcLinearMovement so we can setup the movement system.
-  csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (creature,
+  csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (entity,
   	iPcLinearMovement);
   pclinmove->InitCD (
   	GetConfigVector (config, cfgkey+"Body", "0.5,0.8,0.5"),
@@ -301,10 +301,10 @@ bool CrystalCore::CreateCreature (const char* creaturename, iSector* sector,
   return true;
 }
 
-bool CrystalCore::CreateCreatures (iSector* sector)
+bool CrystalCore::CreateEntitiesFromMap (iSector* sector)
 {
   // We use the iObject system here to find all the key/value pairs
-  // in this sector. That way we can find the creatures to create.
+  // in this sector. That way we can find the entities to create.
   csRef<iObjectIterator> it = sector->QueryObject ()->GetIterator ();
   while (it->HasNext ())
   {
@@ -313,15 +313,16 @@ bool CrystalCore::CreateCreatures (iSector* sector)
     {
       // We found a key/value pair. Check if it is the one we need.
       // @@@ In future consider using a string hash for this.
-      if (!strcmp (kp->GetKey (), "CrystalCore.Creature"))
+      if (!strcmp (kp->GetKey (), "CrystalCore.Entity"))
       {
-	const char* creaturename = kp->GetValue ("type");
+	const char* entityname = kp->GetValue ("type");
 	csVector3 pos;
 	// csScanStr is a little bit more powerful then sscanf.
-	csScanStr (kp->GetValue ("position"), "%f,%f,%f", &pos.x, &pos.y, &pos.z);
-        if (!CreateCreature (creaturename, sector, pos))
-	  return ReportError ("Error creating creature '%s' in sector '%s'!",
-	  	creaturename, sector->QueryObject ()->GetName ());
+	csScanStr (kp->GetValue ("position"), "%f,%f,%f",
+		&pos.x, &pos.y, &pos.z);
+        if (!CreateEntityFromMap (entityname, sector, pos))
+	  return ReportError ("Error creating entity '%s' in sector '%s'!",
+	  	entityname, sector->QueryObject ()->GetName ());
       }
     }
   }
