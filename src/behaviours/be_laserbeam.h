@@ -47,7 +47,7 @@ public:
   virtual bool SendMessage (csStringID msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg);
 
-  virtual bool InitEffect (iPcMesh* pcmesh);
+  virtual bool InitEffect (iPcMesh* pcmesh, const csVector3& target);
   virtual void StopEffect ();
 };
 

@@ -21,6 +21,9 @@
 #ifndef __CC_BEHAVIOURLAYER__
 #define __CC_BEHAVIOURLAYER__
 
+// CS Includes
+#include "csutil/leakguard.h"
+
 // CEL Includes
 #include "behaviourlayer/bl.h"
 
@@ -41,6 +44,8 @@ private:
   CrystalCore* app;
 
 public:
+  CS_LEAKGUARD_DECLARE (ccBehaviourLayer);
+
   // Constructor.
   ccBehaviourLayer (CrystalCore* app);
   // Destructor.

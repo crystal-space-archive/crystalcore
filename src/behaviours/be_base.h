@@ -21,6 +21,9 @@
 #ifndef __CC_BE_BASE__
 #define __CC_BE_BASE__
 
+// CS Includes
+#include "csutil/leakguard.h"
+
 // CEL Includes
 #include "behaviourlayer/behave.h"
 
@@ -62,11 +65,14 @@ class ccBehaviourBase : public iCelBehaviour, public iCCBehaviour
 protected:
   ccBehaviourLayer* bl;
   iCelPlLayer* pl;
+  iObjectRegistry* object_reg;
 
   // Entity associated with this behaviour.
   iCelEntity* entity;
 
 public:
+  CS_LEAKGUARD_DECLARE (ccBehaviourBase);
+
   // Constructor.
   ccBehaviourBase (ccBehaviourLayer* bl, iCelEntity* entity);
   // Destructor.

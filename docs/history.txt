@@ -3,6 +3,11 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+9-Sep-2004
+	- Jorrit fixed a memory leak with all CC behaviours.
+	- Jorrit started adding support for targetting entities with the
+	  mouse in the ccBehaviourPlayer class. This will be used
+	  for firing weapons and picking up objects.
 8-Sep-2004
 	- Jorrit added new 'x' key to center camera and also 'pgdn'/'pgup'
 	  to change the pitch of the camera.

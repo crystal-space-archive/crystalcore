@@ -55,7 +55,7 @@ bool ccBehaviourWeaponEffect::InitEntity (iSector* sector, iKeyValuePair* kvp)
   return true;
 }
 
-bool ccBehaviourWeaponEffect::InitEffect (iPcMesh*)
+bool ccBehaviourWeaponEffect::InitEffect (iPcMesh*, const csVector3&)
 {
   return true;
 }

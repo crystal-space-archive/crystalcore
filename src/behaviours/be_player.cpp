@@ -26,9 +26,12 @@
 #include "csutil/scfstringarray.h"
 #include "cstool/collider.h"
 
+#include "iutil/csinput.h"
 #include "iengine/mesh.h"
+#include "iengine/camera.h"
 #include "imesh/object.h"
 #include "imesh/spritecal3d.h"
+#include "ivaria/collider.h"
 
 // CEL Includes
 #include "physicallayer/pl.h"
@@ -79,6 +82,9 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   id_pckeyinput_clip_4 = pl->FetchStringID ("pckeyinput_clip_41");
 
   id_pckeyinput_teleport1 = pl->FetchStringID ("pckeyinput_teleport1");
+
+  mouse_driver = CS_QUERY_REGISTRY (object_reg, iMouseDriver);
+  cdsys = CS_QUERY_REGISTRY (object_reg, iCollideSystem);
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
@@ -204,12 +210,46 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   return true;
 }
 
+iMeshWrapper* ccBehaviourPlayer::FindMouseTarget (csVector3& isect,
+	float targetlimit)
+{
+  csVector3 v;
+  iCamera* camera = GetCamera ()->GetCamera ();
+  // Setup perspective vertex, invert mouse Y axis.
+  csVector2 p (mouse_driver->GetLastX (), camera->GetShiftY() * 2
+  	- mouse_driver->GetLastY ());
+
+  camera->InvPerspective (p, targetlimit, v);
+  csVector3 end = camera->GetTransform ().This2Other (v);
+
+  iSector* sector = camera->GetSector ();
+  CS_ASSERT (sector != 0);
+  csVector3 origin = camera->GetTransform ().GetO2TTranslation ();
+
+  csIntersectingTriangle closest_tri;
+  iMeshWrapper* sel;
+  float sqdist = csColliderHelper::TraceBeam (cdsys, sector,
+	origin, end, true,
+	closest_tri, isect, &sel);
+  if (sqdist > targetlimit * targetlimit) sel = 0;
+  if (sel == 0)
+  {
+    isect = end;
+  }
+  return sel;
+}
+
 void ccBehaviourPlayer::StartFiringWeapon ()
 {
   // @@@ In future we might want to make the gun entity control
   // this instead of the player entity. For now we have no gun entity
   // so we do it here.
 
+  csVector3 target;
+  // @@@ 200 should be a configurable target limit specific for a weapon.
+  iMeshWrapper* target_mesh = FindMouseTarget (target, 200);
+
+  // @@@ 'cc_laserbeam' shoulde be a configurable behaviour.
   weapon_effect = pl->CreateEntity ("ent_weapon_effect",
   	bl, "cc_laserbeam",
 	"pcmesh",
@@ -218,7 +258,7 @@ void ccBehaviourPlayer::StartFiringWeapon ()
   	weapon_effect->GetBehaviour (), iCCBehaviourWeaponEffect);
   if (effect_behaviour)
   {
-    effect_behaviour->InitEffect (GetMesh ());
+    effect_behaviour->InitEffect (GetMesh (), target);
   }
 }
 

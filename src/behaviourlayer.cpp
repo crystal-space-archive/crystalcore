@@ -32,6 +32,8 @@
 #include "behaviours/be_creature.h"
 #include "behaviours/be_laserbeam.h"
 
+CS_LEAKGUARD_IMPLEMENT (ccBehaviourLayer)
+
 SCF_IMPLEMENT_IBASE (ccBehaviourLayer)
   SCF_IMPLEMENTS_INTERFACE (iCelBlLayer)
 SCF_IMPLEMENT_IBASE_END
@@ -67,6 +69,9 @@ iCelBehaviour* ccBehaviourLayer::CreateBehaviour (iCelEntity* entity,
   if (behave)
   {
     entity->SetBehaviour (behave);
+    // There is now a reference in the entity. We destroy
+    // our own reference here.
+    behave->DecRef ();
   }
   else
   {

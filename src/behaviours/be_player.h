@@ -28,6 +28,8 @@
 #include "be_base.h"
 
 class ccBehaviourLayer;
+struct iMouseDriver;
+struct iCollideSystem;
 struct iPcActorMove;
 struct iPcCamera;
 struct iPcMesh;
@@ -73,12 +75,16 @@ private:
 
   csStringID id_pckeyinput_teleport1;
 
+  // For selection on screen.
+  csRef<iMouseDriver> mouse_driver;
+  csRef<iCollideSystem> cdsys;
+
+  // Weak references to various property classes (weak refs
+  // to avoid circular references and thus memory leaks).
   csWeakRef<iPcActorMove> pcactormove;
   iPcActorMove* GetActorMove ();
-
   csWeakRef<iPcCamera> pccamera;
   iPcCamera* GetCamera ();
-
   csWeakRef<iPcMesh> pcmesh;
   iPcMesh* GetMesh ();
 
@@ -87,11 +93,21 @@ private:
   // Stop firing out current weapon.
   void StopFiringWeapon ();
   // A weak reference to the weapon effect. We clear that as soon as
-  // we need to stop firing.
+  // we need to stop firing. It is a weak reference because some weapon
+  // effects will go away automatically after a short time. In this case
+  // this reference will clear itself so we know we don't have to clear it
+  // again.
   csWeakRef<iCelEntity> weapon_effect;
 
   // Teleport to another map.
   void Teleport ();
+
+  // Find the mesh which we are currently targetting.
+  // Returns the intersection point in 'isect'. Returns 0 if there is
+  // no target within the given target limit (distance). If there is
+  // no target then 'isect' will be set to the final point we can
+  // reach along the given path.
+  iMeshWrapper* FindMouseTarget (csVector3& isect, float targetlimit);
 
 public:
   // Constructor.

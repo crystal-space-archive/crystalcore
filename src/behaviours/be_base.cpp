@@ -24,6 +24,8 @@
 #include "be_base.h"
 #include "../application.h"
 
+CS_LEAKGUARD_IMPLEMENT (ccBehaviourBase)
+
 SCF_IMPLEMENT_IBASE (ccBehaviourBase)
   SCF_IMPLEMENTS_INTERFACE (iCelBehaviour)
   SCF_IMPLEMENTS_INTERFACE (iCCBehaviour)
@@ -35,6 +37,7 @@ ccBehaviourBase::ccBehaviourBase (ccBehaviourLayer* bl, iCelEntity* entity)
   ccBehaviourBase::bl = bl;
   pl = bl->GetApplication ()->GetPL ();
   ccBehaviourBase::entity = entity;
+  object_reg = bl->GetApplication ()->GetObjectRegistry ();
 }
 
 ccBehaviourBase::~ccBehaviourBase ()

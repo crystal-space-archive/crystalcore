@@ -65,9 +65,9 @@ bool ccBehaviourLaserBeam::SendMessage (csStringID msg_id,
   return false;
 }
 
-bool ccBehaviourLaserBeam::InitEffect (iPcMesh* pcmesh)
+bool ccBehaviourLaserBeam::InitEffect (iPcMesh* pcmesh, const csVector3& target)
 {
-  if (!ccBehaviourWeaponEffect::InitEffect (pcmesh))
+  if (!ccBehaviourWeaponEffect::InitEffect (pcmesh, target))
     return false;
   printf ("Woosh!\n"); fflush (stdout);
 
