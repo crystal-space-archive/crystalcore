@@ -19,6 +19,34 @@
 		type="UglyBastard"
 		position="-10,0,-10" />
 		-->
+	<portals name="to_room4">
+            <portal>
+                <v x="-1" y="5" z="20" />
+                <v x="1" y="5" z="20" />
+                <v x="1" y="-1" z="20" />
+                <v x="-1" y="-1" z="20" />
+                <sector>room4</sector>
+		<autoresolve>yes</autoresolve>
+            </portal>
+	    <priority>portal</priority>
+            <hardmove>
+                <v x="0" y="0" z="80" />
+            </hardmove>
+	</portals>
+	<portals name="to_room2">
+            <portal>
+                <v x="1" y="5" z="-20" />
+                <v x="-1" y="5" z="-20" />
+                <v x="-1" y="-1" z="-20" />
+                <v x="1" y="-1" z="-20" />
+                <sector>room2</sector>
+		<autoresolve>yes</autoresolve>
+            </portal>
+	    <priority>portal</priority>
+            <hardmove>
+                <v x="0" y="0" z="80" />
+            </hardmove>
+	</portals>
         <meshobj name="walls">
             <zfill />
             <plugin>thing</plugin>
@@ -140,16 +168,6 @@
                     <v>10</v>
                     <v>1</v>
                 </p>
-                <p name="front2">
-                    <v>18</v>
-                    <v>19</v>
-                    <v>11</v>
-                    <v>10</v>
-                    <portal>
-                        <sector>room4</sector>
-			<autoresolve>yes</autoresolve>
-                    </portal>
-                </p>
                 <p name="front3">
                     <v>19</v>
                     <v>6</v>
@@ -161,16 +179,6 @@
                     <v>22</v>
                     <v>14</v>
                     <v>3</v>
-                </p>
-                <p name="back2">
-                    <v>22</v>
-                    <v>23</v>
-                    <v>15</v>
-                    <v>14</v>
-                    <portal>
-                        <sector>room2</sector>
-			<autoresolve>yes</autoresolve>
-                    </portal>
                 </p>
                 <p name="back3">
                     <v>23</v>

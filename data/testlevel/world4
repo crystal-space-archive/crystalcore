@@ -17,6 +17,20 @@
         <key name="CrystalCore.Entity"
 		type="UglyBastard"
 		position="-10,0,110" />
+	<portals name="to_room3">
+            <portal>
+                <v x="1" y="5" z="-20" />
+                <v x="-1" y="5" z="-20" />
+                <v x="-1" y="-1" z="-20" />
+                <v x="1" y="-1" z="-20" />
+                <sector>room3</sector>
+		<autoresolve>yes</autoresolve>
+            </portal>
+	    <priority>portal</priority>
+            <hardmove>
+                <v x="0" y="0" z="120" />
+            </hardmove>
+	</portals>
         <meshobj name="walls">
             <zfill />
             <plugin>thing</plugin>
@@ -155,16 +169,6 @@
                     <v>22</v>
                     <v>14</v>
                     <v>3</v>
-                </p>
-                <p name="back2">
-                    <v>22</v>
-                    <v>23</v>
-                    <v>15</v>
-                    <v>14</v>
-                    <portal>
-                        <sector>room3</sector>
-			<autoresolve>yes</autoresolve>
-                    </portal>
                 </p>
                 <p name="back3">
                     <v>23</v>

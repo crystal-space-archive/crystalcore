@@ -85,6 +85,7 @@
 
     <settings>
         <clearscreen>yes</clearscreen>
+        <clearzbuf>yes</clearzbuf>
     </settings>
     <renderpriorities>
         <priority name="sky">
