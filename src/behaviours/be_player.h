@@ -53,6 +53,12 @@ private:
   csStringID id_pckeyinput_run0;
   csStringID id_pckeyinput_cammode1;
 
+  csStringID id_pckeyinput_clip_no;
+  csStringID id_pckeyinput_clip_1;
+  csStringID id_pckeyinput_clip_2;
+  csStringID id_pckeyinput_clip_3;
+  csStringID id_pckeyinput_clip_4;
+
   csRef<iPcActorMove> pcactormove;
   iPcActorMove* GetActorMove ();
 

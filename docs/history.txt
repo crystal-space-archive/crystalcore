@@ -6,6 +6,14 @@ The history order is reversed so that new features are at the top.
 16-Jul-2004
 	- Jorrit fixed an error in the level loader. It would delete[]
 	  a csString. Why that compiles in the first place is beyond me.
+	- Jorrit modified CC to use the new CEL feature to set a clipping
+	  plane on the camera (for speed). There are five keys defined
+	  by default:
+	      f1 = no distance clipping (default)
+	      f2 = fixed clipping at distance 40
+	      f3 = fixed clipping at distance 100
+	      f4 = adaptive clipping: minfps=30, maxfps=40, mindist=30
+	      f5 = adaptive clipping: minfps=40, maxfps=50, mindist=20
 12-Jul-2004
 	- Jorrit continued working on the entity loading redesign.
 	  Unfinished.

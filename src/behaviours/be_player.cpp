@@ -57,6 +57,12 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   id_pckeyinput_run1 = pl->FetchStringID ("pckeyinput_run1");
   id_pckeyinput_run0 = pl->FetchStringID ("pckeyinput_run0");
   id_pckeyinput_cammode1 = pl->FetchStringID ("pckeyinput_cammode1");
+
+  id_pckeyinput_clip_no = pl->FetchStringID ("pckeyinput_clip_no1");
+  id_pckeyinput_clip_1 = pl->FetchStringID ("pckeyinput_clip_11");
+  id_pckeyinput_clip_2 = pl->FetchStringID ("pckeyinput_clip_21");
+  id_pckeyinput_clip_3 = pl->FetchStringID ("pckeyinput_clip_31");
+  id_pckeyinput_clip_4 = pl->FetchStringID ("pckeyinput_clip_41");
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
@@ -112,6 +118,38 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
     pcactormove->ToggleCameraMode ();
     csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
     printf ("%s\n", pccamera->GetModeName ()); fflush (stdout);
+  }
+  else if (msg_id == id_pckeyinput_clip_no)
+  {
+    csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
+    pccamera->DisableDistanceClipping ();
+    printf ("Disabled distance clipping!\n"); fflush (stdout);
+  }
+  else if (msg_id == id_pckeyinput_clip_1)
+  {
+    csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
+    pccamera->EnableFixedDistanceClipping (60.0);
+    printf ("Fixed distance clipping at 60!\n"); fflush (stdout);
+  }
+  else if (msg_id == id_pckeyinput_clip_2)
+  {
+    csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
+    pccamera->EnableFixedDistanceClipping (120.0);
+    printf ("Fixed distance clipping at 120!\n"); fflush (stdout);
+  }
+  else if (msg_id == id_pckeyinput_clip_3)
+  {
+    csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
+    pccamera->EnableAdaptiveDistanceClipping (30.0, 40.0, 30.0);
+    printf ("Adaptive clipping: minfps=30 maxfps=40 mindist=30!\n");
+    fflush (stdout);
+  }
+  else if (msg_id == id_pckeyinput_clip_4)
+  {
+    csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
+    pccamera->EnableAdaptiveDistanceClipping (40.0, 50.0, 20.0);
+    printf ("Adaptive clipping: minfps=40 maxfps=50 mindist=20!\n");
+    fflush (stdout);
   }
   else
   {
