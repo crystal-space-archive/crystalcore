@@ -1,27 +1,27 @@
-# Microsoft Developer Studio Project File - Name="grpapps_all" - Package Owner=<4>
+# Microsoft Developer Studio Project File - Name="grpplugins_crystalcore" - Package Owner=<4>
 # Microsoft Developer Studio Generated Build File, Format Version 6.00
 # ** DO NOT EDIT **
 
 # TARGTYPE "Win32 (x86) Static Library" 0x0104
 
-CFG=grpapps_all - Win32 Debug
+CFG=grpplugins_crystalcore - Win32 Debug
 !MESSAGE This is not a valid makefile. To build this project using NMAKE,
 !MESSAGE use the Export Makefile command and run
 !MESSAGE 
-!MESSAGE NMAKE /f "grpapps_all.mak".
+!MESSAGE NMAKE /f "grpplugins_crystalcore.mak".
 !MESSAGE 
 !MESSAGE You can specify a configuration when running NMAKE
 !MESSAGE by defining the macro CFG on the command line. For example:
 !MESSAGE 
-!MESSAGE NMAKE /f "grpapps_all.mak" CFG="grpapps_all - Win32 Debug"
+!MESSAGE NMAKE /f "grpplugins_crystalcore.mak" CFG="grpplugins_crystalcore - Win32 Debug"
 !MESSAGE 
 !MESSAGE Possible choices for configuration are:
 !MESSAGE 
-!MESSAGE "grpapps_all - Win32 ExtensiveMemDebug" (based on "Win32 (x86) Static Library")
-!MESSAGE "grpapps_all - Win32 Debug_NR" (based on "Win32 (x86) Static Library")
-!MESSAGE "grpapps_all - Win32 Release_NR" (based on "Win32 (x86) Static Library")
-!MESSAGE "grpapps_all - Win32 Debug" (based on "Win32 (x86) Static Library")
-!MESSAGE "grpapps_all - Win32 Release" (based on "Win32 (x86) Static Library")
+!MESSAGE "grpplugins_crystalcore - Win32 ExtensiveMemDebug" (based on "Win32 (x86) Static Library")
+!MESSAGE "grpplugins_crystalcore - Win32 Debug_NR" (based on "Win32 (x86) Static Library")
+!MESSAGE "grpplugins_crystalcore - Win32 Release_NR" (based on "Win32 (x86) Static Library")
+!MESSAGE "grpplugins_crystalcore - Win32 Debug" (based on "Win32 (x86) Static Library")
+!MESSAGE "grpplugins_crystalcore - Win32 Release" (based on "Win32 (x86) Static Library")
 !MESSAGE 
 
 # Begin Project
@@ -31,7 +31,7 @@ CFG=grpapps_all - Win32 Debug
 CPP=cl.exe
 RSC=rc.exe
 
-!IF  "$(CFG)" == "grpapps_all - Win32 Release"
+!IF  "$(CFG)" == "grpplugins_crystalcore - Win32 Release"
 
 # PROP BASE Use_MFC 0
 # PROP BASE Use_Debug_Libraries 0
@@ -40,8 +40,8 @@ RSC=rc.exe
 # PROP BASE Target_Dir ""
 # PROP Use_MFC 0
 # PROP Use_Debug_Libraries 0
-# PROP Output_Dir "csrelease\temp\grpapps_all"
-# PROP Intermediate_Dir "csrelease\temp\grpapps_all"
+# PROP Output_Dir "csrelease\temp\grpplugins_crystalcore"
+# PROP Intermediate_Dir "csrelease\temp\grpplugins_crystalcore"
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /W3 /O2 /D "WIN32" /D "NDEBUG" /D "_MBCS" /D "_LIB" /YX /FD /c
 # ADD CPP /nologo /MD /W3 /GX /O2 /YX /FD  /c
@@ -54,7 +54,7 @@ LIB32=link.exe -lib
 # ADD BASE LIB32 /nologo
 # ADD LIB32 /nologo
 
-!ELSEIF  "$(CFG)" == "grpapps_all - Win32 Debug"
+!ELSEIF  "$(CFG)" == "grpplugins_crystalcore - Win32 Debug"
 
 # PROP BASE Use_MFC 0
 # PROP BASE Use_Debug_Libraries 1
@@ -63,8 +63,8 @@ LIB32=link.exe -lib
 # PROP BASE Target_Dir ""
 # PROP Use_MFC 0
 # PROP Use_Debug_Libraries 1
-# PROP Output_Dir "csdebug\temp\grpapps_all"
-# PROP Intermediate_Dir "csdebug\temp\grpapps_all"
+# PROP Output_Dir "csdebug\temp\grpplugins_crystalcore"
+# PROP Intermediate_Dir "csdebug\temp\grpplugins_crystalcore"
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /W3 /Gm /Zi /Od /D "WIN32" /D "_DEBUG" /D "_MBCS" /D "_LIB" /YX /FD /c
 # ADD CPP /nologo /W3 /Gm /GX /Zi /Od /FR /YX /FD  /c
@@ -77,7 +77,7 @@ LIB32=link.exe -lib
 # ADD BASE LIB32 /nologo
 # ADD LIB32 /nologo
 
-!ELSEIF  "$(CFG)" == "grpapps_all - Win32 ExtensiveMemDebug"
+!ELSEIF  "$(CFG)" == "grpplugins_crystalcore - Win32 ExtensiveMemDebug"
 
 # PROP BASE Use_MFC 0
 # PROP BASE Use_Debug_Libraries 1
@@ -86,8 +86,8 @@ LIB32=link.exe -lib
 # PROP BASE Target_Dir ""
 # PROP Use_MFC 0
 # PROP Use_Debug_Libraries 1
-# PROP Output_Dir "csmemdbg\temp\grpapps_all"
-# PROP Intermediate_Dir "csmemdbg\temp\grpapps_all"
+# PROP Output_Dir "csmemdbg\temp\grpplugins_crystalcore"
+# PROP Intermediate_Dir "csmemdbg\temp\grpplugins_crystalcore"
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /W3 /Gm /Zi /Od /D "WIN32" /D "_DEBUG" /D "_MBCS" /D "_LIB" /YX /FD /c
 # ADD CPP /nologo /W3 /Gm /GX /Zi /Od /FR /YX /FD  /c
@@ -100,7 +100,7 @@ LIB32=link.exe -lib
 # ADD BASE LIB32 /nologo
 # ADD LIB32 /nologo
 
-!ELSEIF  "$(CFG)" == "grpapps_all - Win32 Release_NR"
+!ELSEIF  "$(CFG)" == "grpplugins_crystalcore - Win32 Release_NR"
 
 # PROP BASE Use_MFC 0
 # PROP BASE Use_Debug_Libraries 0
@@ -109,8 +109,8 @@ LIB32=link.exe -lib
 # PROP BASE Target_Dir ""
 # PROP Use_MFC 0
 # PROP Use_Debug_Libraries 0
-# PROP Output_Dir "csrelease\temp\grpapps_all"
-# PROP Intermediate_Dir "csrelease\temp\grpapps_all"
+# PROP Output_Dir "csrelease\temp\grpplugins_crystalcore"
+# PROP Intermediate_Dir "csrelease\temp\grpplugins_crystalcore"
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /W3 /O2 /D "WIN32" /D "NDEBUG" /D "_MBCS" /D "_LIB" /YX /FD /c
 # ADD CPP /nologo /MD /W3 /GX /O2 /YX /D "CS_USE_NEW_RENDERER" /FD  /c
@@ -123,7 +123,7 @@ LIB32=link.exe -lib
 # ADD BASE LIB32 /nologo
 # ADD LIB32 /nologo
 
-!ELSEIF  "$(CFG)" == "grpapps_all - Win32 Debug_NR"
+!ELSEIF  "$(CFG)" == "grpplugins_crystalcore - Win32 Debug_NR"
 
 # PROP BASE Use_MFC 0
 # PROP BASE Use_Debug_Libraries 1
@@ -132,8 +132,8 @@ LIB32=link.exe -lib
 # PROP BASE Target_Dir ""
 # PROP Use_MFC 0
 # PROP Use_Debug_Libraries 1
-# PROP Output_Dir "csdebug\temp\grpapps_all"
-# PROP Intermediate_Dir "csdebug\temp\grpapps_all"
+# PROP Output_Dir "csdebug\temp\grpplugins_crystalcore"
+# PROP Intermediate_Dir "csdebug\temp\grpplugins_crystalcore"
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /W3 /Gm /Zi /Od /D "WIN32" /D "_DEBUG" /D "_MBCS" /D "_LIB" /YX /FD /c
 # ADD CPP /nologo /W3 /Gm /GX /Zi /Od /FR /YX /D "CS_USE_NEW_RENDERER" /FD  /c
@@ -150,10 +150,10 @@ LIB32=link.exe -lib
 
 # Begin Target
 
-# Name "grpapps_all - Win32 ExtensiveMemDebug"
-# Name "grpapps_all - Win32 Debug"
-# Name "grpapps_all - Win32 Release"
-# Name "grpapps_all - Win32 Debug_NR"
-# Name "grpapps_all - Win32 Release_NR"
+# Name "grpplugins_crystalcore - Win32 ExtensiveMemDebug"
+# Name "grpplugins_crystalcore - Win32 Debug"
+# Name "grpplugins_crystalcore - Win32 Release"
+# Name "grpplugins_crystalcore - Win32 Debug_NR"
+# Name "grpplugins_crystalcore - Win32 Release_NR"
 # End Target
 # End Project

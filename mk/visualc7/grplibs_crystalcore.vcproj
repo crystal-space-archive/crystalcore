@@ -2,7 +2,7 @@
 <VisualStudioProject
 	ProjectType="Visual C++"
 	Version="7.00"
-	Name="grpall_all"
+	Name="grplibs_crystalcore"
 	SccProjectName=""
 	SccLocalPath="">
 	<Platforms>
@@ -12,8 +12,8 @@
 	<Configurations>
 		<Configuration
 			Name="Release|Win32"
-			OutputDirectory=".\csrelease\temp\grpall_all"
-			IntermediateDirectory=".\csrelease\temp\grpall_all"
+			OutputDirectory=".\csrelease\temp\grplibs_crystalcore"
+			IntermediateDirectory=".\csrelease\temp\grplibs_crystalcore"
 			ConfigurationType="4"
 			UseOfMFC="0"
 			ATLMinimizesCRunTimeLibraryUsage="FALSE">
@@ -24,17 +24,17 @@
 				RuntimeLibrary="2"
 				EnableFunctionLevelLinking="TRUE"
 				UsePrecompiledHeader="2"
-				PrecompiledHeaderFile=".\csrelease\temp\grpall_all/grpall_all.pch"
-				AssemblerListingLocation=".\csrelease\temp\grpall_all/"
-				ObjectFile=".\csrelease\temp\grpall_all/"
-				ProgramDataBaseFileName=".\csrelease\temp\grpall_all/"
+				PrecompiledHeaderFile=".\csrelease\temp\grplibs_crystalcore/grplibs_crystalcore.pch"
+				AssemblerListingLocation=".\csrelease\temp\grplibs_crystalcore/"
+				ObjectFile=".\csrelease\temp\grplibs_crystalcore/"
+				ProgramDataBaseFileName=".\csrelease\temp\grplibs_crystalcore/"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLibrarianTool"
-				OutputFile=".\csrelease\temp\grpall_all\grpall_all.lib"
+				OutputFile=".\csrelease\temp\grplibs_crystalcore\grplibs_crystalcore.lib"
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCMIDLTool"/>
@@ -53,8 +53,8 @@
 		</Configuration>
 		<Configuration
 			Name="Debug|Win32"
-			OutputDirectory=".\csdebug\temp\grpall_all"
-			IntermediateDirectory=".\csdebug\temp\grpall_all"
+			OutputDirectory=".\csdebug\temp\grplibs_crystalcore"
+			IntermediateDirectory=".\csdebug\temp\grplibs_crystalcore"
 			ConfigurationType="4"
 			UseOfMFC="0"
 			ATLMinimizesCRunTimeLibraryUsage="FALSE">
@@ -63,10 +63,10 @@
 				Optimization="0"
 				RuntimeLibrary="5"
 				UsePrecompiledHeader="2"
-				PrecompiledHeaderFile=".\csdebug\temp\grpall_all/grpall_all.pch"
-				AssemblerListingLocation=".\csdebug\temp\grpall_all/"
-				ObjectFile=".\csdebug\temp\grpall_all/"
-				ProgramDataBaseFileName=".\csdebug\temp\grpall_all/"
+				PrecompiledHeaderFile=".\csdebug\temp\grplibs_crystalcore/grplibs_crystalcore.pch"
+				AssemblerListingLocation=".\csdebug\temp\grplibs_crystalcore/"
+				ObjectFile=".\csdebug\temp\grplibs_crystalcore/"
+				ProgramDataBaseFileName=".\csdebug\temp\grplibs_crystalcore/"
 				BrowseInformation="1"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"
@@ -75,7 +75,7 @@
 				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLibrarianTool"
-				OutputFile=".\csdebug\temp\grpall_all\grpall_all.lib"
+				OutputFile=".\csdebug\temp\grplibs_crystalcore\grplibs_crystalcore.lib"
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCMIDLTool"/>
@@ -94,8 +94,8 @@
 		</Configuration>
 		<Configuration
 			Name="ExtensiveMemDebug|Win32"
-			OutputDirectory=".\csmemdbg\temp\grpall_all"
-			IntermediateDirectory=".\csmemdbg\temp\grpall_all"
+			OutputDirectory=".\csmemdbg\temp\grplibs_crystalcore"
+			IntermediateDirectory=".\csmemdbg\temp\grplibs_crystalcore"
 			ConfigurationType="4"
 			UseOfMFC="0"
 			ATLMinimizesCRunTimeLibraryUsage="FALSE">
@@ -104,10 +104,10 @@
 				Optimization="0"
 				RuntimeLibrary="5"
 				UsePrecompiledHeader="2"
-				PrecompiledHeaderFile=".\csmemdbg\temp\grpall_all/grpall_all.pch"
-				AssemblerListingLocation=".\csmemdbg\temp\grpall_all/"
-				ObjectFile=".\csmemdbg\temp\grpall_all/"
-				ProgramDataBaseFileName=".\csmemdbg\temp\grpall_all/"
+				PrecompiledHeaderFile=".\csmemdbg\temp\grplibs_crystalcore/grplibs_crystalcore.pch"
+				AssemblerListingLocation=".\csmemdbg\temp\grplibs_crystalcore/"
+				ObjectFile=".\csmemdbg\temp\grplibs_crystalcore/"
+				ProgramDataBaseFileName=".\csmemdbg\temp\grplibs_crystalcore/"
 				BrowseInformation="1"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"
@@ -116,7 +116,7 @@
 				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLibrarianTool"
-				OutputFile=".\csmemdbg\temp\grpall_all\grpall_all.lib"
+				OutputFile=".\csmemdbg\temp\grplibs_crystalcore\grplibs_crystalcore.lib"
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCMIDLTool"/>
@@ -135,8 +135,8 @@
 		</Configuration>
 		<Configuration
 			Name="Release_NR|Win32"
-			OutputDirectory=".\csrelease\temp\grpall_all"
-			IntermediateDirectory=".\csrelease\temp\grpall_all"
+			OutputDirectory=".\csrelease\temp\grplibs_crystalcore"
+			IntermediateDirectory=".\csrelease\temp\grplibs_crystalcore"
 			ConfigurationType="4"
 			UseOfMFC="0"
 			ATLMinimizesCRunTimeLibraryUsage="FALSE">
@@ -147,17 +147,17 @@
 				RuntimeLibrary="2"
 				EnableFunctionLevelLinking="TRUE"
 				UsePrecompiledHeader="2"
-				PrecompiledHeaderFile=".\csrelease\temp\grpall_all/grpall_all.pch"
-				AssemblerListingLocation=".\csrelease\temp\grpall_all/"
-				ObjectFile=".\csrelease\temp\grpall_all/"
-				ProgramDataBaseFileName=".\csrelease\temp\grpall_all/"
+				PrecompiledHeaderFile=".\csrelease\temp\grplibs_crystalcore/grplibs_crystalcore.pch"
+				AssemblerListingLocation=".\csrelease\temp\grplibs_crystalcore/"
+				ObjectFile=".\csrelease\temp\grplibs_crystalcore/"
+				ProgramDataBaseFileName=".\csrelease\temp\grplibs_crystalcore/"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLibrarianTool"
-				OutputFile=".\csrelease\temp\grpall_all\grpall_all.lib"
+				OutputFile=".\csrelease\temp\grplibs_crystalcore\grplibs_crystalcore.lib"
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCMIDLTool"/>
@@ -176,8 +176,8 @@
 		</Configuration>
 		<Configuration
 			Name="Debug_NR|Win32"
-			OutputDirectory=".\csdebug\temp\grpall_all"
-			IntermediateDirectory=".\csdebug\temp\grpall_all"
+			OutputDirectory=".\csdebug\temp\grplibs_crystalcore"
+			IntermediateDirectory=".\csdebug\temp\grplibs_crystalcore"
 			ConfigurationType="4"
 			UseOfMFC="0"
 			ATLMinimizesCRunTimeLibraryUsage="FALSE">
@@ -186,10 +186,10 @@
 				Optimization="0"
 				RuntimeLibrary="5"
 				UsePrecompiledHeader="2"
-				PrecompiledHeaderFile=".\csdebug\temp\grpall_all/grpall_all.pch"
-				AssemblerListingLocation=".\csdebug\temp\grpall_all/"
-				ObjectFile=".\csdebug\temp\grpall_all/"
-				ProgramDataBaseFileName=".\csdebug\temp\grpall_all/"
+				PrecompiledHeaderFile=".\csdebug\temp\grplibs_crystalcore/grplibs_crystalcore.pch"
+				AssemblerListingLocation=".\csdebug\temp\grplibs_crystalcore/"
+				ObjectFile=".\csdebug\temp\grplibs_crystalcore/"
+				ProgramDataBaseFileName=".\csdebug\temp\grplibs_crystalcore/"
 				BrowseInformation="1"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"
@@ -198,7 +198,7 @@
 				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLibrarianTool"
-				OutputFile=".\csdebug\temp\grpall_all\grpall_all.lib"
+				OutputFile=".\csdebug\temp\grplibs_crystalcore\grplibs_crystalcore.lib"
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCMIDLTool"/>

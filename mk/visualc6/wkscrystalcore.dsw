@@ -16,7 +16,7 @@ Package=<4>
 
 ###############################################################################
 
-Project: "grpall_all"=.\grpall_all.dsp - Package Owner=<4>
+Project: "grpall_crystalcore"=.\grpall_crystalcore.dsp - Package Owner=<4>
 
 Package=<5>
 {{{
@@ -32,7 +32,7 @@ Package=<4>
 
 ###############################################################################
 
-Project: "grpapps_all"=.\grpapps_all.dsp - Package Owner=<4>
+Project: "grpapps_crystalcore"=.\grpapps_crystalcore.dsp - Package Owner=<4>
 
 Package=<5>
 {{{
@@ -48,7 +48,7 @@ Package=<4>
 
 ###############################################################################
 
-Project: "grplibs_all"=.\grplibs_all.dsp - Package Owner=<4>
+Project: "grplibs_crystalcore"=.\grplibs_crystalcore.dsp - Package Owner=<4>
 
 Package=<5>
 {{{
@@ -61,7 +61,7 @@ Package=<4>
 
 ###############################################################################
 
-Project: "grpplugins_all"=.\grpplugins_all.dsp - Package Owner=<4>
+Project: "grpplugins_crystalcore"=.\grpplugins_crystalcore.dsp - Package Owner=<4>
 
 Package=<5>
 {{{

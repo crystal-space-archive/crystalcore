@@ -8,3 +8,15 @@
 	- Jorrit enhanced Crystal Core so that it does the basic setup,
 	  opens a window and listens for escape to exit.
 	- res added some VC projects.
+	- Eric Sunshine added --without-cs and --without-cel options to
+	  configure.ac which allow the project to be configured without having
+	  the Crystal Space and/or Crystal Entity Layer SDK's available.  This
+	  is useful only for cases when one needs to perform maintenance tasks,
+	  such as generating project files or converting documentation, when
+	  the SDK's are not available.
+	- Eric Sunshine removed the unnecessarily complex mechanism which
+	  creates a custom Jamconfig.msvcgen.  This level of complexity simply
+	  is not needed by the typical project.  (It is used by CS because CS
+	  requires its build system to be much more dynamic than does the
+	  typical project.)
+	- Eric Sunshine upgraded local .jam files from master copies in CS.

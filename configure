@@ -829,7 +829,17 @@ Optional Features:
 Optional Packages:
   --with-PACKAGE[=ARG]    use PACKAGE [ARG=yes]
   --without-PACKAGE       do not use PACKAGE (same as --with-PACKAGE=no)
+  --without-cs            do not look for an installed Crystal Space SDK; this
+                          option is useful only if you need to perform routine
+                          maintenance tasks, such as generating project files
+                          or converting documentation, without having the
+                          Crystal Space SDK installed
   --with-cs-prefix=PFX    Prefix where Crystal Space is installed (optional)
+  --without-cel           do not look for an installed Crystal EntityLayer
+                          SDK; this option is useful only if you need to
+                          perform routine maintenance tasks, such as
+                          generating project files or converting
+                          documentation, without having the CEL SDK installed
   --with-cel-prefix=PFX   Prefix where to Cel is installed (optional)
 
 Some influential environment variables:
@@ -3537,6 +3547,18 @@ fi
 # Check for external libraries
 #----------------------------------------------------------------------------
 
+# Check whether --with-cs or --without-cs was given.
+if test "${with_cs+set}" = set; then
+  withval="$with_cs"
+
+fi;
+if test -z "$with_cs"; then
+  with_cs=yes
+fi
+
+
+if test $with_cs != no; then
+
 # Get the cflags, libraries, and include-dir from the cs-config script.
 
 # Check whether --with-cs-prefix or --without-cs-prefix was given.
@@ -3846,7 +3868,21 @@ cs_jamconfig_text="${cs_jamconfig_text}CRYSTAL.VERSION ?= \"$CRYSTAL_VERSION\" ;
 cs_jamconfig_text="${cs_jamconfig_text}CRYSTAL.INCLUDE_DIR ?= \"$CRYSTAL_INCLUDE_DIR\" ;
 "
 
+fi
 
+
+
+# Check whether --with-cel or --without-cel was given.
+if test "${with_cel+set}" = set; then
+  withval="$with_cel"
+
+fi;
+if test -z "$with_cel"; then
+  with_cel=yes
+fi
+
+
+if test $with_cel != no; then
 
 
 
@@ -4118,12 +4154,12 @@ else
     CEL_PLUGIN_DIR=""
     CEL_AVAILABLE="no"
     { { echo "$as_me:$LINENO: error:
-*** Cel couldn't be found. You can find the latest version at:
-***     http://cel.sourceforge.net
+*** CEL could not be found. The latest version is always available from
+*** http://cel.sourceforge.net/
 " >&5
 echo "$as_me: error:
-*** Cel couldn't be found. You can find the latest version at:
-***     http://cel.sourceforge.net
+*** CEL could not be found. The latest version is always available from
+*** http://cel.sourceforge.net/
 " >&2;}
    { (exit 1); exit 1; }; }
 fi
@@ -4145,6 +4181,8 @@ cs_jamconfig_text="${cs_jamconfig_text}CEL.VERSION ?= \"$CEL_VERSION\" ;
 cs_jamconfig_text="${cs_jamconfig_text}CEL.AVAILABLE ?= \"$CEL_AVAILABLE\" ;
 "
 
+
+fi
 
 
 #----------------------------------------------------------------------------
