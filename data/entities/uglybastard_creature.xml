@@ -6,20 +6,22 @@
       <!-- This is the modelfile to use for this creature (name of a
 	   mesh factory file). -->
       <par name="filename" string="/this/data/testlevel/box" />
-      <!-- Name of the factory as specified in the model file. This MUST be equal
-           to the name that is given to the 'meshfact' there. -->
+      <!-- Name of the factory as specified in the model file. This MUST be
+           equal to the name that is given to the 'meshfact' there. -->
       <par name="factoryname" string="box" />
     </action>
   </propclass>
 
   <propclass name="pclinearmovement">
-    <!-- Size of the body for the purpose of collision detection (usually a bit
-         bigger then the model itself). -->
-    <property name="body" string="0.5,0.8,0.5" />
-    <!-- Size of the legs for the purpose of collision detection. -->
-    <property name="legs" string="0.5,0.4,0.5" />
-    <!-- Offset for the model boxes -->
-    <property name="offset" string="0,0,0" />
+    <action name="InitCD">
+      <!-- Size of the body for the purpose of collision detection (usually a
+           bit bigger then the model itself). -->
+      <par name="body" vector="0.5,0.8,0.5" />
+      <!-- Size of the legs for the purpose of collision detection. -->
+      <par name="legs" vector="0.5,0.4,0.5" />
+      <!-- Offset for the model boxes -->
+      <par name="offset" vector="0,0,0" />
+    </action>
   </propclass>
 
 </entity>

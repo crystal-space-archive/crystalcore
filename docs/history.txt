@@ -6,6 +6,8 @@ The history order is reversed so that new features are at the top.
 12-Jul-2004
 	- Jorrit continued working on the entity loading redesign.
 	  Unfinished.
+	- Jorrit finished the entity redesign. There is new document
+	  docs/entities.txt which explains how this works.
 11-Jul-2004
 	- Jorrit started working on a rewrite of how the entities
 	  are created from map files. This is currently not fully working.

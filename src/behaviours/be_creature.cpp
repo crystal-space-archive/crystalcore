@@ -22,21 +22,23 @@
 
 // CS Includes
 #include "csgeom/vector3.h"
+#include "csgeom/vector3.h"
+#include "csutil/scanstr.h"
+#include "cstool/keyval.h"
 
 // CEL Includes
 #include "physicallayer/propclas.h"
 #include "physicallayer/entity.h"
 #include "propclass/linmove.h"
-#include "propclass/camera.h"
+#include "propclass/mesh.h"
 
 // CC Includes
+#include "application.h"
 #include "be_creature.h"
 
 ccBehaviourCreature::ccBehaviourCreature (ccBehaviourLayer* bl,
 	iCelEntity* entity) : ccBehaviourBase (bl, entity)
 {
-  //csStringSet& set = bl->GetStringSet ();
-  //id_pckeyinput_cammode1 = set.Request ("pckeyinput_cammode1");
 }
 
 ccBehaviourCreature::~ccBehaviourCreature ()
@@ -57,5 +59,27 @@ bool ccBehaviourCreature::SendMessage (csStringID msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg)
 {
   return false;
+}
+
+bool ccBehaviourCreature::InitEntity (iSector* sector, iKeyValuePair* kvp)
+{
+  if (!ccBehaviourBase::InitEntity (sector, kvp))
+    return false;
+
+  // Get the position from the key value pair.
+  const char* position = kvp->GetValue ("position");
+  if (!position)
+    return bl->GetApplication ()->ReportError (
+    	"Missing 'position' attribute for cc_creature!");
+  csVector3 pos;
+  // csScanStr is a little bit more powerful then sscanf.
+  csScanStr (position, "%f,%f,%f", &pos.x, &pos.y, &pos.z);
+
+  // Get the iPcMesh interface so we can load the right mesh
+  // for our entity.
+  csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (entity, iPcMesh);
+  pcmesh->MoveMesh (sector, pos);
+
+  return true;
 }
 

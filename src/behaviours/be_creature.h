@@ -47,6 +47,8 @@ public:
   // Destructor.
   virtual ~ccBehaviourCreature ();
 
+  virtual bool InitEntity (iSector* sector, iKeyValuePair* kvp);
+
   virtual const char* GetName () const { return "cc_creature"; }
   virtual bool SendMessage (csStringID msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg);

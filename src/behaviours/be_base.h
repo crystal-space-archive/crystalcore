@@ -30,6 +30,26 @@
 class ccBehaviourLayer;
 struct iCelPlLayer;
 struct iKeyValuePair;
+struct iSector;
+
+
+SCF_VERSION (iCCBehaviour, 0, 0, 1);
+
+/**
+ * This interface contains the Crystal Core specific behaviour stuff.
+ * ccBehaviourBase implements this.
+ */
+struct iCCBehaviour : public iBase
+{
+  /**
+   * Initialize our entity. This is called immediatelly after creating
+   * an entity from the map file. The input is the iKeyValuePair that
+   * is in the map file. Default implementation of this function does nothing.
+   * Subclasses are supposed to override for their specific functionality.
+   * Returns false on failure. Error is already reported then.
+   */
+  virtual bool InitEntity (iSector* sector, iKeyValuePair* kvp) = 0;
+};
 
 /**
  * This is the base behaviour for all entities in Crystal Core.
@@ -37,7 +57,7 @@ struct iKeyValuePair;
  * Instances of this class (or subclasses of this class) are
  * created by ccBehaviourLayer.
  */
-class ccBehaviourBase : public iCelBehaviour
+class ccBehaviourBase : public iCelBehaviour, public iCCBehaviour
 {
 protected:
   ccBehaviourLayer* bl;
@@ -62,6 +82,11 @@ public:
   virtual bool SendMessage (csStringID msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg);
 
+  SCF_DECLARE_IBASE;
+
+  //------------------------------------------------------------------------
+  // For iCCBehaviour
+  //------------------------------------------------------------------------
   /**
    * Initialize our entity. This is called immediatelly after creating
    * an entity from the map file. The input is the iKeyValuePair that
@@ -69,10 +94,11 @@ public:
    * Subclasses are supposed to override for their specific functionality.
    * Returns false on failure. Error is already reported then.
    */
-  virtual bool InitEntity (iKeyValuePair* kvp);
-  
-  SCF_DECLARE_IBASE;
+  virtual bool InitEntity (iSector* sector, iKeyValuePair* kvp);
 
+  //------------------------------------------------------------------------
+  // For iCelBehaviour
+  //------------------------------------------------------------------------
   virtual const char* GetName () const { return "cc_base"; }
   virtual iCelBlLayer* GetBehaviourLayer () const { return bl; }
   virtual bool SendMessage (const char* msg_id,

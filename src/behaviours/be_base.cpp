@@ -26,6 +26,7 @@
 
 SCF_IMPLEMENT_IBASE (ccBehaviourBase)
   SCF_IMPLEMENTS_INTERFACE (iCelBehaviour)
+  SCF_IMPLEMENTS_INTERFACE (iCCBehaviour)
 SCF_IMPLEMENT_IBASE_END
 
 ccBehaviourBase::ccBehaviourBase (ccBehaviourLayer* bl, iCelEntity* entity)
@@ -41,7 +42,7 @@ ccBehaviourBase::~ccBehaviourBase ()
   SCF_DESTRUCT_IBASE ();
 }
 
-bool ccBehaviourBase::InitEntity (iKeyValuePair* /*kvp*/)
+bool ccBehaviourBase::InitEntity (iSector* /*sector*/, iKeyValuePair* /*kvp*/)
 {
   return true;
 }

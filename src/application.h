@@ -45,6 +45,7 @@ struct iCelBlLayer;
 struct iCelEntity;
 struct iCelRegion;
 struct iEntityLoader;
+struct iKeyValuePair;
 
 class ccLevelLoader;
 
@@ -212,7 +213,7 @@ public:
    * Create a entity (usually called from within StartLevel()).
    */
   bool CreateEntityFromMap (const char* entityname, iSector* sector,
-  	const csVector3& pos, iCelRegion* region);
+  	iKeyValuePair* kvp, iCelRegion* region);
 
   /**
    * StartLevel() calls this function for a sector to find all

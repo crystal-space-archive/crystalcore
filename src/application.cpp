@@ -28,7 +28,6 @@
 #include "csutil/event.h"
 #include "csutil/cfgacc.h"
 #include "csutil/csstring.h"
-#include "csutil/scanstr.h"
 #include "csutil/syspath.h"
 
 #include "iutil/event.h"
@@ -63,6 +62,7 @@
 #include "application.h"
 #include "behaviourlayer.h"
 #include "levelloader.h"
+#include "behaviours/be_base.h"
 
 //------------------------------------------------------------------------
 
@@ -313,66 +313,31 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
 }
 
 bool CrystalCore::CreateEntityFromMap (const char* entityname, iSector* sector,
-  	const csVector3& pos, iCelRegion* region)
+  	iKeyValuePair* kvp, iCelRegion* region)
 {
-#if 0
   // Get the document node that will load our entity.
   iDocumentNode* ent_loader_node = levelloader->LoadEntityLoader (entityname);
   if (!ent_loader_node) return false;
+
   // Use it to create an entity.
   iCelEntity* entity = entityloader->Load (ent_loader_node);
   if (!entity) return false;
-#endif
-
-  // First we try to find the config file that belongs to this type of
-  // entity.
-  csString entityconfig = "CrystalCore.Entity.";
-  entityconfig += entityname;
-  csString entityconfigfile = app_cfg->GetStr (entityconfig, "");
-  if (entityconfigfile.IsEmpty ())
-    return ReportError ("Can't find config file for entity '%s'!",
-    	entityname);
-
-  // Then we add our configuration file to the system.
-  // After doing this we can get the values from that file.
-  csConfigAccess config;
-  config.AddConfig (object_reg, entityconfigfile);
-
-  // Now we construct the first part of our config name which is based
-  // on the playername.
-  csString cfgkey = "CrystalCore.Entity.";
-  cfgkey += entityname;
-  cfgkey += ".";
-
-#if 1
-  // Create the entity.
-  csRef<iCelEntity> entity = pl->CreateEntity ("ent_entity", bl,
-  	config->GetStr (cfgkey+"Behaviour", "cc_base"),
-	"pcmesh",		// This is the mesh for the entity.
-	"pclinearmovement",	// Movement system property class.
-  	0);
-  if (!entity) return false;
-#endif
 
   // Associate this entity with the region so that it will be removed
   // later when the region is unloaded.
   region->AssociateEntity (entity);
 
-  // Get the iPcMesh interface so we can load the right mesh
-  // for our entity.
-  csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (entity, iPcMesh);
-  pcmesh->SetMesh (
-	config->GetStr (cfgkey+"ModelName", "box"),
-	config->GetStr (cfgkey+"ModelFile", "/this/data/testlevel/box"));
-  pcmesh->MoveMesh (sector, pos);
-
-  // Get iPcLinearMovement so we can setup the movement system.
-  csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (entity,
-  	iPcLinearMovement);
-  pclinmove->InitCD (
-  	GetConfigVector (config, cfgkey+"Body", "0.5,0.8,0.5"),
-  	GetConfigVector (config, cfgkey+"Legs", "0.5,0.4,0.5"),
-  	GetConfigVector (config, cfgkey+"Offset", "0,0,0"));
+  // Now get our CC specific behaviour interface so that we can further
+  // initialize the entity through our behaviour.
+  csRef<iCCBehaviour> ccbehaviour = SCF_QUERY_INTERFACE (
+  	entity->GetBehaviour (), iCCBehaviour);
+  // If the behaviour doesn't implement iCCBehaviour it is probably created
+  // by another behaviour layer. We leave it alone then.
+  if (ccbehaviour)
+  {
+    if (!ccbehaviour->InitEntity (sector, kvp))
+      return false;
+  }
 
   return true;
 }
@@ -392,11 +357,7 @@ bool CrystalCore::CreateEntitiesFromMap (iSector* sector, iCelRegion* region)
       if (!strcmp (kp->GetKey (), "CrystalCore.Entity"))
       {
 	const char* entityname = kp->GetValue ("type");
-	csVector3 pos;
-	// csScanStr is a little bit more powerful then sscanf.
-	csScanStr (kp->GetValue ("position"), "%f,%f,%f",
-		&pos.x, &pos.y, &pos.z);
-        if (!CreateEntityFromMap (entityname, sector, pos, region))
+        if (!CreateEntityFromMap (entityname, sector, kp, region))
 	  return ReportError ("Error creating entity '%s' in sector '%s'!",
 	  	entityname, sector->QueryObject ()->GetName ());
       }
@@ -542,9 +503,8 @@ bool CrystalCore::Application ()
     return ReportError ("Can't find the config manager!");
 
   entityloader = CS_QUERY_REGISTRY (object_reg, iEntityLoader);
-  //@@@
-  //if (!entityloader)
-    //return ReportError ("Can't find the CEL entity loader!");
+  if (!entityloader)
+    return ReportError ("Can't find the CEL entity loader!");
 
   // For CEL we also need to load all property class factories that
   // we will need in the game.

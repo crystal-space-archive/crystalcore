@@ -1,0 +1,49 @@
+Here is how entities are created in Crystal Core. After loading a world
+region in memory, CC will scan all sectors and find all key value pairs
+with the name 'CrystalCore.Entity'. Here is an example of such a key
+value pair in XML:
+
+  <key name="CrystalCore.Entity" type="UglyBastard" position="-10,0,-10" />
+
+CC will ignore all attributes of this key value pair except for 'name'
+and 'type'. In the example above the type is 'UglyBastard'. CC will match
+this type with a table that is defined in crystalcore.cfg. For 'UglyBastard'
+that entry looks as follows:
+
+  CrystalCore.Entity.UglyBastard = /this/data/entities/uglybastard_creature.xml
+
+This points to an XML file that describes the main structure of the entity.
+It is of a form similar to this:
+
+  <entity>
+    <behaviour name="cc_creature" />
+    <propclass name="pcmesh">
+      <property name="..." ... />
+      <action name="LoadMesh">
+        ...
+      </action>
+      ...
+    </propclass>
+    <propclass name="pclinearmovement">
+      ...
+    </propclass>
+  </entity>
+
+i.e. it says which behaviour should be used, and it mentions all the
+property classes that will be created for this entity. For every property
+class you can also define properties and actions. Using this XML structure,
+CC is able to create the entity (uses the CEL 'addon_celentity' plugin to
+do this).
+
+After this entity has been successfully created, CC will get the
+iCCBehaviour interface from the behaviour. If that is present (which will
+be usually the case when the entity is created in the context of Crystal
+Core) then CC will call InitEntity() on that interface with as parameters
+the sector that contains the entity and also the key value pair structure.
+This gives the specific behaviour a chance to do further initialization based
+on parameters as given in the world file itself. In the example above
+the 'cc_creature' behaviour will scan for a 'position' attribute and use
+that to set the initial position of the creature. Other behaviours may use
+other attributes.
+
+
