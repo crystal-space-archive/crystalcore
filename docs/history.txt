@@ -9,6 +9,8 @@ The history order is reversed so that new features are at the top.
 	  CS/scripts/jamtemplate. These templates should now be sufficiently
 	  generic for use by many external projects, so there should no longer
 	  be any need to modify them locally.
+	- Eric Sunshine upgraded to most recent Autoconf .m4 files from CS
+	  repository.
 16-May-2004
 	- Jorrit reports: Crystal Space has a new way to attach multiple
 	  values to a <key> node. This is now used to add creatures.
