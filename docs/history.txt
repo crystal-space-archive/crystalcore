@@ -14,6 +14,10 @@ The history order is reversed so that new features are at the top.
 	  not looking right.
 	- Jorrit added -silent to the commandline of CC (in code) so that
 	  the yellow warnings don't appear.
+	- Jorrit added the ability to specify a VFS path name for the
+	  player model in the config file.
+	- Jorrit added the new cal3d model from Bjorn. Not entirely finished
+	  yet but it is a LOT nicer then the box :-)
 24-Sep-2004
 	- Jorrit added a 'art_license.txt' file with the licenses used
 	  by all artwork in Crystal Core.

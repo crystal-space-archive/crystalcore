@@ -216,6 +216,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   // Get the iPcMesh interface so we can load the right mesh
   // for our player.
   csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (player, iPcMesh);
+  pcmesh->SetPath (config->GetStr (cfgkey+"ModelPath", 0));
   pcmesh->SetMesh (
 	config->GetStr (cfgkey+"ModelName", "box"),
 	config->GetStr (cfgkey+"ModelFile", "/cc/models/box"));
