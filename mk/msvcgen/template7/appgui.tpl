@@ -22,7 +22,7 @@
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				OptimizeForProcessor="1"
-				AdditionalOptions="%cflags%"
+				AdditionalOptions="%debugcflags%"
 				AdditionalIncludeDirectories="."
 				PreprocessorDefinitions="_DEBUG,WIN32,_CONSOLE,WIN32_VOLATILE,__CRYSTAL_SPACE__,CS_DEBUG,CS_STRICT_SMART_POINTERS;CS_USE_NEW_RENDERER"
 				MinimalRebuild="TRUE"
@@ -42,8 +42,8 @@
 			<Tool
 				Name="VCLinkerTool"
 				IgnoreImportLibrary="TRUE"
-				AdditionalOptions="%lflags%"
-				AdditionalDependencies="libceltools_d.lib libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib %libs%"
+				AdditionalOptions="%debuglflags%"
+				AdditionalDependencies="%debuglibs%"
 				OutputFile="csdebug\temp\%project%\%target%"
 				LinkIncremental="2"
 				SuppressStartupBanner="TRUE"
@@ -110,7 +110,7 @@ copy &quot;$(TargetPath)&quot;  csdebug\bin
 			<Tool
 				Name="VCLinkerTool"
 				AdditionalOptions="%lflags%"
-				AdditionalDependencies="libceltools.lib libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib %libs%"
+				AdditionalDependencies="%libs%"
 				OutputFile="csrelease\temp\%project%\%target%"
 				LinkIncremental="1"
 				SuppressStartupBanner="TRUE"

@@ -147,7 +147,7 @@ void ccBehaviourPlayer::HandleMovement (bool jump)
 
   if (jump && pclinmove->IsOnGround ())
   {
-    velocity.y = 6.31;
+    velocity.y = 6.31f;
     pclinmove->SetVelocity (velocity);
   }
 }

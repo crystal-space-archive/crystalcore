@@ -27,13 +27,23 @@ MsvcGenSubDir TOP mk visualc ;
 MsvcGenTemplateDir TOP mk msvcgen template ;
 MsvcGenWorkspace crystalcore ;
 
-for extlib in CRYSTAL CEL
-{
-  MsvcGenConfig $(extlib).AVAILABLE : yes ;
-  MsvcGenConfig $(extlib).CFLAGS ;
-  MsvcGenConfig $(extlib).LFLAGS ;
-  MsvcGenConfig $(extlib).LIBS ;
-}
+MsvcGenConfig CRYSTAL.AVAILABLE : yes ;
+MsvcGenConfig CRYSTAL.CFLAGS ;
+MsvcGenConfig CRYSTAL.LFLAGS ;
+MsvcGenConfig CRYSTAL.LIBS : 
+  "libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib" ;
+MsvcGenConfig CRYSTAL.CFLAGS.DEBUG ;
+MsvcGenConfig CRYSTAL.LFLAGS.DEBUG ;
+MsvcGenConfig CRYSTAL.LIBS.DEBUG : 
+  "libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib" ;
+
+MsvcGenConfig CEL.AVAILABLE : yes ;
+MsvcGenConfig CEL.CFLAGS ;
+MsvcGenConfig CEL.LFLAGS ;
+MsvcGenConfig CEL.LIBS : "libceltool.lib" ;
+MsvcGenConfig CEL.CFLAGS.DEBUG ;
+MsvcGenConfig CEL.LFLAGS.DEBUG ;
+MsvcGenConfig CEL.LIBS.DEBUG : "libceltool_d.lib" ;
 
 # Include child Jamfiles.
 SubInclude TOP src ;

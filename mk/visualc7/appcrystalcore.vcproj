@@ -43,7 +43,7 @@
 				Name="VCLinkerTool"
 				IgnoreImportLibrary="TRUE"
 				AdditionalOptions=""
-				AdditionalDependencies="libceltools_d.lib libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib "
+				AdditionalDependencies="libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib libceltool_d.lib"
 				OutputFile="csdebug\temp\appcrystalcore\crystalcore.exe"
 				LinkIncremental="2"
 				SuppressStartupBanner="TRUE"
@@ -110,7 +110,7 @@ copy &quot;$(TargetPath)&quot;  csdebug\bin
 			<Tool
 				Name="VCLinkerTool"
 				AdditionalOptions=""
-				AdditionalDependencies="libceltools.lib libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib "
+				AdditionalDependencies="libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib libceltool.lib"
 				OutputFile="csrelease\temp\appcrystalcore\crystalcore.exe"
 				LinkIncremental="1"
 				SuppressStartupBanner="TRUE"
@@ -159,7 +159,13 @@ copy &quot;$(TargetPath)&quot;  csrelease\bin
 				RelativePath="..\..\src\behaviours\be_base.h">
 			</File>
 			<File
+				RelativePath="..\..\src\behaviours\be_creature.h">
+			</File>
+			<File
 				RelativePath="..\..\src\behaviours\be_level.h">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_player.h">
 			</File>
 
 		</Filter>
@@ -184,7 +190,13 @@ copy &quot;$(TargetPath)&quot;  csrelease\bin
 				RelativePath="..\..\src\behaviours\be_base.cpp">
 			</File>
 			<File
+				RelativePath="..\..\src\behaviours\be_creature.cpp">
+			</File>
+			<File
 				RelativePath="..\..\src\behaviours\be_level.cpp">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_player.cpp">
 			</File>
 			<File
 				RelativePath="..\..\src\main.cpp">

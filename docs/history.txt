@@ -29,6 +29,9 @@
 	  parameters are the start position for that creature.
 	- Jorrit added uglybastard_creature.cfg which is the file that
 	  describes our UglyBastard creature.
+	- res augmented msvcgen with the ability to specify debug versions of
+	  the cflags/lflags/libraries. Updated the VC project templates to use
+	  that debug variants, generated new project files.
 11-May-2004
 	- Jorrit fixed Crystal Core so that the crystalcore.cfg is now used.
 	  Still uses ugly /this though!

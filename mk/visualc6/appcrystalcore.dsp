@@ -50,7 +50,7 @@ BSC32=bscmake.exe
 # ADD BSC32 /nologo
 LINK32=link.exe
 # ADD BASE LINK32 user32.lib advapi32.lib /nologo /subsystem:console /machine:I386
-# ADD LINK32 shell32.lib gdi32.lib user32.lib advapi32.lib libceltools.lib libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib  /nologo /subsystem:console /machine:I386 /out:"csrelease\temp\appcrystalcore\crystalcore.exe" /libpath:"..\..\libs\csutil\win32\libs" /libpath:"..\..\libs\cssys\win32\libs"  /OPT:NOREF
+# ADD LINK32 shell32.lib gdi32.lib user32.lib advapi32.lib libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib libceltool.lib /nologo /subsystem:console /machine:I386 /out:"csrelease\temp\appcrystalcore\crystalcore.exe" /libpath:"..\..\libs\csutil\win32\libs" /libpath:"..\..\libs\cssys\win32\libs"  /OPT:NOREF
 # Begin Special Build Tool
 TargetPath".\csrelease\temp\appcrystalcore\crystalcore.exe"
 SOURCE="$(InputPath)"
@@ -79,7 +79,7 @@ BSC32=bscmake.exe
 # ADD BSC32 /nologo
 LINK32=link.exe
 # ADD BASE LINK32 user32.lib advapi32.lib /nologo /subsystem:console /debug /machine:I386 /pdbtype:sept
-# ADD LINK32 shell32.lib gdi32.lib user32.lib advapi32.lib libceltools_d.lib libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib  /nologo /subsystem:console /debug /machine:I386 /out:"csdebug\temp\appcrystalcore\crystalcore.exe" /pdbtype:sept /libpath:"..\..\libs\csutil\win32\libs" /libpath:"..\..\libs\cssys\win32\libs" 
+# ADD LINK32 shell32.lib gdi32.lib user32.lib advapi32.lib libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib libceltool_d.lib /nologo /subsystem:console /debug /machine:I386 /out:"csdebug\temp\appcrystalcore\crystalcore.exe" /pdbtype:sept /libpath:"..\..\libs\csutil\win32\libs" /libpath:"..\..\libs\cssys\win32\libs" 
 # Begin Special Build Tool
 TargetPath=".\csdebug\temp\appcrystalcore\crystalcore.exe"
 SOURCE="$(InputPath)"
@@ -109,7 +109,15 @@ SOURCE=..\..\src\behaviours\be_base.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\src\behaviours\be_creature.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\src\behaviours\be_level.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_player.h
 # End Source File
 
 # End Group
@@ -139,7 +147,15 @@ SOURCE=..\..\src\behaviours\be_base.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\src\behaviours\be_creature.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\src\behaviours\be_level.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_player.cpp
 # End Source File
 # Begin Source File
 
