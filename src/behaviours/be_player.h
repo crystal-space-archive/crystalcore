@@ -28,8 +28,6 @@
 #include "be_base.h"
 
 class ccBehaviourLayer;
-struct iMouseDriver;
-struct iCollideSystem;
 struct iPcActorMove;
 struct iPcCamera;
 struct iPcMesh;
@@ -75,10 +73,6 @@ private:
 
   csStringID id_pckeyinput_teleport1;
 
-  // For selection on screen.
-  csRef<iMouseDriver> mouse_driver;
-  csRef<iCollideSystem> cdsys;
-
   // Weak references to various property classes (weak refs
   // to avoid circular references and thus memory leaks).
   csWeakRef<iPcActorMove> pcactormove;
@@ -101,13 +95,6 @@ private:
 
   // Teleport to another map.
   void Teleport ();
-
-  // Find the mesh which we are currently targetting.
-  // Returns the intersection point in 'isect'. Returns 0 if there is
-  // no target within the given target limit (distance). If there is
-  // no target then 'isect' will be set to the final point we can
-  // reach along the given path.
-  iMeshWrapper* FindMouseTarget (csVector3& isect, float targetlimit);
 
 public:
   // Constructor.

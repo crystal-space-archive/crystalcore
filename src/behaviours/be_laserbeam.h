@@ -21,11 +21,21 @@
 #ifndef __CC_BE_LASERBEAM__
 #define __CC_BE_LASERBEAM__
 
+// CS Includes
+#include "csutil/weakref.h"
+
 // CC Includes
 #include "be_weaponeffect.h"
 
 class ccBehaviourLayer;
-struct iPcLinearMovement;
+struct iPcMesh;
+struct iPcTimer;
+struct iVirtualClock;
+
+// Speed of the laser in world units per second.
+#define CC_LASERSPEED 60.0
+// Maximum target distance of the laser.
+#define CC_LASERTARGETDISTANCE 100.0
 
 /**
  * This is the main behaviour for a laser beam.
@@ -35,7 +45,26 @@ class ccBehaviourLaserBeam : public ccBehaviourWeaponEffect
 private:
   // Here we remember all id's that we need for handling messages
   // in this behaviour.
-  csStringID id_pctimer_wakeup;
+  csStringID id_pctimer_wakeupframe;
+
+  csWeakRef<iPcMesh> pcmesh;		// Weapon effect mesh.
+  csWeakRef<iPcTimer> pctimer;
+  csRef<iVirtualClock> vc;
+
+  csWeakRef<iPcMesh> sourcemesh;	// Weapon source mesh.
+
+  // Path for our beam to travel.
+  csVector3 start, stop;
+  // Total number of ticks to go from start to stop and number
+  // of ticks still todo.
+  csTicks ticks_total;
+  int ticks_todo;
+
+  // If true we are still firing (StopEffect() hasn't been called yet).
+  bool firing;
+
+  // Restart our laser.
+  void RestartLaser ();
 
 public:
   // Constructor.
@@ -47,7 +76,7 @@ public:
   virtual bool SendMessage (csStringID msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg);
 
-  virtual bool InitEffect (iPcMesh* pcmesh, const csVector3& target);
+  virtual bool InitEffect (iPcMesh* sourcemesh);
   virtual void StopEffect ();
 };
 

@@ -29,14 +29,17 @@
 #include "csutil/cfgacc.h"
 #include "csutil/csstring.h"
 #include "csutil/syspath.h"
+#include "cstool/collider.h"
 
 #include "iutil/event.h"
 #include "iutil/eventq.h"
 #include "iutil/document.h"
 #include "iutil/cmdline.h"
+#include "iutil/csinput.h"
 #include "iengine/engine.h"
 #include "iengine/sector.h"
 #include "iengine/region.h"
+#include "iengine/camera.h"
 #include "ivideo/fontserv.h"
 #include "ivideo/graph3d.h"
 #include "igraphic/imageio.h"
@@ -327,6 +330,50 @@ bool CrystalCore::CreateEntitiesFromMap (iSector* sector, iCelRegion* region)
   return true;
 }
 
+iMeshWrapper* CrystalCore::FindMouseTarget (csVector3& isect,
+	float targetlimit)
+{
+  if (!player_camera)
+    player_camera = CEL_QUERY_PROPCLASS_ENT (player, iPcCamera);
+  csVector3 v;
+  iCamera* camera = player_camera->GetCamera ();
+  // Setup perspective vertex, invert mouse Y axis.
+  csVector2 p (mouse_driver->GetLastX (), camera->GetShiftY() * 2
+  	- mouse_driver->GetLastY ());
+
+  camera->InvPerspective (p, targetlimit, v);
+  csVector3 end = camera->GetTransform ().This2Other (v);
+
+  iSector* sector = camera->GetSector ();
+  CS_ASSERT (sector != 0);
+  csVector3 origin = camera->GetTransform ().GetO2TTranslation ();
+  origin = origin + (end-origin) * 0.02;
+
+  csIntersectingTriangle closest_tri;
+  iMeshWrapper* sel;
+  float sqdist = csColliderHelper::TraceBeam (cdsys, sector,
+	origin, end, true,
+	closest_tri, isect, &sel);
+  if (sqdist > targetlimit * targetlimit) sel = 0;
+  if (sel == 0)
+  {
+    isect = end;
+  }
+  return sel;
+}
+
+iMeshWrapper* CrystalCore::TraceBeam (iSector* sector, const csVector3& start,
+	const csVector3& end)
+{
+  csIntersectingTriangle closest_tri;
+  iMeshWrapper* sel;
+  csVector3 isect;
+  (void)csColliderHelper::TraceBeam (cdsys, sector,
+	start, end, true,
+	closest_tri, isect, &sel);
+  return sel;
+}
+
 void CrystalCore::ProcessFrame ()
 {
   // We let the CEL entity system do this so there is nothing here.
@@ -464,6 +511,14 @@ bool CrystalCore::Application ()
   loader = CS_QUERY_REGISTRY (object_reg, iLoader);
   if (!loader)
     return ReportError ("Can't find the map loader!");
+
+  cdsys = CS_QUERY_REGISTRY (object_reg, iCollideSystem);
+  if (!cdsys)
+    return ReportError ("Can't find the collision detection system!");
+
+  mouse_driver = CS_QUERY_REGISTRY (object_reg, iMouseDriver);
+  if (!mouse_driver)
+    return ReportError ("Can't find the mouse driver!");
 
   vfs = CS_QUERY_REGISTRY (object_reg, iVFS);
   if (!vfs)

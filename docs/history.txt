@@ -29,6 +29,11 @@ The history order is reversed so that new features are at the top.
 	  that it wanted 'level.xml' which means that VFS paths didn't work
 	  to indicate a level to load.
 	- Jorrit added data/models.zip (not in CVS but on sunsite!)
+	- Jorrit added data/entities.zip (on sunsite). This contains a blue
+	  laser texture contributed by Thomas Hauth.
+	- Jorrit made the laser beam work more or less. It is a repeating
+	  laser and it will stop as soon as it hits an obstacle. Releasing
+	  'ctrl' will make the laser stop.
 8-Sep-2004
 	- Jorrit added new 'x' key to center camera and also 'pgdn'/'pgup'
 	  to change the pitch of the camera.

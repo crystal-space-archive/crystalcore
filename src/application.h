@@ -23,6 +23,7 @@
 
 // CS Includes
 #include "csutil/ref.h"
+#include "csutil/weakref.h"
 #include "csutil/csbaseeventh.h"
 #include "csutil/csstring.h"
 #include "cstool/csapplicationframework.h"
@@ -46,6 +47,9 @@ struct iCelEntity;
 struct iCelRegion;
 struct iEntityLoader;
 struct iKeyValuePair;
+struct iMouseDriver;
+struct iCollideSystem;
+struct iPcCamera;
 
 class ccLevelLoader;
 
@@ -76,6 +80,16 @@ private:
    * A pointer to vfs;
    */
   csRef<iVFS> vfs;
+
+  /**
+   * The mouse driver.
+   */
+  csRef<iMouseDriver> mouse_driver;
+
+  /**
+   * Collision detection.
+   */
+  csRef<iCollideSystem> cdsys;
 
   /**
    * The app config manager.
@@ -111,6 +125,12 @@ private:
    * The reference to our player entity. This is created by CreatePlayer().
    */
   csRef<iCelEntity> player;
+
+  /**
+   * Also keep a reference to the camera property class in the player
+   * entity.
+   */
+  csWeakRef<iPcCamera> player_camera;
 
   /**
    * Setup everything that needs to be rendered on screen. This routine
@@ -233,6 +253,21 @@ public:
    * equal to 'CrystalCore.Entity'). Returns false on failure.
    */
   bool CreateEntitiesFromMap (iSector* sector, iCelRegion* region);
+
+  /**
+   * Find the mesh which we are currently targetting.
+   * Returns the intersection point in 'isect'. Returns 0 if there is
+   * no target within the given target limit (distance). If there is
+   * no target then 'isect' will be set to the final point we can
+   * reach along the given path.
+   */
+  iMeshWrapper* FindMouseTarget (csVector3& isect, float targetlimit);
+
+  /**
+   * Find the first mesh that we hit between start and end.
+   */
+  iMeshWrapper* TraceBeam (iSector* sector, const csVector3& start,
+  	const csVector3& end);
 };
 
 #endif

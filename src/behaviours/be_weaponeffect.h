@@ -35,13 +35,13 @@ SCF_VERSION (iCCBehaviourWeaponEffect, 0, 0, 1);
 struct iCCBehaviourWeaponEffect : public iBase
 {
   /**
-   * Initialize our weapon effect. The 'pcmesh' parameter is the
+   * Initialize our weapon effect. The 'sourcemesh' parameter is the
    * origin of the effect (usually the weapon entity our the actor
    * entity).
-   * \param pcmesh is the initiator (weapon) mesh.
+   * \param sourcemesh is the initiator (weapon) mesh.
    * \param target is the position of the target we want to hit.
    */
-  virtual bool InitEffect (iPcMesh* pcmesh, const csVector3& target) = 0;
+  virtual bool InitEffect (iPcMesh* sourcemesh) = 0;
 
   /**
    * Stop the weapon effect in case it is one that has a duration.
@@ -77,7 +77,7 @@ public:
   //------------------------------------------------------------------------
   // For iCCBehaviourWeaponEffect
   //------------------------------------------------------------------------
-  virtual bool InitEffect (iPcMesh* pcmesh, const csVector3& target);
+  virtual bool InitEffect (iPcMesh* sourcemesh);
   virtual void StopEffect ();
 };
 
