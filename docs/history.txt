@@ -11,6 +11,8 @@
 	- Jorrit added test_level.cfg. All levels have a seperate config
 	  file which describes some characteristics (like behaviour and
 	  level directory) for that level.
+	- Jorrit changed Crystal Core so that keybindings for player movement
+	  are now read from crystalcore.cfg.
 11-May-2004
 	- Jorrit fixed Crystal Core so that the crystalcore.cfg is now used.
 	  Still uses ugly /this though!

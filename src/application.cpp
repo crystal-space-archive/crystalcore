@@ -159,15 +159,17 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   // will interprete the commands so the actor can move.
   csRef<iPcCommandInput> pcinput = CEL_QUERY_PROPCLASS_ENT (player,
   	iPcCommandInput);
-  pcinput->Bind ("up", "forward");
-  pcinput->Bind ("down", "backward");
-  pcinput->Bind ("left", "rotateleft");
-  pcinput->Bind ("right", "rotateright");
-  pcinput->Bind ("a", "strafeleft");
-  pcinput->Bind ("d", "straferight");
-  pcinput->Bind ("shift", "run");
-  pcinput->Bind ("m", "cammode");
-  pcinput->Bind (" ", "jump");
+  // We read the key bindings from the standard config file.
+  csRef<iConfigManager> keys = CS_QUERY_REGISTRY (object_reg, iConfigManager);
+  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.forward", "up"), "forward");
+  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.backward", "down"), "backward");
+  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.rotateleft", "left"), "rotateleft");
+  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.rotateright", "right"), "rotateright");
+  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.strafeleft", "a"), "strafeleft");
+  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.straferight", "d"), "straferight");
+  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.run", "shift"), "run");
+  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.cammode", "m"), "cammode");
+  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.jump", "space"), "jump");
 
   return true;
 }
