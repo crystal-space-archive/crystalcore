@@ -120,32 +120,10 @@ static char* TransformPath (const char* path, bool add_end)
   return npath;
 }
 
-bool CrystalCore::SetVFSDirectory (const char* path)
-{
-  if (vfs->Exists (path))
-  {
-    if (!vfs->ChDir (path))
-      return ReportError ("Couldn't open '%s'!", path);
-    return true;
-  }
-
-  // First check if it is a zip file.
-  int pathlen = strlen (path);
-  bool is_zip = pathlen >= 5 && !strcmp (path+pathlen-4, ".zip");
-  char* npath = TransformPath (path, !is_zip);
-  bool rc = vfs->Mount ("/lev/cc", npath);
-  delete[] npath;
-  if (!rc)
-    return ReportError ("Couldn't mount '%s'!", path);
-  if (!vfs->ChDir ("/lev/cc"))
-    return ReportError ("Couldn't open '%s'!", path);
-  return true;
-}
-
 bool CrystalCore::StartLevel (const char* leveldir)
 {
   // Make 'leveldir' current vfs directory.
-  if (!SetVFSDirectory (leveldir))
+  if (!vfs->ChDirAuto (leveldir))
     return false;
 
   // Load 'level.xml' there.

@@ -222,15 +222,6 @@ public:
    * equal to 'CrystalCore.Entity'). Returns false on failure.
    */
   bool CreateEntitiesFromMap (iSector* sector, iCelRegion* region);
-
-  /**
-   * Set the VFS current directory to the given path. Path can be a
-   * VFS directory in which case it will simply be used as is.
-   * Path can also be a real world directory or zip file in which
-   * case the directory will be mounted to a temporary VFS directory.
-   * Returns false on failure.
-   */
-  bool SetVFSDirectory (const char* path);
 };
 
 #endif
