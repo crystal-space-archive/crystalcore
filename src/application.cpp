@@ -52,6 +52,7 @@
 #include "propclass/mesh.h"
 #include "propclass/input.h"
 #include "propclass/linmove.h"
+#include "propclass/actormove.h"
 
 // CC Includes
 #include "application.h"
@@ -145,6 +146,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
 	"pccamera",		// The player has a camera.
 	"pcmesh",		// This is the mesh for the player.
 	"pclinearmovement",	// Movement system property class.
+	"pcactormove",		// Actor movement control.
 	"pckeyinput",		// Keyboard movement.
   	0);
   if (!player) return false;
@@ -223,6 +225,13 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   	GetConfigVector (config, cfgkey+"Body", "0.5,0.8,0.5"),
   	GetConfigVector (config, cfgkey+"Legs", "0.5,0.4,0.5"),
   	GetConfigVector (config, cfgkey+"Offset", "0,0,0"));
+
+  // Get the iPcActorMove interface so that we can set movement speed.
+  csRef<iPcActorMove> pcactormove = CEL_QUERY_PROPCLASS_ENT (player, iPcActorMove);
+  pcactormove->SetMovementSpeed (config->GetFloat (cfgkey+"MoveSpeed", 2.0f));
+  pcactormove->SetRunningSpeed (config->GetFloat (cfgkey+"RunSpeed", 5.0f));
+  pcactormove->SetRotationSpeed (config->GetFloat (cfgkey+"RotationSpeed", 1.75f));
+  pcactormove->SetJumpingVelocity (config->GetFloat (cfgkey+"JumpingVelocity", 6.31f));
 
   // Get iPcCommandInput so we can do key bindings. The behaviour layer
   // will interprete the commands so the actor can move.
@@ -454,6 +463,8 @@ bool CrystalCore::Application ()
     return ReportError ("Error loading pckeyinput factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.colldet"))
     return ReportError ("Error loading pccolldet factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.actormove"))
+    return ReportError ("Error loading pcactormove factory!");
 
   // Here we create an instance of our own behaviour layer and register
   // that to the physical layer.

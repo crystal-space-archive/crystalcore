@@ -29,9 +29,8 @@
 // CEL Includes
 #include "physicallayer/propclas.h"
 #include "physicallayer/entity.h"
-#include "propclass/linmove.h"
+#include "propclass/actormove.h"
 #include "propclass/camera.h"
-#include "propclass/mesh.h"
 
 // CC Includes
 #include "be_player.h"
@@ -57,207 +56,60 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   id_pckeyinput_run1 = set.Request ("pckeyinput_run1");
   id_pckeyinput_run0 = set.Request ("pckeyinput_run0");
   id_pckeyinput_cammode1 = set.Request ("pckeyinput_cammode1");
-
-  forward = false;
-  backward = false;
-  straferight = false;
-  strafeleft = false;
-  rotateright = false;
-  rotateleft = false;
-  autorun = false;
-  running = false;
-
-  sprcal3d_checked = false;
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
 {
 }
 
-iSpriteCal3DState* ccBehaviourPlayer::GetSprCal3d ()
+iPcActorMove* ccBehaviourPlayer::GetActorMove ()
 {
-  if (!sprcal3d_checked)
+  if (!pcactormove)
   {
-    sprcal3d_checked = true;
-    csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (entity, iPcMesh);
-    sprcal3d = SCF_QUERY_INTERFACE (pcmesh->GetMesh ()->GetMeshObject (),
-    	iSpriteCal3DState);
-  printf ("sprcal3d=%p\n", (iSpriteCal3DState*)sprcal3d); fflush (stdout);
+    pcactormove = CEL_QUERY_PROPCLASS_ENT (entity, iPcActorMove);
+    CS_ASSERT (pcactormove != 0);
   }
-  return sprcal3d;
-}
-
-iPcLinearMovement* ccBehaviourPlayer::GetLinMove ()
-{
-  if (!pclinmove)
-  {
-    pclinmove = CEL_QUERY_PROPCLASS_ENT (entity, iPcLinearMovement);
-    CS_ASSERT (pclinmove != 0);
-  }
-  return pclinmove;
-}
-
-void ccBehaviourPlayer::HandleMovement (bool jump)
-{
-  GetLinMove ();
-  GetSprCal3d ();
-
-  float movementspeed;
-  if (running)
-    movementspeed = 5.0;
-  else
-    movementspeed = 2.0;
-
-  csVector3 velocity;
-  pclinmove->GetVelocity (velocity);
-
-  if ((autorun || forward) && straferight)
-  {
-    velocity.x = -0.75 * movementspeed;
-    velocity.z = -0.75 * movementspeed;
-  }
-  else if ((autorun || forward) && strafeleft)
-  {
-    velocity.x = 0.75 * movementspeed;
-    velocity.z = -0.75 * movementspeed;
-  }
-  else if (autorun || forward)
-  {
-    velocity.x = 0;
-    velocity.z = -movementspeed;
-  }
-  else if (backward && straferight)
-  {
-    velocity.x = -0.75 * movementspeed;
-    velocity.z = 0.75 * movementspeed;
-  }
-  else if (backward && strafeleft)
-  {
-    velocity.x = 0.75 * movementspeed;
-    velocity.z = 0.75 * movementspeed;
-  }
-  else if (backward)
-  {
-    velocity.x = 0;
-    velocity.z = movementspeed;
-  }
-  else if (straferight)
-  {
-    velocity.x = -movementspeed;
-    velocity.z = 0;
-  }
-  else if (strafeleft)
-  {
-    velocity.x = movementspeed;
-    velocity.z = 0;
-  }
-  else
-  {
-    velocity.x = 0;
-    velocity.z = 0;
-  }
-  pclinmove->SetVelocity (velocity);
-  if (sprcal3d) sprcal3d->SetVelocity (velocity.z);
-
-  if (rotateright)
-    pclinmove->SetRotation (csVector3 (0, -1.75, 0));
-  else if (rotateleft)
-    pclinmove->SetRotation (csVector3 (0, 1.75, 0));
-  else
-    pclinmove->SetRotation (csVector3 (0));
-
-  if (jump && pclinmove->IsOnGround ())
-  {
-    velocity.y = 6.31f;
-    pclinmove->SetVelocity (velocity);
-    if (sprcal3d) sprcal3d->SetVelocity (velocity.z);
-  }
+  return pcactormove;
 }
 
 bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg)
 {
+  GetActorMove ();
   if (msg_id == id_pckeyinput_forward1)
-  {
-    forward = true;
-    HandleMovement (false);
-  }
+    pcactormove->Forward (true);
   else if (msg_id == id_pckeyinput_forward0)
-  {
-    forward = false;
-    HandleMovement (false);
-  }
+    pcactormove->Forward (false);
   else if (msg_id == id_pckeyinput_backward1)
-  {
-    backward = true;
-    HandleMovement (false);
-  }
+    pcactormove->Backward (true);
   else if (msg_id == id_pckeyinput_backward0)
-  {
-    backward = false;
-    HandleMovement (false);
-  }
+    pcactormove->Backward (false);
   else if (msg_id == id_pckeyinput_rotateleft1)
-  {
-    rotateleft = true;
-    HandleMovement (false);
-  }
+    pcactormove->RotateLeft (true);
   else if (msg_id == id_pckeyinput_rotateleft0)
-  {
-    rotateleft = false;
-    HandleMovement (false);
-  }
+    pcactormove->RotateLeft (false);
   else if (msg_id == id_pckeyinput_rotateright1)
-  {
-    rotateright = true;
-    HandleMovement (false);
-  }
+    pcactormove->RotateRight (true);
   else if (msg_id == id_pckeyinput_rotateright0)
-  {
-    rotateright = false;
-    HandleMovement (false);
-  }
+    pcactormove->RotateRight (false);
   else if (msg_id == id_pckeyinput_strafeleft1)
-  {
-    strafeleft = true;
-    HandleMovement (false);
-  }
+    pcactormove->StrafeLeft (true);
   else if (msg_id == id_pckeyinput_strafeleft0)
-  {
-    strafeleft = false;
-    HandleMovement (false);
-  }
+    pcactormove->StrafeLeft (false);
   else if (msg_id == id_pckeyinput_straferight1)
-  {
-    straferight = true;
-    HandleMovement (false);
-  }
+    pcactormove->StrafeRight (true);
   else if (msg_id == id_pckeyinput_straferight0)
-  {
-    straferight = false;
-    HandleMovement (false);
-  }
+    pcactormove->StrafeRight (false);
   else if (msg_id == id_pckeyinput_jump1)
-  {
-    HandleMovement (true);
-  }
-  else if (msg_id == id_pckeyinput_jump0)
-  {
-  }
+    pcactormove->Jump ();
   else if (msg_id == id_pckeyinput_run1)
-  {
-    if (!autorun) running = true;
-    HandleMovement (false);
-  }
+    pcactormove->Run (true);
   else if (msg_id == id_pckeyinput_run0)
-  {
-    if (!autorun) running = false;
-    HandleMovement (false);
-  }
+    pcactormove->Run (false);
   else if (msg_id == id_pckeyinput_cammode1)
   {
+    pcactormove->ToggleCameraMode ();
     csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
-    pccamera->SetMode (pccamera->GetNextMode ());
     printf ("%s\n", pccamera->GetModeName ()); fflush (stdout);
   }
   else

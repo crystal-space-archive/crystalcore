@@ -3,9 +3,15 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
-15-May-2005
+15-May-2004
 	- Eric Sunshine fixed aesthetic problem with reported result of "build
 	  mode" check in configure.ac.
+	- Jorrit changed Crystal Core to use the new pcactormove property
+	  class in CEL. This simplifies the player behaviour a lot. It only
+	  has to call the appropriate command in reaction to a key press
+	  now.
+	- Jorrit added four new configuration values in male_player.cfg
+	  to control the speed of movement, running, rotation, and jumping.
 14-May-2004
 	- Jorrit changed the ccBehaviourPlayer class so that it will now
 	  control the velocity of the sprcal3d animation if the model is
