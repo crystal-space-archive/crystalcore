@@ -86,40 +86,6 @@ static csVector3 GetConfigVector (csConfigAccess& config,
   return v;
 }
 
-// Transform a path so that every \ or / is replaced with $/.
-// If 'add_end' is true there will also be a $/ at the end if there
-// is not already one there.
-// The result of this function must be deleted with delete[].
-static char* TransformPath (const char* path, bool add_end)
-{
-  // The length we allocate below is enough in all cases.
-  char* npath = new char [strlen (path)*2+2+1];
-  char* np = npath;
-  bool lastispath = false;
-  while (*path)
-  {
-    if (*path == '/' || *path=='\\')
-    {
-      *np++ = '$';
-      *np++ = '/';
-      lastispath = true;
-    }
-    else
-    {
-      *np++ = *path;
-      lastispath = false;
-    }
-    path++;
-  }
-  if (add_end && !lastispath)
-  {
-    *np++ = '$';
-    *np++ = '/';
-  }
-  *np++ = 0;
-  return npath;
-}
-
 bool CrystalCore::StartLevel (const char* leveldir)
 {
   // Make 'leveldir' current vfs directory.
