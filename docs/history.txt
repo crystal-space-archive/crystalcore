@@ -5,6 +5,10 @@ The history order is reversed so that new features are at the top.
 
 1-Jun-2004
 	- Jorrit modified Crystal Core to use OPCODE.
+	- Jorrit added new config file for cc_level.zip. At this moment
+	  you hae to extract cc_level.zip into data/cc_level.
+	- Jorrit temporarily switched back to RAPID. Seems that there
+	  are still a few bugs.
 30-May-2004
 	- Eric Sunshine upgraded Jam build system from master copies in CS.
 21-May-2004
