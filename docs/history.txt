@@ -4,4 +4,6 @@
 	  message :-)
 	- Jorrit added GPL notice to the project. Crystal Core is GPL and
 	  not LGPL!
+	- Jorrit enhanced Crystal Core so that it does the basic setup,
+	  opens a window and listens for escape to exit.
 
