@@ -5,6 +5,7 @@ SubDir TOP ;
 
 IncludeDir ;
 IncludeDir src ;
+IncludeDir src behaviours ;
 IncludeDir $(BUILDTOP) : : ignoresubdir ;
 
 CleanDir clean :
