@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+10-Dec-2004
+	- Eric Sunshine updated msvcgen templates and Jam files from master
+	  copies in CS repository.
 6-Dec-2004
 	- Eric Sunshine fixed bug in Jamfile introduced on 29-Nov-2004 where
 	  compiler and linker flags determined by configure script could
