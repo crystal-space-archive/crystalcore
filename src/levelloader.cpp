@@ -37,7 +37,8 @@ enum
   XMLTOKEN_ZONE,
   XMLTOKEN_START,
   XMLTOKEN_NAME,
-  XMLTOKEN_MAP
+  XMLTOKEN_MAP,
+  XMLTOKEN_MOUNT
 };
 
 ccLevelLoader::ccLevelLoader (CrystalCore* cc)
@@ -48,6 +49,7 @@ ccLevelLoader::ccLevelLoader (CrystalCore* cc)
   xmltokens.Register ("start", XMLTOKEN_START);
   xmltokens.Register ("name", XMLTOKEN_NAME);
   xmltokens.Register ("map", XMLTOKEN_MAP);
+  xmltokens.Register ("mount", XMLTOKEN_MOUNT);
 }
 
 ccLevelLoader::~ccLevelLoader ()
@@ -92,10 +94,12 @@ bool ccLevelLoader::ParseRegion (iDocumentNode* regionnode, iCelRegion* region)
 	  const char* file = child->GetAttributeValue ("file");
 	  if (!file)
             return cc->ReportError ("'file' attribute is missing for the map!");
+	  const char* path = child->GetAttributeValue ("path");
 	  iCelMapFile* mapfile = region->CreateMapFile ();
           if (!mapfile)
             return cc->ReportError ("Error creating map '%s'!", file);
-	  mapfile->SetPath (file);
+	  mapfile->SetPath (path);
+	  mapfile->SetFile (file);
 	}
         break;
       default:
@@ -189,6 +193,15 @@ bool ccLevelLoader::ParseLevel (iDocumentNode* levelnode,
     csStringID id = xmltokens.Request (value);
     switch (id)
     {
+      case XMLTOKEN_MOUNT:
+        {
+	  const char* vfsname = child->GetAttributeValue ("vfs");
+	  const char* realname = child->GetAttributeValue ("real");
+	  if (!cc->GetVFS ()->Mount (vfsname, realname))
+	    return cc->ReportError ("Error mounting '%s' on '%s'!",
+	    	realname, vfsname);
+	}
+	break;
       case XMLTOKEN_REGION:
 	{
 	  const char* regionname = child->GetAttributeValue ("name");

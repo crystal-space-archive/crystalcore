@@ -3,6 +3,9 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+20-Aug-2004
+	- Jorrit added the option to mount paths in level.xml. That way
+	  CC can now load maps from zip files.
 14-Aug-2004
 	- Jorrit fixed CC for the recent workaround in iVFS->ChDirAuto().
 11-Aug-2004
