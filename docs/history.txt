@@ -1,4 +1,7 @@
 
+7-May-2004
+	- Eric Sunshine fixed bug in Jamfile which prevented 'clean' targets
+	  from being removed when 'distclean' was invoked.
 5-May-2004
 	- Jorrit commited the first version of Crystal Core. This version
 	  is 99% project file and 1% code. The code simply prints out a
