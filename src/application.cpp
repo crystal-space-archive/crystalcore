@@ -21,6 +21,7 @@
 #include <config.h>
 
 // CS Includes
+#include "iutil/vfs.h"
 #include "cstool/initapp.h"
 #include "csutil/cmdhelp.h"
 #include "csutil/event.h"
@@ -114,8 +115,8 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
   // Setup config manager sets up an application specific configuration
   // file. In that config file we can add various tweaks and other
   // options for the game.
-  //@@@@@if (!csInitializer::SetupConfigManager (object_reg, "/this/crystalcore.cfg"))
-  if (!csInitializer::SetupConfigManager (object_reg, 0, 
+  // @@@ /this is not good! Need to fix!
+  if (!csInitializer::SetupConfigManager (object_reg, "/this/crystalcore.cfg", 
     GetApplicationName ()))
   {
     ReportError ("Can't initialize configuration manager!");

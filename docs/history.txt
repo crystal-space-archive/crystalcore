@@ -1,4 +1,7 @@
 
+11-May-2004
+	- Jorrit fixed Crystal Core so that the crystalcore.cfg is now used.
+	  Still uses ugly /this though!
 10-May-2004
 	- Jorrit added ccBehaviourLevel. This behaviour is responsible for
 	  managing a level.
