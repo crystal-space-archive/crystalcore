@@ -495,6 +495,33 @@ bool CrystalCore::ProcessMounts ()
   return true;
 }
 
+bool CrystalCore::CheckMountVersions ()
+{
+  bool success = true;
+  csRef<iConfigIterator> it = app_cfg->Enumerate ("CrystalCore.TestVersion.");
+  if (it)
+    while (it->Next ())
+    {
+      const char* vp = it->GetKey (true);
+      csString virtualpath = "/vertest/";
+      virtualpath += vp;
+      virtualpath += "/version.txt";
+      csRef<iDataBuffer> buf = vfs->ReadFile (virtualpath);
+      int version = -1;
+      if (buf) sscanf (buf->GetData (), "%d", &version);
+      int desired_version;
+      sscanf (it->GetStr (), "%d", &desired_version);
+      if (desired_version != version)
+      {
+        success = false;
+        ReportError ("Version mismatch for '%s.zip': wanted %d but we got %d!\nGet the right version from ftp://sunsite.dk/pub/projects/crystal/crystalcore",
+		it->GetKey (true), desired_version, version);
+      }
+    }
+
+  return success;
+}
+
 bool CrystalCore::Application ()
 {
   // Open the main system. This will open all the previously loaded plug-ins.
@@ -563,6 +590,8 @@ bool CrystalCore::Application ()
     return ReportError ("Error loading pcnpcmove factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.zonemanager"))
     return ReportError ("Error loading pczonemanager factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.trigger"))
+    return ReportError ("Error loading trigger factory!");
 
   // Here we create an instance of our own behaviour layer and register
   // that to the physical layer.
@@ -574,6 +603,9 @@ bool CrystalCore::Application ()
     return ReportError ("Can't register our behaviour layer!");
 
   if (!ProcessMounts ())
+    return false;
+
+  if (!CheckMountVersions ())
     return false;
 
   // Here we create our class that is responsible for loading

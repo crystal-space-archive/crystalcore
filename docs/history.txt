@@ -3,6 +3,15 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+17-Sep-2004
+	- Jorrit made the teleporter actually work using the new
+	  CEL pctrigger property class. Added a few portals to the CC
+	  levels so you can get everywhere now (need a new entities.zip!)
+	- Jorrit added a version.txt file to every zip file that CC needs
+	  so that CC can check the version. The needed version numbers
+	  are in crystalcore.cfg.
+	- Jorrit upgraded the readme.txt to have some information on where
+	  to get the data files.
 16-Sep-2004
 	- Jorrit setup a new naming conventions for xml files in
 	  entities.zip and models.zip:

@@ -262,7 +262,7 @@ void ccBehaviourPlayer::Teleport ()
   for (i = 0 ; i < regionnames.Length () ; i++)
   {
     if (strcmp (last_regionname, regionnames.Get (i)) == 0 &&
-        strcmp (last_startname, startnames.Get (i)) == 0)
+        last_startname && strcmp (last_startname, startnames.Get (i)) == 0)
       curidx = i;
   }
   curidx++;

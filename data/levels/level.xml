@@ -5,6 +5,10 @@
     <mount vfs="/cc/textures" real="$*data$/levels$/textures.zip" />
     <region name="comcenter_in">
     	<map
+		name="entities_comcenter_in"
+		path="/cc/entities"
+		file="cc_comcenter_in_entities.xml" />
+    	<map
 		name="world_comcenter_in"
 		path="/cc/comcenter_in"
 		file="world" />

@@ -21,11 +21,13 @@
 #ifndef __CC_BE_TELEPORT__
 #define __CC_BE_TELEPORT__
 
+// CS Includes
+#include "csutil/csstring.h"
+
 // CC Includes
 #include "be_base.h"
 
 class ccBehaviourLayer;
-struct iPcLinearMovement;
 
 /**
  * This is the main behaviour for a teleport.
@@ -35,11 +37,12 @@ class ccBehaviourTeleport : public ccBehaviourBase
 private:
   // Here we remember all id's that we need for handling messages
   // in this behaviour.
-  //csStringID id_pckeyinput_cammode1;
+  csStringID id_pctrigger_entityenters;
 
-  csRef<iPcLinearMovement> pclinmove;
-
-  iPcLinearMovement* GetLinMove ();
+  // Teleportation destination.
+  csString destregion;
+  csString destsector;
+  csVector3 destposition;
 
 public:
   // Constructor.

@@ -158,6 +158,11 @@ private:
    */
   bool ProcessMounts ();
 
+  /**
+   * Check the version numbers of the data files.
+   */
+  bool CheckMountVersions ();
+
 public:
   /**
    * Construct our game. This will do nothing yet, just set the application 

@@ -62,6 +62,17 @@ as a tutorial on how to use Crystal Space and CEL.
 
 3. Usage
 
+Before running Crystal Core you need to get the data files from
+ftp://sunsite.dk/pub/projects/crystal/crystalcore.
+
+The following files must be downloaded from there and placed in
+the appropriate folder:
+  - textures.zip -> data/levels
+  - cc_comcenter_in.zip -> data/levels
+  - cc_ground.zip -> data/levels
+  - entities.zip -> data
+  - models.zip -> data
+
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 4. Contact
