@@ -4,10 +4,6 @@ http://crystal.sf.net
 By Jorrit Tyberghein <Jorrit.Tyberghein@uz.kuleuven.ac.be>
 (C) Jorrit Tyberghein
 
-XXX WARNING: This is a sample README file it seems that the author of the
-XXX          project has not yet modified it. You will only find generic
-XXX	     information here.
-
 Contents
 1. Introduction
 2. Building and Installing
@@ -19,7 +15,9 @@ Contents
 
 1. Introduction
 
-XXX Fill in some text
+Crystal Core is a simple FPS demo game to show what Crystal Space and
+CEL can do. It is also documented very well so that this game can be used
+as a tutorial on how to use Crystal Space and CEL.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -35,14 +33,25 @@ XXX Fill in some text
 
  You will need at least version 2.4.
 
-2.2 Building
+2.2 Environment variables
+
+ Make sure that CRYSTAL points to wherever you put Crystal Space. This
+ project requires the latest version of Crystal Space (from CVS) and also
+ requires that Crystal Space is compiled with the new renderer enabled
+ (--enable-new-renderer configure option).
+
+ Make sure that CEL points to wherever you put CEL. This project requires
+ the latest version of CEL (from CVS) and also requires that CEL is
+ compiled with the new renderer enabled.
+
+2.3 Building
 
  1. Go to the top-level directory in the project tree.
- 2.  Run "./configure", possibly with some options, if you wish.  You can see a
+ 2. Run "./configure", possibly with some options, if you wish.  You can see a
     list of possible options by invoking configure with the "--help".
  3. Run "jam".
 
-2.3 Installing
+2.4 Installing
 
  1. Build the project.
  2. Ensure that you have write permissions to the install directories. On
