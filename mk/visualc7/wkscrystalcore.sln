@@ -12,7 +12,7 @@ EndProject
 Global
 	GlobalSection(SolutionConfiguration) = preSolution
 		ConfigName.0 = Debug
-		ConfigName.2 = Release
+		ConfigName.1 = Release
 	EndGlobalSection
 	GlobalSection(ProjectDependencies) = postSolution
 		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.0 = {361440A0-758C-461D-8E2E-0C2D6C2827B8}
