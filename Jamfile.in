@@ -6,7 +6,7 @@ SubDir TOP ;
 IncludeDir ;
 IncludeDir src ;
 IncludeDir src behaviours ;
-IncludeDir $(BUILDTOP) : : ignoresubdir ;
+IncludeDir $(BUILDTOP) : : literal transient ;
 
 CleanDir clean :
     out ;
@@ -47,6 +47,13 @@ MsvcGenConfig CRYSTAL.CFLAGS.DEBUG : "/D \"CS_USE_NEW_RENDERER\"" ;
 MsvcGenConfig CRYSTAL.LFLAGS.DEBUG ;
 MsvcGenConfig CRYSTAL.LIBS.DEBUG : 
   "libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib" ;
+if [ Property build : projgen ]
+{
+  local hash = "\$" ;
+  IncludeDir .. .. .. CS include : : literal ;
+  IncludeDir "$(hash)(CRYSTAL)" include : : literal ;
+  IncludeDir "$(hash)(CRYSTAL)" include crystalspace : : literal ;
+}
 
 MsvcGenConfig CEL.AVAILABLE : yes ;
 MsvcGenConfig CEL.CFLAGS : "/D \"USE_CEL\"" ;
@@ -55,6 +62,13 @@ MsvcGenConfig CEL.LIBS : "libceltool.lib" ;
 MsvcGenConfig CEL.CFLAGS.DEBUG : "/D \"USE_CEL\"" ;
 MsvcGenConfig CEL.LFLAGS.DEBUG ;
 MsvcGenConfig CEL.LIBS.DEBUG : "libceltool_d.lib" ;
+if [ Property build : projgen ]
+{
+  local hash = "\$" ;
+  IncludeDir .. .. .. cel include : : literal ;
+  IncludeDir "$(hash)(CEL)" include : : literal ;
+  IncludeDir "$(hash)(CEL)" include cel : : literal ;
+}
 
 # Include child Jamfiles.
 SubInclude TOP src ;

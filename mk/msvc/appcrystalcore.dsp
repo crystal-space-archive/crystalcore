@@ -43,11 +43,11 @@ RSC=rc.exe
 # PROP Ignore_Export_Lib 0
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /vmb /vms /W3 /Gm /G5 /D "WIN32" /FD /c
-# ADD CPP /nologo /vmb /vms /W3 /Gm /GX /G5 /FD /c /Gy /GF /MD /Ob2 /Og /Oi /Ot /Oy /D "_MT" /D "_MBCS" /D "NDEBUG" /D "_WINDOWS" /D "WIN32" /D "CS_WIN32_CSCONFIG" /D "__CRYSTAL_SPACE__" /D "CS_USE_NEW_RENDERER" /D "USE_CEL" /I "." /I "..\.." /I "..\..\src"
+# ADD CPP /nologo /vmb /vms /W3 /Gm /GX /G5 /FD /c /Gy /GF /MD /Ob2 /Og /Oi /Ot /Oy /D "_MT" /D "_MBCS" /D "NDEBUG" /D "_WINDOWS" /D "WIN32" /D "CS_WIN32_CSCONFIG" /D "__CRYSTAL_SPACE__" /D "CS_USE_NEW_RENDERER" /D "USE_CEL" /I "." /I "..\..\..\CS\include" /I "$(CRYSTAL)\include" /I "$(CRYSTAL)\include\crystalspace" /I "..\..\..\cel\include" /I "$(CEL)\include" /I "$(CEL)\include\cel" /I "..\.." /I "..\..\src" /I "..\..\src\behaviours"
 # ADD BASE MTL /nologo /mktyplib203 /o "NUL" /win32
 # ADD MTL /nologo /mktyplib203 /o "NUL" /win32 /D "NDEBUG" /D "_WINDOWS"
 # ADD BASE RSC /l 0x409
-# ADD RSC /l 0x409 /fo".\..\..\out\release\build\appcrystalcore\appcrystalcore.res" /D "NDEBUG" /D "_WINDOWS" /D "CS_WIN32_CSCONFIG" /D "__CRYSTAL_SPACE__" /i "." /i "..\.." /i "..\..\src"
+# ADD RSC /l 0x409 /fo".\..\..\out\release\build\appcrystalcore\appcrystalcore.res" /D "NDEBUG" /D "_WINDOWS" /D "CS_WIN32_CSCONFIG" /D "__CRYSTAL_SPACE__" /i "." /i "..\..\..\CS\include" /i "$(CRYSTAL)\include" /i "$(CRYSTAL)\include\crystalspace" /i "..\..\..\cel\include" /i "$(CEL)\include" /i "$(CEL)\include\cel" /i "..\.." /i "..\..\src" /i "..\..\src\behaviours"
 BSC32=bscmake.exe
 # ADD BASE BSC32 /nologo
 # ADD BSC32 /nologo
@@ -75,11 +75,11 @@ SOURCE="$(InputPath)"
 # PROP Ignore_Export_Lib 1
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /vmb /vms /W3 /Gm /G5 /D "WIN32" /FD /c
-# ADD CPP /nologo /vmb /vms /W3 /Gm /GX /G5 /FD /c /GR /MDd /ZI /Od /D "_MT" /D "_MBCS" /D "_DEBUG" /D "CS_DEBUG" /D "_WINDOWS" /D "WIN32" /D "CS_WIN32_CSCONFIG" /D "__CRYSTAL_SPACE__" /D "CS_USE_NEW_RENDERER" /D "USE_CEL" /I "." /I "..\.." /I "..\..\src"
+# ADD CPP /nologo /vmb /vms /W3 /Gm /GX /G5 /FD /c /GR /MDd /ZI /Od /D "_MT" /D "_MBCS" /D "_DEBUG" /D "CS_DEBUG" /D "_WINDOWS" /D "WIN32" /D "CS_WIN32_CSCONFIG" /D "__CRYSTAL_SPACE__" /D "CS_USE_NEW_RENDERER" /D "USE_CEL" /I "." /I "..\..\..\CS\include" /I "$(CRYSTAL)\include" /I "$(CRYSTAL)\include\crystalspace" /I "..\..\..\cel\include" /I "$(CEL)\include" /I "$(CEL)\include\cel" /I "..\.." /I "..\..\src" /I "..\..\src\behaviours"
 # ADD BASE MTL /nologo /mktyplib203 /o "NUL" /win32
 # ADD MTL /nologo /mktyplib203 /o "NUL" /win32 /D "_DEBUG" /D "CS_DEBUG" /D "_WINDOWS"
 # ADD BASE RSC /l 0x409
-# ADD RSC /l 0x409 /fo".\..\..\out\debug\build\appcrystalcore\appcrystalcore.res" /D "_DEBUG" /D "CS_DEBUG" /D "_WINDOWS" /D "CS_WIN32_CSCONFIG" /D "__CRYSTAL_SPACE__" /i "." /i "..\.." /i "..\..\src"
+# ADD RSC /l 0x409 /fo".\..\..\out\debug\build\appcrystalcore\appcrystalcore.res" /D "_DEBUG" /D "CS_DEBUG" /D "_WINDOWS" /D "CS_WIN32_CSCONFIG" /D "__CRYSTAL_SPACE__" /i "." /i "..\..\..\CS\include" /i "$(CRYSTAL)\include" /i "$(CRYSTAL)\include\crystalspace" /i "..\..\..\cel\include" /i "$(CEL)\include" /i "$(CEL)\include\cel" /i "..\.." /i "..\..\src" /i "..\..\src\behaviours"
 BSC32=bscmake.exe
 # ADD BASE BSC32 /nologo
 # ADD BSC32 /nologo
@@ -134,6 +134,14 @@ SOURCE=..\..\src\behaviours\be_level.cpp
 
 SOURCE=..\..\src\behaviours\be_player.cpp
 # End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_laserbeam.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_weaponeffect.cpp
+# End Source File
 # End Group
 # Begin Group "Header Files"
 
@@ -169,6 +177,14 @@ SOURCE=..\..\src\behaviours\be_level.h
 # Begin Source File
 
 SOURCE=..\..\src\behaviours\be_player.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_laserbeam.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_weaponeffect.h
 # End Source File
 # End Group
 # Begin Group "Resource Files"

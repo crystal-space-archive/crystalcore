@@ -32,7 +32,7 @@
 				PreprocessorDefinitions="NDEBUG;_WINDOWS;WIN32;CS_WIN32_CSCONFIG;__CRYSTAL_SPACE__"
 				OptimizeForProcessor="1"
 				AdditionalOptions="/D &quot;CS_USE_NEW_RENDERER&quot; /D &quot;USE_CEL&quot;"
-				AdditionalIncludeDirectories=".;..\..;..\..\src"
+				AdditionalIncludeDirectories=".;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..;..\..\src;..\..\src\behaviours"
 				PrecompiledHeaderFile="..\..\out\release\build\appcrystalcore\appcrystalcore.pch"
 				AssemblerListingLocation="..\..\out\release\build\appcrystalcore\"
 				ObjectFile="..\..\out\release\build\appcrystalcore\"
@@ -77,7 +77,7 @@
 			<Tool
 				Name="VCResourceCompilerTool"
 				PreprocessorDefinitions="NDEBUG;_WINDOWS"
-				AdditionalIncludeDirectories=".;..\..;..\..\src"
+				AdditionalIncludeDirectories=".;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..;..\..\src;..\..\src\behaviours"
 				Culture="1033"/>
 			<Tool
 				Name="VCWebServiceProxyGeneratorTool"/>
@@ -103,7 +103,7 @@
 				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;WIN32;CS_WIN32_CSCONFIG;__CRYSTAL_SPACE__"
 				OptimizeForProcessor="1"
 				AdditionalOptions="/D &quot;CS_USE_NEW_RENDERER&quot; /D &quot;USE_CEL&quot;"
-				AdditionalIncludeDirectories=".;..\..;..\..\src"
+				AdditionalIncludeDirectories=".;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..;..\..\src;..\..\src\behaviours"
 				PrecompiledHeaderFile="..\..\out\debug\build\appcrystalcore\appcrystalcore.pch"
 				AssemblerListingLocation="..\..\out\debug\build\appcrystalcore\"
 				ObjectFile="..\..\out\debug\build\appcrystalcore\"
@@ -148,7 +148,7 @@
 			<Tool
 				Name="VCResourceCompilerTool"
 				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS"
-				AdditionalIncludeDirectories=".;..\..;..\..\src"
+				AdditionalIncludeDirectories=".;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..;..\..\src;..\..\src\behaviours"
 				Culture="1033"/>
 			<Tool
 				Name="VCWebServiceProxyGeneratorTool"/>
@@ -184,6 +184,12 @@
 			<File
 				RelativePath="..\..\src\behaviours\be_player.cpp">
 			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_laserbeam.cpp">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_weaponeffect.cpp">
+			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
@@ -211,6 +217,12 @@
 			</File>
 			<File
 				RelativePath="..\..\src\behaviours\be_player.h">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_laserbeam.h">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_weaponeffect.h">
 			</File>
 		</Filter>
 		<Filter
