@@ -42,7 +42,7 @@ RSC=rc.exe
 # PROP Ignore_Export_Lib 0
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /vmb /vms /Gy /GF /W3 /Gm /G5 /Ob2 /Og /Oi /Ot /Oy /D "WIN32" /D "NDEBUG" /D "_CONSOLE" /D "_MBCS" /FD /c
-# ADD CPP /nologo /MD /W3 /Gm /GX /G5 /Ob2 /Og /Oi /Ot /Oy /I "." /I "..\.." /I "..\..\include" /D "NDEBUG" /D "_MT" /D "_CONSOLE" /D "_MBCS" /D "WIN32" /D "_WINDOWS" /D "WIN32_VOLATILE" /D "__CRYSTAL_SPACE__" /FD /D "CS_USE_NEW_RENDERER" /D "USE_CEL" /I "..\.." /I "..\..\src" /c
+# ADD CPP /nologo /MD /W3 /Gm /GX /G5 /Ob2 /Og /Oi /Ot /Oy /I "." /I "..\.." /I "..\..\include" /D "NDEBUG" /D "_MT" /D "_CONSOLE" /D "_MBCS" /D "WIN32" /D "_WINDOWS" /D "CS_WIN32_CSCONFIG" /D "__CRYSTAL_SPACE__" /FD /D "CS_USE_NEW_RENDERER" /D "USE_CEL" /I "..\.." /I "..\..\src" /c
 # ADD BASE RSC /l 0x409 /d "NDEBUG" 
 # ADD RSC /l 0x409 /d "NDEBUG" /fo".\release\temp\appcrystalcore\appcrystalcore.res"
 BSC32=bscmake.exe
@@ -71,7 +71,7 @@ PostBuild_Cmds=echo Moving output to build root.	copy "$(TargetPath)" ..\..
 # PROP Ignore_Export_Lib 1
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /vmb /vms /W3 /Gm /G5 /ZI /Od /D "WIN32" /D "_DEBUG" /D "_CONSOLE" /D "_MBCS" /FD /c
-# ADD CPP /nologo /vmb /vms /MDd /W3 /Gm /GR /GX /G5 /ZI /Od /I "." /I "..\.." /I "..\..\include" /D "_DEBUG" /D "_MT" /D "WIN32" /D "_CONSOLE" /D "_MBCS" /D "WIN32_VOLATILE" /D "__CRYSTAL_SPACE__" /D "CS_DEBUG" /FD /D "CS_USE_NEW_RENDERER" /D "USE_CEL" /I "..\.." /I "..\..\src" /c
+# ADD CPP /nologo /vmb /vms /MDd /W3 /Gm /GR /GX /G5 /ZI /Od /I "." /I "..\.." /I "..\..\include" /D "_DEBUG" /D "_MT" /D "WIN32" /D "_CONSOLE" /D "_MBCS" /D "CS_WIN32_CSCONFIG" /D "__CRYSTAL_SPACE__" /D "CS_DEBUG" /FD /D "CS_USE_NEW_RENDERER" /D "USE_CEL" /I "..\.." /I "..\..\src" /c
 # ADD BASE RSC /l 0x409 /d "_DEBUG" 
 # ADD RSC /l 0x409 /d "_DEBUG" /d "CS_DEBUG" /fo".\debug\temp\appcrystalcore\appcrystalcore.res"
 BSC32=bscmake.exe

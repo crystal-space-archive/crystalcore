@@ -3,6 +3,15 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+4-Aug-2004
+	- Eric Sunshine updated Autoconf and Jam utility files from master
+	  copies in CS.
+	- Eric Sunshine copied the latest msvcgen templates from CS repository
+	  and re-generated project files.
+	- Eric Sunshine removed the obsolete JAMCONFIG_READ configuration
+	  property. As of 19 May 2004, the more standardized `Jamfile.in -->
+	  Jamfile' configuration mechanism for determining if the project has
+	  been configured is instead used.
 16-Jul-2004
 	- Jorrit fixed an error in the level loader. It would delete[]
 	  a csString. Why that compiles in the first place is beyond me.

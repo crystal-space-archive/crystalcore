@@ -3569,7 +3569,7 @@ fi
 	cs_host_os_normalized='MacOS/X'
 
 cat >>confdefs.h <<\_ACEOF
-#define OS_MACOSX
+#define CS_PLATFORM_MACOSX
 _ACEOF
 
 
@@ -3612,7 +3612,7 @@ fi
 	windows)
 
 cat >>confdefs.h <<\_ACEOF
-#define OS_WIN32
+#define CS_PLATFORM_WIN32
 _ACEOF
 
 	    if test -z "$cs_host_os_normalized"; then
@@ -3623,7 +3623,7 @@ fi
 	unix)
 
 cat >>confdefs.h <<\_ACEOF
-#define OS_UNIX
+#define CS_PLATFORM_UNIX
 _ACEOF
 
 	    if test -z "$cs_host_os_normalized"; then
@@ -4401,8 +4401,6 @@ cs_jamconfig_text="${cs_jamconfig_text}PACKAGE_NAME ?= \"$PACKAGE_NAME\" ;
 # Output generated files.  Also create a Jamfile when compiling outside
 # source directory.
 #----------------------------------------------------------------------------
-cs_jamconfig_text="${cs_jamconfig_text}JAMCONFIG_READ ?= \"yes\" ;
-"
           ac_config_commands="$ac_config_commands Jamconfig"
 
           ac_config_files="$ac_config_files Jamfile"

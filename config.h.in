@@ -4,13 +4,13 @@
 #undef CEL_PLUGIN_DIR
 
 /* define when compiling for MacOS/X */
-#undef OS_MACOSX
+#undef CS_PLATFORM_MACOSX
 
 /* define when compiling for Unix and Unix-like (i.e. MacOS/X) */
-#undef OS_UNIX
+#undef CS_PLATFORM_UNIX
 
 /* define when compiling for Win32 */
-#undef OS_WIN32
+#undef CS_PLATFORM_WIN32
 
 /* Define to the address where bug reports for this package should be sent. */
 #undef PACKAGE_BUGREPORT
