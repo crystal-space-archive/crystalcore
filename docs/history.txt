@@ -3,6 +3,8 @@
 	- Jorrit changed movement so that it now fully works. You can move
 	  around (arrow keys), jump (space), strafe (a and d), run (shift),
 	  and change camera modes (m).
+	- Jorrit improved the box player a bit. No longer sinks in the floor
+	  and is also taller.
 11-May-2004
 	- Jorrit fixed Crystal Core so that the crystalcore.cfg is now used.
 	  Still uses ugly /this though!

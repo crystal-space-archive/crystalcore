@@ -98,7 +98,7 @@ bool CrystalCore::CreatePlayer (const char* playername)
   csRef<iPcRegion> pcregion = CEL_QUERY_PROPCLASS_ENT (level, iPcRegion);
   pccamera->SetRegion (pcregion);
   pccamera->SetMode (iPcCamera::follow);
-  pccamera->SetFollowPos (csVector3 (0, 1, 3), csVector3 (0, 0, 0));
+  pccamera->SetFollowPos (csVector3 (0, 1.4, 4), csVector3 (0, 0, 0));
 
   // Get the iPcMesh interface so we can load the right mesh
   // for our player.
@@ -110,8 +110,8 @@ bool CrystalCore::CreatePlayer (const char* playername)
   // Get iPcLinearMovement so we can setup the movement system.
   csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (player,
   	iPcLinearMovement);
-  pclinmove->InitCD (csVector3 (0.5f, 1.0f / 3.0f, 0.5f),
-  	csVector3 (0.5f, 2.0f / 3.0f, 0.5f),
+  pclinmove->InitCD (csVector3 (0.5f, 0.8f, 0.5f),
+  	csVector3 (0.5f, 0.4f, 0.5f),
 	csVector3 (0, 0, 0));
 
   // Get iPcCommandInput so we can do key bindings. The behaviour layer
