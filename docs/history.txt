@@ -3,6 +3,9 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+15-May-2005
+	- Eric Sunshine fixed aesthetic problem with reported result of "build
+	  mode" check in configure.ac.
 14-May-2004
 	- Jorrit changed the ccBehaviourPlayer class so that it will now
 	  control the velocity of the sprcal3d animation if the model is

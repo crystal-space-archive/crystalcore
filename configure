@@ -4292,8 +4292,6 @@ fi
 #----------------------------------------------------------------------------
 # Package configuration switches
 #----------------------------------------------------------------------------
-echo "$as_me:$LINENO: checking build mode" >&5
-echo $ECHO_N "checking build mode... $ECHO_C" >&6
 # Check whether --enable-debug or --disable-debug was given.
 if test "${enable_debug+set}" = set; then
   enableval="$enable_debug"
@@ -4301,14 +4299,22 @@ if test "${enable_debug+set}" = set; then
 else
   enable_debug=no
 fi;
-echo "$as_me:$LINENO: result: $enable_debug" >&5
-echo "${ECHO_T}$enable_debug" >&6
 
+echo "$as_me:$LINENO: checking build mode" >&5
+echo $ECHO_N "checking build mode... $ECHO_C" >&6
 if test $enable_debug = yes; then
-  cs_jamconfig_text="${cs_jamconfig_text}MODE ?= \"debug\" ;
-"
+  build_mode=debug
 else
-  cs_jamconfig_text="${cs_jamconfig_text}MODE ?= \"optimize\" ;
+  build_mode=optimize
+fi
+
+echo "$as_me:$LINENO: result: $build_mode" >&5
+echo "${ECHO_T}$build_mode" >&6
+
+cs_build_prop_val="$build_mode"
+    cs_build_prop_val=`echo x$cs_build_prop_val | sed 's/^x//;s/   */ /g;s/^ //;s/ $//'`
+    if test -n "$cs_build_prop_val"; then
+  cs_jamconfig_text="${cs_jamconfig_text}MODE ?= \"$cs_build_prop_val\" ;
 "
 fi
 
