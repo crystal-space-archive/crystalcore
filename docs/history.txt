@@ -7,6 +7,18 @@ The history order is reversed so that new features are at the top.
 	- res removed the CS_USE_NEW_RENDERER definition from the VC templates
 	  again. This was unnecessary in the first place, as it is already set
 	  via an MsvcGenConfig in Jamfile.
+	- Eric Sunshine replaced Jamfile with Jamfile.in.  The configure script
+	  now creates Jamfile from Jamfile.in at project configuration
+	  time. This scheme is more normalized, more standardized, requires
+	  less special-case handling (there is now no difference between
+	  building in the source tree or at some other location), and makes the
+	  'distclean' target 100% accurate (previously, it would leak a Jamfile
+	  if the build directory differed from the source directory).
+	- Eric Sunshine added a config-msvc.h file, which is used by MSVC
+	  builds in which the configure script is not invoked (thus, config.h
+	  is not available). Added a project-global header, crystalcore.h,
+	  which performs the appropriate abstraction of importing config.h or
+	  config-msvc.h, depending upon the build circumstances.
 18-May-2004
 	- res updated the msvcgen stuff from CS repository.
 	- res fixed the VC templates to #define CS_USE_NEW_RENDERER.

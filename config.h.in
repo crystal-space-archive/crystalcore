@@ -1,8 +1,5 @@
 /* config.h.in.  Generated from configure.ac by autoheader.  */
 
-/* We expect to use CS everywhere, so include cssysdef.h. */
-#include <cssysdef.h>
-
 /* define when compiling for MacOS/X */
 #undef OS_MACOSX
 

@@ -13,7 +13,7 @@ AC_INIT(
     [Jorrit.Tyberghein@uz.kuleuven.ac.be])
 CS_PACKAGEINFO(
     [Crystal Core: FPS Demo Game for Crystal Space],
-    [(C) Jorrit Tyberghein],
+    [(C)2004 Jorrit Tyberghein and others],
     [http://crystal.sf.net])
 AC_CONFIG_SRCDIR([mk/jam/build.jam])
 AC_CONFIG_AUX_DIR([mk/autoconf])
@@ -23,8 +23,6 @@ AC_CANONICAL_HOST
 # Setup for the configuration header
 #----------------------------------------------------------------------------
 AC_CONFIG_HEADERS([config.h])
-AH_TOP([/* We expect to use CS everywhere, so include cssysdef.h. */
-#include <cssysdef.h>])
 
 #----------------------------------------------------------------------------
 # Check for applications
@@ -116,7 +114,7 @@ CS_EMIT_PACKAGEINFO
 #----------------------------------------------------------------------------
 CS_JAMCONFIG_PROPERTY([JAMCONFIG_READ], [yes])
 CS_JAMCONFIG_OUTPUT([Jamconfig])
-CS_INIT_JAMFILE
+AC_CONFIG_FILES([Jamfile])
 AC_OUTPUT
 
 AC_MSG_NOTICE([
