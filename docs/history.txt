@@ -3,6 +3,13 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+6-Dec-2004
+	- Eric Sunshine fixed bug in Jamfile introduced on 29-Nov-2004 where
+	  compiler and linker flags determined by configure script could
+	  incorrectly creep into MSVC project files. (These flags are almost
+	  always undesirable because they are specific to the host's build
+	  tools -- the one running 'msvcgen' -- rather than to MSVC.)
+	- Eric Sunshine updated Jam files from master copies in CS repository.
 29-Nov-2004
 	- Eric Sunshine made the following changes:
 	    - Upgraded msvcgen so that synthesized project files search for
