@@ -18,9 +18,17 @@
     Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 
+#ifndef __CC_APPLICATION__
+#define __CC_APPLICATION__
+
+// CS Includes
+#include "csutil/ref.h"
+
 struct iObjectRegistry;
 struct iEvent;
 struct iGraphics3D;
+struct iLoader;
+struct iCelPlLayer;
 
 /**
  * This is the main class of the Crystal Core project. It contains the
@@ -39,6 +47,16 @@ private:
    * A pointer to the 3D renderer plugin.
    */
   csRef<iGraphics3D> g3d;
+
+  /**
+   * A pointer to the map loader plugin.
+   */
+  csRef<iLoader> loader;
+
+  /**
+   * A pointer to the physical layer (CEL).
+   */
+  csRef<iCelPlLayer> pl;
 
   /**
    * Our event handler. This is a static function because we need to register
@@ -78,6 +96,15 @@ public:
   ~CrystalCore ();
 
   /**
+   * Report an error.
+   * This is a conveniance function specific to Crystal Core for reporting
+   * errors. You can use printf style errors here.
+   * This function always returns false. So you can do:
+   *    return ReportError (...);
+   */
+  bool ReportError (const char* msg, ...);
+
+  /**
    * Main initialization routine. This routine will set up everything that
    * is needed for Crystal Space and CEL (like load all needed plugins,
    * setup the event handler, ...).
@@ -93,5 +120,16 @@ public:
    * will return.
    */
   void Start ();
+
+  /**
+   * Start a level on the given vfs path. This function will load the
+   * requested world file. The world file should contain the needed logic
+   * to fire up the CEL entities.
+   * This function returns false if there is a failure to load the level.
+   * The error will be already reported.
+   */
+  bool StartLevel (const char* vfspath);
 };
+
+#endif
 

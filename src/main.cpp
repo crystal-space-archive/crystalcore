@@ -50,6 +50,15 @@ int main (int argc, char** argv)
 
   if (cc->Initialize ())
   {
+    // This is temporary. In the future we will start levels from within
+    // a game menu. But we don't have a menu system yet.
+    // @@@ Don't use /this either! Temporary code!!!
+    if (!cc->StartLevel ("/this/data/testlevel/world"))
+    {
+      delete cc;
+      return 3;
+    }
+  
     // Initialization succeeded. We now start our main event loop.
     cc->Start ();
   }
@@ -61,5 +70,9 @@ int main (int argc, char** argv)
   }
 
   delete cc;
+
+  // Now destroy everything.
+  csInitializer::DestroyApplication (object_reg);
+  
   return 0;
 }

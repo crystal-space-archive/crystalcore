@@ -1,4 +1,15 @@
 
+10-May-2004
+	- Jorrit added ccBehaviourLevel. This behaviour is responsible for
+	  managing a level.
+	- Jorrit added a test level based on partsys. This test level also
+	  uses the celentity addon so that the entity ent_level is created
+	  from within the level itself.
+	- Jorrit made the behaviour layer function. It cannow create
+	  cc_level behaviours. The actual implementation is very slow. We
+	  need to use string sets for this later.
+	- Jorrit added CrystalCore->ReportError() for better error reporting.
+	- Jorrit added header file protection.
 8-May-2004
 	- Jorrit added the behaviour layer for Crystal Core. Currently
 	  this doesn't do anything yet but in the future it will create

@@ -43,6 +43,7 @@
 
 // CC Includes
 #include "application.h"
+#include "behaviourlayer.h"
 
 CrystalCore* cc = 0;
 
@@ -55,6 +56,29 @@ CrystalCore::CrystalCore (iObjectRegistry* object_reg)
 CrystalCore::~CrystalCore ()
 {
   cc = 0;
+}
+
+bool CrystalCore::ReportError (const char* msg, ...)
+{
+  va_list arg;
+  va_start (arg, msg);
+  csReportV (object_reg, CS_REPORTER_SEVERITY_ERROR,
+  	"crystalcore", msg, arg);
+  va_end (arg);
+  return false;
+}
+
+
+bool CrystalCore::StartLevel (const char* vfspath)
+{
+  // We load the map file by calling LoadMapFile(). The map file
+  // itself should contain the needed addon's to create CEL entities
+  // for our game.
+  if (!loader->LoadMapFile (vfspath))
+  {
+    return false;
+  }
+  return true;
 }
 
 void CrystalCore::SetupFrame ()
@@ -102,6 +126,7 @@ bool CrystalCore::HandleEvent (iEvent& ev)
 	  // the object registry and then post the event.
 	  csRef<iEventQueue> q = CS_QUERY_REGISTRY (object_reg, iEventQueue);
 	  q->GetEventOutlet ()->Broadcast (cscmdQuit);
+	  return true;
 	}
       }
       break;
@@ -123,12 +148,7 @@ bool CrystalCore::Initialize ()
   // options for the game.
   //@@@@@if (!csInitializer::SetupConfigManager (object_reg, "/this/crystalcore.cfg"))
   if (!csInitializer::SetupConfigManager (object_reg, 0))
-  {
-    csReport (object_reg, CS_REPORTER_SEVERITY_ERROR,
-    	"crystalcore.initialization",
-	"Can't initialize configuration manager!");
-    return false;
-  }
+    return ReportError ("Can't initialize configuration manager!");
 
   // RequestPlugins() will load all plugins we specify. In addition
   // it will also check if there are plugins that need to be loaded
@@ -152,23 +172,13 @@ bool CrystalCore::Initialize ()
 	CS_REQUEST_PLUGIN ("crystalspace.sound.loader.multiplexer",
 		iSoundLoader),
 	CS_REQUEST_END))
-  {
-    csReport (object_reg, CS_REPORTER_SEVERITY_ERROR,
-    	"crystalcore.initialization",
-	"Can't initialize plugins!");
-    return false;
-  }
+    return ReportError ("Can't initialize plugins!");
 
   // Now we need to setup an event handler for our application.
   // Crystal Space is fully event-driven. Everything (except for this
   // initialization) happens in an event.
   if (!csInitializer::SetupEventHandler (object_reg, CrystalCoreEventHandler))
-  {
-    csReport (object_reg, CS_REPORTER_SEVERITY_ERROR,
-    	"crystalcore.initialization",
-	"Can't setup event handler!");
-    return false;
-  }
+    return ReportError ("Can't setup event handler!");
 
   // Check for commandline help. The only thing this does is give the user
   // the opportunity to add -help to the commandline.
@@ -181,24 +191,29 @@ bool CrystalCore::Initialize ()
   // Open the main system. This will open all the previously loaded plug-ins.
   // i.e. all windows will be opened.
   if (!csInitializer::OpenApplication (object_reg))
-  {
-    csReport (object_reg, CS_REPORTER_SEVERITY_ERROR,
-    	"crystalcore.initialization",
-    	"Error opening system!");
-    return false;
-  }
+    return ReportError ("Error opening system!");
 
   // Now get the pointer to various modules we need. We fetch them
   // from the object registry. The RequestPlugins() call we did earlier
   // registered all loaded plugins with the object registry.
   g3d = CS_QUERY_REGISTRY (object_reg, iGraphics3D);
   if (!g3d)
-  {
-    csReport (object_reg, CS_REPORTER_SEVERITY_ERROR,
-    	"crystalcore.initialization",
-    	"Can't find 3D renderer!");
-    return false;
-  }
+    return ReportError ("Can't find 3D renderer!");
+  loader = CS_QUERY_REGISTRY (object_reg, iLoader);
+  if (!loader)
+    return ReportError ("Can't find the map loader!");
+  pl = CS_QUERY_REGISTRY (object_reg, iCelPlLayer);
+  if (!pl)
+    return ReportError ("Can't find the CEL physical layer!");
+
+  // Here we create an instance of our own behaviour layer and register
+  // that to the physical layer.
+  csRef<ccBehaviourLayer> bl;
+  bl.AttachNew (new ccBehaviourLayer (this));
+  pl->RegisterBehaviourLayer (bl);
+  // We also need to register it to the object registry.
+  if (!object_reg->Register (bl, "iCelBlLayer"))
+    return ReportError ("Can't register our behaviour layer!");
 
   return true;
 }

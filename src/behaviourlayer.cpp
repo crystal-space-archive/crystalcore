@@ -20,16 +20,23 @@
 
 #include <config.h>
 
+// CEL Includes
+#include "physicallayer/entity.h"
+#include "behaviourlayer/behave.h"
+
 // CC Includes
+#include "application.h"
 #include "behaviourlayer.h"
+#include "behaviours/be_level.h"
 
 SCF_IMPLEMENT_IBASE (ccBehaviourLayer)
   SCF_IMPLEMENTS_INTERFACE (iCelBlLayer)
 SCF_IMPLEMENT_IBASE_END
 
-ccBehaviourLayer::ccBehaviourLayer ()
+ccBehaviourLayer::ccBehaviourLayer (CrystalCore* app)
 {
   SCF_CONSTRUCT_IBASE (0);
+  ccBehaviourLayer::app = app;
 }
 
 ccBehaviourLayer::~ccBehaviourLayer ()
@@ -40,6 +47,21 @@ ccBehaviourLayer::~ccBehaviourLayer ()
 iCelBehaviour* ccBehaviourLayer::CreateBehaviour (iCelEntity* entity,
 	const char* name)
 {
-  return 0;
+  iCelBehaviour* behave = 0;
+
+  // @@@ This is slow! We need to use a string set here!
+  if (!strcmp (name, "cc_level"))
+    behave = new ccBehaviourLevel (this);
+
+  if (behave)
+  {
+    entity->SetBehaviour (behave);
+  }
+  else
+  {
+    app->ReportError ("Can't find behaviour '%s'!", name);
+  }
+
+  return behave;
 }
 

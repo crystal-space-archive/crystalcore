@@ -18,6 +18,9 @@
     Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 
+#ifndef __CC_BE_BASE__
+#define __CC_BE_BASE__
+
 // CEL Includes
 #include "behaviourlayer/behave.h"
 
@@ -53,4 +56,6 @@ public:
   	celData& ret, iCelParameterBlock* params, va_list arg);
   virtual void* GetInternalObject () { return 0; }
 };
+
+#endif
 

@@ -18,8 +18,13 @@
     Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 
+#ifndef __CC_BEHAVIOURLAYER__
+#define __CC_BEHAVIOURLAYER__
+
 // CEL Includes
 #include "behaviourlayer/bl.h"
+
+class CrystalCore;
 
 /**
  * CEL requires a behaviour layer which will provide the entities with
@@ -33,9 +38,11 @@
 class ccBehaviourLayer : public iCelBlLayer
 {
 private:
+  CrystalCore* app;
+
 public:
   // Constructor.
-  ccBehaviourLayer ();
+  ccBehaviourLayer (CrystalCore* app);
   // Destructor.
   virtual ~ccBehaviourLayer ();
 
@@ -50,4 +57,6 @@ public:
    */
   virtual iCelBehaviour* CreateBehaviour (iCelEntity* entity, const char* name);
 };
+
+#endif
 
