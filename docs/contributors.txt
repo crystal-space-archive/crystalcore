@@ -1,11 +1,18 @@
 Potential contributors:
 
 Evan Harper (elh1@sympatico.ca): sound effects
-Dariusz Dawidowski (dariusz.dawidowski@chromeflower.com): weapon models
 Reed Hedges (reed@zerohour.net): level
-Anders Stenberg (andersstenberg@telia.com): shaders, textures, and materials
-Jad Nohra (jadnohra@gmx.net): music
 Julian W. Wohlstein (Speedator@gmx.de): characters and creatures
-Zach/Snargle (grunt5000@yahoo.com): ?
 Niels Karwen (karwen@t-online.de): sound, graphics, bot programming, AI, physics
 Mike Morton (mikee_morton@hotmail.com>: creatures.
+Ross.M (rossem@okstate.edu): texturing, 2D, sound effects, modeling
+Zombie (zombie@bandwithwhore.com): modeling
+orogor (orogor@hotmail.com): mapping
+Zach/Snargle (grunt5000@yahoo.com): space station model
+Dariusz Dawidowski (dariusz.dawidowski@chromeflower.com): weapon models
+Jad Nohra (jadnohra@gmx.net): music
+Anders Stenberg (andersstenberg@telia.com): shaders, textures, and materials
+Xotic (Snowboard20_86@hotmail.com): models
+(infinity@infinityanalog.com): models, effects
+Indrek42 (indrek@mare.ee): sausages
+
