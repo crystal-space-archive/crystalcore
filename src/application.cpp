@@ -110,8 +110,8 @@ bool CrystalCore::CreatePlayer (const char* playername)
   // Get iPcLinearMovement so we can setup the movement system.
   csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (player,
   	iPcLinearMovement);
-  pclinmove->InitCD (csVector3 (.5, 1.0 / 3.0, .5),
-  	csVector3 (.5, 2.0 / 3.0, .5),
+  pclinmove->InitCD (csVector3 (0.5f, 1.0f / 3.0f, 0.5f),
+  	csVector3 (0.5f, 2.0f / 3.0f, 0.5f),
 	csVector3 (0, 0, 0));
 
   // Get iPcCommandInput so we can do key bindings. The behaviour layer
