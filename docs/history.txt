@@ -224,7 +224,7 @@ The history order is reversed so that new features are at the top.
 	  plugins when CEL is installed.  Previously, it was able to locate CEL
 	  plugins only if $CEL pointed at the CEL build tree.
 13-Jun-2004
-	- Eric sunshine upgraded msvcgen facility from master copy in CS.
+	- Eric Sunshine upgraded msvcgen facility from master copy in CS.
 3-Jun-2004
 	- Jorrit started work on generalizing the creation of entities
 	  from the map file. This system will work not only for creatures
