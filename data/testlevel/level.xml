@@ -1,4 +1,7 @@
 <level name="test" description="Crystal Core Test Level">
+    <region name="materials">
+    	<map name="materials" file="world" />
+    </region>
     <region name="part1">
     	<map name="world1" file="world1" />
     </region>
@@ -12,14 +15,17 @@
     	<map name="world4" file="world4" />
     </region>
     <zone name="zone1">
+    	<region>materials</region>
     	<region>part1</region>
     	<region>part2</region>
     </zone>
     <zone name="zone2">
+    	<region>materials</region>
     	<region>part2</region>
     	<region>part3</region>
     </zone>
     <zone name="zone3">
+    	<region>materials</region>
     	<region>part3</region>
     	<region>part4</region>
     </zone>
