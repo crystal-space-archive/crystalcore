@@ -41,11 +41,23 @@ ccBehaviourBase::~ccBehaviourBase ()
 bool ccBehaviourBase::SendMessage (const char* msg_id,
   	celData& ret, iCelParameterBlock* params, ...)
 {
-  return false;
+  va_list arg;
+  va_start (arg, params);
+  bool rc = SendMessageV (msg_id, ret, params, arg);
+  va_end (arg);
+  return rc;
 }
 
 bool ccBehaviourBase::SendMessageV (const char* msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg)
 {
+  csStringID id = bl->GetStringSet ().Request (msg_id);
+  return SendMessage (id, ret, params, arg);
+}
+
+bool ccBehaviourBase::SendMessage (csStringID,
+  	celData&, iCelParameterBlock*, va_list)
+{
   return false;
 }
+

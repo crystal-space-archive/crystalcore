@@ -13,6 +13,9 @@
 	- Jorrit changed the player entity to use the linmove system
 	  for movement. There are no key bindings yet so you can no longer
 	  move now.
+	- Jorrit added a string set to the behaviour layer to optimize
+	  reaction to messages from the property classes towards the
+	  behaviour implementations.
 10-May-2004
 	- Jorrit added ccBehaviourLevel. This behaviour is responsible for
 	  managing a level.

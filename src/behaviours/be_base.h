@@ -46,6 +46,16 @@ public:
   // Destructor.
   virtual ~ccBehaviourBase ();
 
+  /**
+   * This is a specific version of SendMessage() that accepts
+   * an integer instead of a csStringID. Subclasses of ccBehaviourBase
+   * will only have to override this version. The normal iCelBehaviour
+   * versions of SendMessage() are implemented in this class and
+   * will redirect to this version.
+   */
+  virtual bool SendMessage (csStringID msg_id,
+  	celData& ret, iCelParameterBlock* params, va_list arg);
+
   SCF_DECLARE_IBASE;
 
   virtual const char* GetName () const { return "cc_base"; }

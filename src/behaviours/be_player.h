@@ -40,7 +40,7 @@ public:
   virtual ~ccBehaviourPlayer ();
 
   virtual const char* GetName () const { return "cc_player"; }
-  virtual bool SendMessageV (const char* msg_id,
+  virtual bool SendMessage (csStringID msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg);
 };
 

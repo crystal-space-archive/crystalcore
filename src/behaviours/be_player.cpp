@@ -33,7 +33,7 @@ ccBehaviourPlayer::~ccBehaviourPlayer ()
 {
 }
 
-bool ccBehaviourPlayer::SendMessageV (const char* msg_id,
+bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg)
 {
   return false;

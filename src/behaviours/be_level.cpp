@@ -33,7 +33,7 @@ ccBehaviourLevel::~ccBehaviourLevel ()
 {
 }
 
-bool ccBehaviourLevel::SendMessageV (const char* msg_id,
+bool ccBehaviourLevel::SendMessage (csStringID msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg)
 {
   return false;
