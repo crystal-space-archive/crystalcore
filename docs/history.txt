@@ -19,6 +19,8 @@
 	      scanned for plugins if the env var is present.
 	    - Updated VC projects.
 	    - Fixed some occasions of "Foobar" in the GPL boilerplates.
+	- res updated main() for the latest csApplicationFramework change 
+	  (specifically, removal of Free()).
 8-May-2004
 	- Jorrit added the behaviour layer for Crystal Core. Currently
 	  this doesn't do anything yet but in the future it will create

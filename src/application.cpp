@@ -38,8 +38,6 @@
 #include "imap/loader.h"
 
 // CEL Includes
-#include "physicallayer/pl.h"
-#include "physicallayer/entity.h"
 #include "physicallayer/persist.h"
 #include "physicallayer/propclas.h"
 #include "propclass/region.h"

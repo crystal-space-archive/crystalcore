@@ -26,10 +26,16 @@
 #include "csutil/csbaseeventh.h"
 #include "cstool/csapplicationframework.h"
 
+#include "ivideo/graph3d.h"
+#include "imap/loader.h"
+
+// CEL Includes
+#include "physicallayer/entity.h"
+#include "physicallayer/pl.h"
+#include "behaviourlayer/bl.h"
+
 struct iObjectRegistry;
 struct iEvent;
-struct iGraphics3D;
-struct iLoader;
 struct iCelPlLayer;
 struct iCelBlLayer;
 struct iCelEntity;
