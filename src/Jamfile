@@ -1,6 +1,5 @@
 SubDir TOP src ;
 
-IncludeDir $(TOP)/src ;
 Description crystalcore : "Crystal Core: FPS Demo Game for Crystal Space" ;
 Application crystalcore : [ Wildcard *.cpp *.h ]
 	[ Wildcard [ ConcatDirs behaviours ] : *.cpp *.h ] ;
