@@ -31,6 +31,7 @@
 #include "behaviours/be_player.h"
 #include "behaviours/be_creature.h"
 #include "behaviours/be_laserbeam.h"
+#include "behaviours/be_teleport.h"
 
 CS_LEAKGUARD_IMPLEMENT (ccBehaviourLayer)
 
@@ -65,6 +66,8 @@ iCelBehaviour* ccBehaviourLayer::CreateBehaviour (iCelEntity* entity,
     behave = new ccBehaviourBase (this, entity);
   else if (!strcmp (name, "cc_laserbeam"))
     behave = new ccBehaviourLaserBeam (this, entity);
+  else if (!strcmp (name, "cc_teleport"))
+    behave = new ccBehaviourTeleport (this, entity);
 
   if (behave)
   {

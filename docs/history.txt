@@ -3,6 +3,19 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+16-Sep-2004
+	- Jorrit setup a new naming conventions for xml files in
+	  entities.zip and models.zip:
+	  	- <name>_fact.xml: factory xml (or library) for a mesh.
+		- <name>_ent.xml: entity xml descriptor.
+		- <mapname>_entities.xml: list of entities in a map file.
+	  In addition, all entity definitions now go to entities.zip. All
+	  factories belonging to a player or creature model go to models.zip.
+	  All other factories go to entities.zip.
+	- Added a new teleport behaviour. Doesn't do anything yet.
+	- Jorrit changed default camera for male_player.cfg to lara mode.
+	- Jorrit increased the default pitch for all camera modes for
+	  male_player.cfg.
 15-Sep-2004
 	- Eric Sunshine updated the Autoconf utility files from master copies
 	  in CS repository and augmented configure.ac to emit RANLIB with an

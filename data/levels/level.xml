@@ -13,7 +13,7 @@
     	<map
 		name="entities_ground"
 		path="/cc/entities"
-		file="cc_ground_entities" />
+		file="cc_ground_entities.xml" />
     	<map
 		name="world_ground"
 		path="/cc/ground"

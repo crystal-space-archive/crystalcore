@@ -161,12 +161,14 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   	config->GetFloat (cfgkey+"firstperson.SpringCoef", 10.0f),
   	config->GetFloat (cfgkey+"firstperson.DampeningCoef", 0.1f),
   	config->GetFloat (cfgkey+"firstperson.SpringLength", 0.01f));
+  pccamera->SetPitch (config->GetFloat (cfgkey+"firstperson.Pitch", -0.4f));
 
   pccamera->SetMode (iPcCamera::thirdperson);
   pccamera->SetSpringParameters (
   	config->GetFloat (cfgkey+"thirdperson.SpringCoef", 3.5f),
   	config->GetFloat (cfgkey+"thirdperson.DampeningCoef", 0.25f),
   	config->GetFloat (cfgkey+"thirdperson.SpringLength", 0.01f));
+  pccamera->SetPitch (config->GetFloat (cfgkey+"thirdperson.Pitch", -0.4f));
 
   pccamera->SetMode (iPcCamera::m64_thirdperson);
   pccamera->SetSpringParameters (
@@ -178,6 +180,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   	config->GetFloat (cfgkey+"m64_thirdperson.MaxDistance", 6.0f));
   pccamera->SetTurnSpeed (
   	config->GetFloat (cfgkey+"m64_thirdperson.TurnSpeed", 1.0f));
+  pccamera->SetPitch (config->GetFloat (cfgkey+"m64_thirdperson.Pitch", -0.4f));
 
   pccamera->SetMode (iPcCamera::lara_thirdperson);
   pccamera->SetSpringParameters (
@@ -191,6 +194,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   	config->GetFloat (cfgkey+"lara_thirdperson.TurnSpeed", 1.0f));
   pccamera->SetSwingCoef (
   	config->GetFloat (cfgkey+"lara_thirdperson.SwingCoef", 0.7f));
+  pccamera->SetPitch (config->GetFloat (cfgkey+"lara_thirdperson.Pitch", -0.4f));
 
   pccamera->SetMode (iPcCamera::freelook);
   pccamera->SetSpringParameters (
@@ -200,6 +204,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   pccamera->SetMinMaxCameraDistance (
   	config->GetFloat (cfgkey+"freelook.MinDistance", 2.0f),
   	config->GetFloat (cfgkey+"freelook.MaxDistance", 16.0f));
+  pccamera->SetPitch (config->GetFloat (cfgkey+"freelook.Pitch", -0.4f));
 
   pccamera->SetFirstPersonOffset (
   	GetConfigVector (config, cfgkey+"FirstPersonOffset", "0,1,0"));

@@ -52,7 +52,7 @@ ccBehaviourLaserBeam::ccBehaviourLaserBeam (ccBehaviourLayer* bl,
 
   pc = pl->CreatePropertyClass (entity, "pcmesh");
   pcmesh = SCF_QUERY_INTERFACE (pc, iPcMesh);
-  pcmesh->SetMesh ("bluelaser", "/cc/entities/bluelaser");
+  pcmesh->SetMesh ("bluelaser", "/cc/entities/bluelaser_fact.xml");
 
   id_pctimer_wakeupframe = pl->FetchStringID ("pctimer_wakeupframe");
 
