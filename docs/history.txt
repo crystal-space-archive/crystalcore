@@ -2,4 +2,6 @@
 	- Jorrit commited the first version of Crystal Core. This version
 	  is 99% project file and 1% code. The code simply prints out a
 	  message :-)
+	- Jorrit added GPL notice to the project. Crystal Core is GPL and
+	  not LGPL!
 
