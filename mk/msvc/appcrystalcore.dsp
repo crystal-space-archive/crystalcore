@@ -104,19 +104,11 @@ SOURCE="$(InputPath)"
 # PROP Default_Filter ""
 # Begin Source File
 
-SOURCE=..\..\src\main.cpp
-# End Source File
-# Begin Source File
-
 SOURCE=..\..\src\application.cpp
 # End Source File
 # Begin Source File
 
 SOURCE=..\..\src\behaviourlayer.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\..\src\levelloader.cpp
 # End Source File
 # Begin Source File
 
@@ -128,6 +120,10 @@ SOURCE=..\..\src\behaviours\be_creature.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\src\behaviours\be_laserbeam.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\src\behaviours\be_level.cpp
 # End Source File
 # Begin Source File
@@ -136,11 +132,15 @@ SOURCE=..\..\src\behaviours\be_player.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\src\behaviours\be_laserbeam.cpp
+SOURCE=..\..\src\behaviours\be_weaponeffect.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\src\behaviours\be_weaponeffect.cpp
+SOURCE=..\..\src\levelloader.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\main.cpp
 # End Source File
 # End Group
 # Begin Group "Header Files"
@@ -156,19 +156,15 @@ SOURCE=..\..\src\behaviourlayer.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\src\crystalcore.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\..\src\levelloader.h
-# End Source File
-# Begin Source File
-
 SOURCE=..\..\src\behaviours\be_base.h
 # End Source File
 # Begin Source File
 
 SOURCE=..\..\src\behaviours\be_creature.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_laserbeam.h
 # End Source File
 # Begin Source File
 
@@ -180,11 +176,15 @@ SOURCE=..\..\src\behaviours\be_player.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\src\behaviours\be_laserbeam.h
+SOURCE=..\..\src\behaviours\be_weaponeffect.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\src\behaviours\be_weaponeffect.h
+SOURCE=..\..\src\crystalcore.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\levelloader.h
 # End Source File
 # End Group
 # Begin Group "Resource Files"

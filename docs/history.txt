@@ -3,6 +3,9 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+14-Sep-2004
+	- Eric Sunshine updated Jam and msvcgen utility files from master
+	  copies in CS repository.
 12-Sep-2004
 	- Eric Sunshine updated Jam files from master copies in CS repository.
 	- Eric Sunshine upgraded msvgen configuration so that generated MSVC
