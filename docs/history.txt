@@ -3,6 +3,17 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+27-Sep-2004
+	- Jorrit added a new laboratory level (cc_lab.zip).
+	- Jorrit reduced the texture sizes a bit for various textures
+	  used in the map. That helps bring down memory consumption.
+	- Jorrit used a new feature in CS to make sure that the teleport
+	  and blue laser factories have ztest and alpha defined in the
+	  factory. In CS this will now automatically propagate to objects
+	  created from that factory. That fixes those objects sometimes
+	  not looking right.
+	- Jorrit added -silent to the commandline of CC (in code) so that
+	  the yellow warnings don't appear.
 24-Sep-2004
 	- Jorrit added a 'art_license.txt' file with the licenses used
 	  by all artwork in Crystal Core.

@@ -2,6 +2,7 @@ Here are the licenses used for all artwork in Crystal Core:
 
 Artistic License: http://www.opensource.org/licenses/artistic-license.php
 GPL: http://www.gnu.org/licenses/licenses.html#TOCGPL
+Creative Commons: http://creativecommons.org/licenses/
 
 - Player model from Bjorn Hansen: GPL
 - Rock Alien from Bjorn Hansen: GPL

@@ -2,7 +2,7 @@
     <mount vfs="/cc/comcenter_in" real="$*data$/levels$/cc_comcenter_in.zip" />
     <mount vfs="/cc/ground" real="$*data$/levels$/cc_ground.zip" />
     <mount vfs="/cc/ground_terr" real="$*data$/levels$/cc_ground_terr.zip" />
-    <!--<mount vfs="/cc/lab" real="$*data$/levels$/cc_lab.zip" />-->
+    <mount vfs="/cc/lab" real="$*data$/levels$/cc_lab.zip" />
     <mount vfs="/cc/textures" real="$*data$/levels$/textures.zip" />
     <region name="comcenter_in">
     	<map
@@ -28,23 +28,23 @@
 		path="/cc/ground"
 		file="world" />
     </region>
-    <!--
     <region name="lab">
+    	<map
+		name="entities_lab"
+		path="/cc/entities"
+		file="cc_lab_entities.xml" />
     	<map
 		name="world_lab"
 		path="/cc/lab"
 		file="world" />
     </region>
-    -->
     <zone name="zone_all">
     	<region>comcenter_in</region>
     	<region>ground</region>
-    	<!--<region>lab</region>-->
+    	<region>lab</region>
     </zone>
     <start>
     	<region>comcenter_in</region>
-	<!--<region>ground</region>-->
-    	<!--<region>lab</region>-->
 	<name>Camera</name>
     </start>
 </level>

@@ -414,6 +414,11 @@ bool CrystalCore::OnKeyboard (iEvent &ev)
 
 bool CrystalCore::OnInitialize (int argc, char* argv[])
 {
+  // Make sure the commandline has -silent.
+  csRef<iCommandLineParser> cmdline = CS_QUERY_REGISTRY (object_reg,
+  	iCommandLineParser);
+  cmdline->AddOption ("silent", "true");
+
   // Setup config manager sets up an application specific configuration
   // file. In that config file we can add various tweaks and other
   // options for the game.
