@@ -3,10 +3,12 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+2-Jun-2004
+	- Jorrit switched back to OPCODE. It is now working.
 1-Jun-2004
 	- Jorrit modified Crystal Core to use OPCODE.
 	- Jorrit added new config file for cc_level.zip. At this moment
-	  you hae to extract cc_level.zip into data/cc_level.
+	  you have to extract cc_level.zip into data/cc_level.
 	- Jorrit temporarily switched back to RAPID. Seems that there
 	  are still a few bugs.
 30-May-2004
