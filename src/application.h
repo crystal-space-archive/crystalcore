@@ -139,8 +139,10 @@ public:
    * to fire up the CEL entities.
    * This function returns false if there is a failure to load the level.
    * The error will be already reported.
+   * The 'configname' is the name of the configuration file used to
+   * setup this level.
    */
-  bool StartLevel (const char* regionname, const char* vfspath);
+  bool StartLevel (const char* regionname, const char* configname);
 
   /**
    * Create the player entity.

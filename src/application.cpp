@@ -62,27 +62,6 @@ CrystalCore::~CrystalCore ()
 {
 }
 
-bool CrystalCore::StartLevel (const char* regionname, const char* vfspath)
-{
-  // To start a level we basically create the level entity,
-  // assign it the cc_level behaviour and then setup the pcregion
-  // property class which will load the actual map.
-  level = pl->CreateEntity ("ent_level", bl, "cc_level",
-  	"pcregion",	// Keep level data in this property class.
-	0);
-  if (!level) return false;
-
-  // Now get the iPcRegion interface so we can set the file to load.
-  csRef<iPcRegion> pcregion = CEL_QUERY_PROPCLASS_ENT (level, iPcRegion);
-  pcregion->SetWorldFile (vfspath, "world");
-  pcregion->SetRegionName (regionname);
-  if (!pcregion->Load ())
-    return ReportError ("Couldn't load region '%s' at vfs path '%s'!",
-    	regionname, vfspath);
-
-  return true;
-}
-
 // Conveniance function to get a csVector3 from a config file.
 static csVector3 GetConfigVector (csConfigAccess& config,
 	const char* key, const char* def)
@@ -90,6 +69,40 @@ static csVector3 GetConfigVector (csConfigAccess& config,
   csVector3 v;
   sscanf (config->GetStr (key, def), "%f,%f,%f", &v.x, &v.y, &v.z);
   return v;
+}
+
+bool CrystalCore::StartLevel (const char* regionname, const char* configname)
+{
+  // First we add our configuration file to the system.
+  // After doing this we can get the values from that file.
+  csConfigAccess config;
+  config.AddConfig (object_reg, configname);
+
+  // Now we construct the first part of our config name which is based
+  // on the regionname.
+  csString cfgkey = "CrystalCore.";
+  cfgkey += regionname;
+  cfgkey += ".";
+
+  // To start a level we basically create the level entity,
+  // assign it the cc_level behaviour and then setup the pcregion
+  // property class which will load the actual map.
+  level = pl->CreateEntity ("ent_level", bl,
+  	config->GetStr (cfgkey+"Behaviour", "cc_level"),
+  	"pcregion",	// Keep level data in this property class.
+	0);
+  if (!level) return false;
+
+  // Now get the iPcRegion interface so we can set the file to load.
+  csRef<iPcRegion> pcregion = CEL_QUERY_PROPCLASS_ENT (level, iPcRegion);
+  csString vfspath = config->GetStr (cfgkey+"VFSPath");
+  pcregion->SetWorldFile (vfspath, "world");
+  pcregion->SetRegionName (regionname);
+  if (!pcregion->Load ())
+    return ReportError ("Couldn't load region '%s' at vfs path '%s'!",
+    	regionname, (const char*)vfspath);
+
+  return true;
 }
 
 bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
@@ -307,7 +320,7 @@ bool CrystalCore::Application ()
   // This is temporary. In the future we will start levels from within
   // a game menu. But we don't have a menu system yet.
   // @@@ Don't use /this either! Temporary code!!!
-  if (!StartLevel ("testlevel", "/this/data/testlevel"))
+  if (!StartLevel ("TestLevel", "/this/test_level.cfg"))
     return ReportError ("Could not open level!");
   // Create our player.
   // @@@ Don't use /this!
