@@ -2,6 +2,14 @@
 11-May-2004
 	- Jorrit fixed Crystal Core so that the crystalcore.cfg is now used.
 	  Still uses ugly /this though!
+	- Jorrit changed the entity creation code in CrystalCore so that it
+	  now uses the new CreateEntity() conveniance function in CEL.
+	- Jorrit added a CrystalCore::CreatePlayer() method. Also added
+	  a new 'cc_player' behaviour (ccBehaviourPlayer class). You can now
+	  walk around in the test level using the CEL camera property class
+	  which is added to the player. Very primitive still :-)
+	- Jorrit fixed CrystalCore for the reversal of the Free() removal
+	  in csApplicationFramework.
 10-May-2004
 	- Jorrit added ccBehaviourLevel. This behaviour is responsible for
 	  managing a level.

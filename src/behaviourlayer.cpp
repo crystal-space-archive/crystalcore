@@ -28,6 +28,7 @@
 #include "application.h"
 #include "behaviourlayer.h"
 #include "behaviours/be_level.h"
+#include "behaviours/be_player.h"
 
 SCF_IMPLEMENT_IBASE (ccBehaviourLayer)
   SCF_IMPLEMENTS_INTERFACE (iCelBlLayer)
@@ -52,6 +53,8 @@ iCelBehaviour* ccBehaviourLayer::CreateBehaviour (iCelEntity* entity,
   // @@@ This is slow! We need to use a string set here!
   if (!strcmp (name, "cc_level"))
     behave = new ccBehaviourLevel (this);
+  else if (!strcmp (name, "cc_player"))
+    behave = new ccBehaviourPlayer (this);
 
   if (behave)
   {

@@ -31,12 +31,14 @@ int main (int argc, char** argv)
 {
   // Now create our main application class which will do the basic
   // initialization and event handling for the entire game. 
-  CrystalCore cc;
+  CrystalCore* cc = new CrystalCore ();
   // Start the app.
   // The underlying csApplicationFramework also does some core 
   // initialization. It will setup the configuration manager, event queue,
   // object registry, and a lot more. The object registry is very important,
   // and it is stored in your main application class (again, by 
   // csApplicationFramework).
-  return cc.Main (argc, argv);
+  int result = cc->Main (argc, argv);
+  cc->Free ();
+  return result;
 }

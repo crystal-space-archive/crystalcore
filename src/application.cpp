@@ -42,6 +42,7 @@
 #include "physicallayer/persist.h"
 #include "physicallayer/propclas.h"
 #include "propclass/region.h"
+#include "propclass/camera.h"
 
 // CC Includes
 #include "application.h"
@@ -57,22 +58,36 @@ bool CrystalCore::StartLevel (const char* regionname, const char* vfspath)
   // To start a level we basically create the level entity,
   // assign it the cc_level behaviour and then setup the pcregion
   // property class which will load the actual map.
-  level = pl->CreateEntity ();
-  if (!level)
-    return ReportError ("Couldn't create 'level' entity!");
+  level = pl->CreateEntity ("ent_level", bl, "cc_level",
+  	"pcregion",	// Keep level data in this property class.
+	0);
+  if (!level) return false;
 
-  level->SetName ("ent_level");
-  iCelBehaviour* behave = bl->CreateBehaviour (level, "cc_level");
-  if (!behave)
-    return ReportError ("Couldn't create 'cc_level' behaviour!");
-
-  iCelPropertyClass* pc = pl->CreatePropertyClass (level, "pcregion");
-  if (!pc)
-    return ReportError ("Couldn't create 'pcregion' property class!");
   // Now get the iPcRegion interface so we can set the file to load.
-  csRef<iPcRegion> pcregion = SCF_QUERY_INTERFACE (pc, iPcRegion);
+  csRef<iPcRegion> pcregion = CEL_QUERY_PROPCLASS_ENT (level, iPcRegion);
   pcregion->SetWorldFile (vfspath, "world");
   pcregion->SetRegionName (regionname);
+  if (!pcregion->Load ())
+    return ReportError ("Couldn't load region '%s' at vfs path '%s'!",
+    	regionname, vfspath);
+
+  return true;
+}
+
+bool CrystalCore::CreatePlayer (const char* playername)
+{
+  player = pl->CreateEntity ("ent_player", bl, "cc_player",
+	"pccamera",	// The player has a camera.
+  	0);
+  if (!player) return false;
+
+  // Get the iPcCamera interface so that we can set the camera.
+  csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (player, iPcCamera);
+  // Get the region from the level entity which should have been created
+  // by now.
+  csRef<iPcRegion> pcregion = CEL_QUERY_PROPCLASS_ENT (level, iPcRegion);
+  CS_ASSERT (pcregion != 0);
+  pccamera->SetRegion (pcregion);
 
   return true;
 }
@@ -199,7 +214,13 @@ bool CrystalCore::Application ()
   // For CEL we also need to load all property class factories that
   // we will need in the game.
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.region"))
-    return ReportError ("Error loading pcregion!");
+    return ReportError ("Error loading pcregion! factory");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.camera"))
+    return ReportError ("Error loading pccamera factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.mesh"))
+    return ReportError ("Error loading pcmesh factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.solid"))
+    return ReportError ("Error loading pcsolid factory!");
 
   // Here we create an instance of our own behaviour layer and register
   // that to the physical layer.
@@ -214,7 +235,10 @@ bool CrystalCore::Application ()
   // a game menu. But we don't have a menu system yet.
   // @@@ Don't use /this either! Temporary code!!!
   if (!StartLevel ("testlevel", "/this/data/testlevel"))
-    return ReportError ("Could not open level");;
+    return ReportError ("Could not open level!");
+  // Create our player.
+  if (!CreatePlayer ("hero"))
+    return ReportError ("Could not create our hero!");
 
   // This calls the default runloop. This will basically just keep
   // broadcasting process events to keep the game going.

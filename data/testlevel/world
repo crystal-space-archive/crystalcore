@@ -83,6 +83,10 @@
         <plugin name="spiralFact">crystalspace.mesh.loader.factory.spiral</plugin>
         <plugin name="spiral">crystalspace.mesh.loader.spiral</plugin>
     </plugins>
+    <start>
+        <sector>room</sector>
+        <position x="0" y="0" z="0" />
+    </start>
     <renderpriorities>
         <priority name="sky">
             <level>1</level>

@@ -74,6 +74,11 @@ private:
   csRef<iCelEntity> level;
 
   /**
+   * The reference to our player entity. This is created by CreatePlayer().
+   */
+  csRef<iCelEntity> player;
+
+  /**
    * Setup everything that needs to be rendered on screen. This routine
    * is called from the event handler in response to a cscmdProcess
    * broadcast message.
@@ -92,12 +97,14 @@ private:
    * csevKeyboard event.
    */
   virtual bool OnKeyboard (iEvent &event);
+
 public:
   /**
    * Construct our game. This will do nothing yet, just set the application 
    * ID.
    */
   CrystalCore ();
+
   /**
    * Final cleanup.
    */
@@ -129,6 +136,11 @@ public:
    * The error will be already reported.
    */
   bool StartLevel (const char* regionname, const char* vfspath);
+
+  /**
+   * Create the player entity.
+   */
+  bool CreatePlayer (const char* playername);
 };
 
 #endif
