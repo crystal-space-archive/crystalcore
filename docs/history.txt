@@ -3,6 +3,18 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+24-Sep-2004
+	- Jorrit added a 'art_license.txt' file with the licenses used
+	  by all artwork in Crystal Core.
+	- Jorrit added a new terrain to the cc_ground level. Requires
+	  new files: entities.zip, textures.zip, cc_ground.zip, and
+	  cc_ground_terr.zip.
+	- Jorrit added game_textures.zip file (containg the animated
+	  textures).
+	- Jorrit added new behaviour to control the screen animation in
+	  the ground com center. Currently each show one of the animations
+	  but in the future they will show static until a quest
+	  is solved.
 21-Sep-2004
 	- Eric Sunshine updated msvcgen templates from master copies in CS
 	  respository.

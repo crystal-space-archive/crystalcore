@@ -1,0 +1,12 @@
+Here are the licenses used for all artwork in Crystal Core:
+
+Artistic License: http://www.opensource.org/licenses/artistic-license.php
+GPL: http://www.gnu.org/licenses/licenses.html#TOCGPL
+
+- Player model from Bjorn Hansen: GPL
+- Rock Alien from Bjorn Hansen: GPL
+- Crystal Core logo from Ross Brack: Creative Commons: Attribution-NonCommercial
+- Animated textures from Ross Brack: Creative Commons: Attribution-NonCommercial
+- textures.zip/rocky_surface.jpg from Al Capone
+- textures.zip/chip_wall_b.jpg from Al Capone
+- textures.zip/grass_3.jpg from Al Capone

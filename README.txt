@@ -70,8 +70,10 @@ the appropriate folder:
   - textures.zip -> data/levels
   - cc_comcenter_in.zip -> data/levels
   - cc_ground.zip -> data/levels
+  - cc_ground_terr.zip -> data/levels
   - entities.zip -> data
   - models.zip -> data
+  - game_textures.zip -> data
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

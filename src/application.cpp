@@ -522,6 +522,12 @@ bool CrystalCore::CheckMountVersions ()
   return success;
 }
 
+bool CrystalCore::LoadGameTextures ()
+{
+  vfs->ChDir ("/cc/game_textures");
+  return loader->LoadLibraryFile ("textures_library");
+}
+
 bool CrystalCore::Application ()
 {
   // Open the main system. This will open all the previously loaded plug-ins.
@@ -602,10 +608,16 @@ bool CrystalCore::Application ()
   if (!object_reg->Register (bl, "iCelBlLayer"))
     return ReportError ("Can't register our behaviour layer!");
 
+  // Mount all VFS paths we need from crystalcore.cfg.
   if (!ProcessMounts ())
     return false;
 
+  // Check if all zip files have the right version.
   if (!CheckMountVersions ())
+    return false;
+
+  // Load the textures from game_textures.zip.
+  if (!LoadGameTextures ())
     return false;
 
   // Here we create our class that is responsible for loading
