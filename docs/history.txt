@@ -3,6 +3,9 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+16-Jul-2004
+	- Jorrit fixed an error in the level loader. It would delete[]
+	  a csString. Why that compiles in the first place is beyond me.
 12-Jul-2004
 	- Jorrit continued working on the entity loading redesign.
 	  Unfinished.

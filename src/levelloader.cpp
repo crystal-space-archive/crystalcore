@@ -157,7 +157,6 @@ bool ccLevelLoader::ParseStart (iDocumentNode* startnode,
           iCelRegion* region = zonemgr->FindRegion (regionname);
           if (!region)
             return cc->ReportError ("Can't find region '%s'!", regionname);
-	  delete[] start_region;
 	  start_region = regionname;
 	}
         break;
@@ -166,7 +165,6 @@ bool ccLevelLoader::ParseStart (iDocumentNode* startnode,
 	  const char* startname = child->GetContentsValue ();
 	  if (!startname)
             return cc->ReportError ("Name missing for start!");
-	  delete[] start_name;
 	  start_name = startname;
 	}
         break;
