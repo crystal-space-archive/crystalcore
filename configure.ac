@@ -5,7 +5,7 @@
 AC_PREREQ([2.54])
 
 #----------------------------------------------------------------------------
-# Initialize Autoconf
+# Initialize Autoconf.
 #----------------------------------------------------------------------------
 AC_INIT(
     [crystalcore],
@@ -20,12 +20,12 @@ AC_CONFIG_AUX_DIR([mk/autoconf])
 AC_CANONICAL_HOST
 
 #----------------------------------------------------------------------------
-# Setup for the configuration header
+# Setup for the configuration header.
 #----------------------------------------------------------------------------
 AC_CONFIG_HEADERS([config.h])
 
 #----------------------------------------------------------------------------
-# Check for applications
+# Check for tools.
 #----------------------------------------------------------------------------
 CS_CHECK_MKDIR
 CS_EMIT_BUILD_PROPERTY([CMD.MKDIR], [$MKDIR])
@@ -39,7 +39,7 @@ AS_IF([test -z "$CXX"],
     [AC_MSG_ERROR([Could not find a usable C++ compiler.])])
 CS_PROG_LINK
 
-AC_CHECK_PROGS([INSTALL], [install])
+CS_CHECK_PROGS([INSTALL], [install])
 AS_IF([test -n "$INSTALL"], [CS_JAMCONFIG_PROPERTY([INSTALL], [$INSTALL])])
 
 # The default RANLIB in Jambase is wrong on some platforms, and is also
@@ -48,21 +48,28 @@ AS_IF([test -n "$INSTALL"], [CS_JAMCONFIG_PROPERTY([INSTALL], [$INSTALL])])
 AC_PROG_RANLIB
 CS_EMIT_BUILD_PROPERTY([RANLIB], [$RANLIB], [], [], [], [Y])
 
-AC_CHECK_PROGS([PERL], [perl5 perl])
+CS_CHECK_PROGS([PERL], [perl5 perl])
 CS_EMIT_BUILD_PROPERTY([PERL], [$PERL])
 
+CS_CHECK_TEMPLATE_TOOLKIT2([emit])
+
 #----------------------------------------------------------------------------
-# Determine system type
+# Determine system type.
 #----------------------------------------------------------------------------
 CS_CHECK_HOST
 
 #----------------------------------------------------------------------------
-# Check for syntax problems / header files
+# Check for syntax problems / header files.
 #----------------------------------------------------------------------------
 # Nothing yet.
 
 #----------------------------------------------------------------------------
-# Check for external libraries
+# Check for external libraries.
+#----------------------------------------------------------------------------
+CS_CHECK_CPPUNIT([emit])
+
+#----------------------------------------------------------------------------
+# Check for Crystal Space (CS)
 #----------------------------------------------------------------------------
 AC_ARG_WITH([cs], [AC_HELP_STRING([--without-cs],
   [do not look for an installed Crystal Space SDK; this option is useful only
@@ -80,6 +87,9 @@ AS_IF([test $with_cs != no],
 *** CRYSTAL environment variable properly.
 ])], [cstool csgfx csgeom csutil])])
 
+#----------------------------------------------------------------------------
+# Check for Crystal Entity Layer (CEL)
+#----------------------------------------------------------------------------
 AC_ARG_WITH([cel], [AC_HELP_STRING([--without-cel],
   [do not look for an installed Crystal Entity Layer SDK; this option is useful
   only if you need to perform routine maintenance tasks, such as generating
@@ -98,21 +108,8 @@ AC_DEFINE_UNQUOTED([CEL_PLUGIN_DIR], ["$CEL_PLUGIN_DIR"],
   [Define with path to CEL plugins.])
 ])
 
-#------------------------------------------------------------------------------
-# Check if TemplateToolkit2 is installed (needed for MSVC project generation).
-#------------------------------------------------------------------------------
-AS_IF([test -n "$PERL"],
-    [AC_CACHE_CHECK([for TemplateToolkit], [cs_cv_perl_tt2],
-	[AS_IF([AC_RUN_LOG(
-	    [$PERL -M'Template 2.11' -MTemplate::Plugin -e 0 1>&2])],
-	    [cs_cv_perl_tt2=yes],
-	    [cs_cv_perl_tt2=no])])
-    AC_PATH_PROGS([TTREE], [ttree])
-    AS_IF([test $cs_cv_perl_tt2 = yes && test -n "$TTREE"],
-	[CS_EMIT_BUILD_PROPERTY([TTREE], [$TTREE])])])
-
 #----------------------------------------------------------------------------
-# Package configuration switches
+# Package configuration switches.
 #----------------------------------------------------------------------------
 AC_ARG_ENABLE([debug],
     [AC_HELP_STRING([--enable-debug],
@@ -126,7 +123,7 @@ AC_MSG_RESULT([$build_mode])
 CS_EMIT_BUILD_PROPERTY([MODE], [$build_mode])
 
 #-----------------------------------------------------------------------------
-# Output Installpaths/package info
+# Output Installpaths/package information.
 #-----------------------------------------------------------------------------
 CS_OUTPUT_INSTALLDIRS
 CS_EMIT_PACKAGEINFO

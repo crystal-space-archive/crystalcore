@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+14-Jan-2004
+	- Eric Sunshine updated Autoconf and Jam files from master copies in
+	  CS repository, and updated configure.ac to reflect new facilities.
 10-Dec-2004
 	- Eric Sunshine updated msvcgen templates and Jam files from master
 	  copies in CS repository.
