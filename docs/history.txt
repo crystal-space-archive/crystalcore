@@ -8,6 +8,27 @@ The history order is reversed so that new features are at the top.
 	- Jorrit started adding support for targetting entities with the
 	  mouse in the ccBehaviourPlayer class. This will be used
 	  for firing weapons and picking up objects.
+	- Jorrit added code to Crystal Core so that you can mount paths
+	  in crystalcore.cfg. Added several mount points to relevant CC
+	  data dirs so that we can avoid using '/this':
+	  	/cc/entities: meshes for various entities in CC
+		/cc/models: meshes for actor and creature models
+		/cc/menu_textures: textures (besides level and entity textures)
+		/cc/data: general CC data dir.
+		/cc/config: CC data/config dir.
+	  /cc/menu_textures will ONLY contain textures that are not for
+	  levels (since those are in the data/levels directory) and
+	  textures that are not for entities and actors (as those are
+	  in the respective /cc/entities and /cc/models). In other
+	  words /cc/menu_textures will contain textures for the menu system,
+	  HUD, and other textures that are not related to in game textures.
+	  Level textures are mounted (by data/levels/level.xml) to
+	  /cc/textures
+	- Jorrit added a new data/config dir and moved male_player.cfg there.
+	- Jorrit fixed a bug in the level loader. It would fail to indicate
+	  that it wanted 'level.xml' which means that VFS paths didn't work
+	  to indicate a level to load.
+	- Jorrit added data/models.zip (not in CVS but on sunsite!)
 8-Sep-2004
 	- Jorrit added new 'x' key to center camera and also 'pgdn'/'pgup'
 	  to change the pitch of the camera.

@@ -89,7 +89,7 @@ static csVector3 GetConfigVector (csConfigAccess& config,
 bool CrystalCore::StartLevel (const char* leveldir)
 {
   // Make 'leveldir' current vfs directory.
-  if (!vfs->ChDirAuto (leveldir, 0, 0, "world"))
+  if (!vfs->ChDirAuto (leveldir, 0, 0, "level.xml"))
     return false;
 
   // Load 'level.xml' there.
@@ -210,7 +210,11 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (player, iPcMesh);
   pcmesh->SetMesh (
 	config->GetStr (cfgkey+"ModelName", "box"),
-	config->GetStr (cfgkey+"ModelFile", "/this/data/testlevel/box"));
+	config->GetStr (cfgkey+"ModelFile", "/cc/models/box"));
+  if (!pcmesh->GetMesh ())
+    return ReportError (
+    	"Error loading model! You can download the models from\nftp://sunsite.dk/pub/projects/crystal/crystalcore. See instructions in README.TXT.");
+
   if (pczonemgr->PointMesh (pcmesh, levelloader->GetStartRegion (),
   	levelloader->GetStartName ()))
     return ReportError ("Can't find region or start position in region!");
@@ -424,6 +428,21 @@ void CrystalCore::OnExit ()
 {
 }
 
+bool CrystalCore::ProcessMounts ()
+{
+  csRef<iConfigIterator> it = app_cfg->Enumerate ("CrystalCore.Mount.");
+  if (it)
+    while (it->Next ())
+    {
+      const char* vp = it->GetKey (true);
+      csString virtualpath = "/";
+      virtualpath += vp;
+      vfs->Mount (virtualpath, it->GetStr ());
+    }
+
+  return true;
+}
+
 bool CrystalCore::Application ()
 {
   // Open the main system. This will open all the previously loaded plug-ins.
@@ -491,6 +510,9 @@ bool CrystalCore::Application ()
   // We also need to register it to the object registry.
   if (!object_reg->Register (bl, "iCelBlLayer"))
     return ReportError ("Can't register our behaviour layer!");
+
+  if (!ProcessMounts ())
+    return false;
 
   // Here we create our class that is responsible for loading
   // levels and entities in Crystal Core.

@@ -247,7 +247,7 @@ void ccBehaviourPlayer::StartFiringWeapon ()
 
   csVector3 target;
   // @@@ 200 should be a configurable target limit specific for a weapon.
-  iMeshWrapper* target_mesh = FindMouseTarget (target, 200);
+  (void)FindMouseTarget (target, 200);
 
   // @@@ 'cc_laserbeam' shoulde be a configurable behaviour.
   weapon_effect = pl->CreateEntity ("ent_weapon_effect",

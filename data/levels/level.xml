@@ -1,8 +1,8 @@
 <level name="test" description="Crystal Core Game Level">
-    <mount vfs="/cc/comcenter_in" real="data$/levels$/cc_comcenter_in.zip" />
-    <mount vfs="/cc/ground" real="data$/levels$/cc_ground.zip" />
-    <!--<mount vfs="/cc/lab" real="data$/levels$/cc_lab.zip" />-->
-    <mount vfs="/cc/textures" real="data$/levels$/textures.zip" />
+    <mount vfs="/cc/comcenter_in" real="$*data$/levels$/cc_comcenter_in.zip" />
+    <mount vfs="/cc/ground" real="$*data$/levels$/cc_ground.zip" />
+    <!--<mount vfs="/cc/lab" real="$*data$/levels$/cc_lab.zip" />-->
+    <mount vfs="/cc/textures" real="$*data$/levels$/textures.zip" />
     <region name="comcenter_in">
     	<map
 		name="world_comcenter_in"
