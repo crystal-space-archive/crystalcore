@@ -30,6 +30,7 @@
 #include "behaviours/be_level.h"
 #include "behaviours/be_player.h"
 #include "behaviours/be_creature.h"
+#include "behaviours/be_laserbeam.h"
 
 SCF_IMPLEMENT_IBASE (ccBehaviourLayer)
   SCF_IMPLEMENTS_INTERFACE (iCelBlLayer)
@@ -60,6 +61,8 @@ iCelBehaviour* ccBehaviourLayer::CreateBehaviour (iCelEntity* entity,
     behave = new ccBehaviourCreature (this, entity);
   else if (!strcmp (name, "cc_base"))
     behave = new ccBehaviourBase (this, entity);
+  else if (!strcmp (name, "cc_laserbeam"))
+    behave = new ccBehaviourLaserBeam (this, entity);
 
   if (behave)
   {

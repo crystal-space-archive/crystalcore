@@ -255,6 +255,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.center", "x"), "center");
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.lookup", "pgup"), "lookup");
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.lookdown", "pgdn"), "lookdown");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.fire", "ctrl"), "fire");
 
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_no", "f1"), "clip_no");
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_1", "f2"), "clip_1");
@@ -463,6 +464,8 @@ bool CrystalCore::Application ()
 
   // For CEL we also need to load all property class factories that
   // we will need in the game.
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.timer"))
+    return ReportError ("Error loading pctimer factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.camera"))
     return ReportError ("Error loading pccamera factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.mesh"))

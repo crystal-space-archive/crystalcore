@@ -24,6 +24,7 @@
 #include "csgeom/vector3.h"
 #include "csutil/scfstr.h"
 #include "csutil/scfstringarray.h"
+#include "cstool/collider.h"
 
 #include "iengine/mesh.h"
 #include "imesh/object.h"
@@ -41,6 +42,7 @@
 // CC Includes
 #include "application.h"
 #include "be_player.h"
+#include "be_weaponeffect.h"
 
 ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
 	: ccBehaviourBase (bl, entity)
@@ -67,6 +69,8 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   id_pckeyinput_run1 = pl->FetchStringID ("pckeyinput_run1");
   id_pckeyinput_run0 = pl->FetchStringID ("pckeyinput_run0");
   id_pckeyinput_cammode1 = pl->FetchStringID ("pckeyinput_cammode1");
+  id_pckeyinput_fire1 = pl->FetchStringID ("pckeyinput_fire1");
+  id_pckeyinput_fire0 = pl->FetchStringID ("pckeyinput_fire0");
 
   id_pckeyinput_clip_no = pl->FetchStringID ("pckeyinput_clip_no1");
   id_pckeyinput_clip_1 = pl->FetchStringID ("pckeyinput_clip_11");
@@ -99,6 +103,16 @@ iPcCamera* ccBehaviourPlayer::GetCamera ()
     CS_ASSERT (pccamera != 0);
   }
   return pccamera;
+}
+
+iPcMesh* ccBehaviourPlayer::GetMesh ()
+{
+  if (!pcmesh)
+  {
+    pcmesh = CEL_QUERY_PROPCLASS_ENT (entity, iPcMesh);
+    CS_ASSERT (pcmesh != 0);
+  }
+  return pcmesh;
 }
 
 bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
@@ -146,6 +160,10 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
     pccamera->CenterCamera ();
   else if (msg_id == id_pckeyinput_run0)
     pcactormove->Run (false);
+  else if (msg_id == id_pckeyinput_fire1)
+    StartFiringWeapon ();
+  else if (msg_id == id_pckeyinput_fire0)
+    StopFiringWeapon ();
   else if (msg_id == id_pckeyinput_cammode1)
   {
     pcactormove->ToggleCameraMode ();
@@ -179,40 +197,80 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
     fflush (stdout);
   }
   else if (msg_id == id_pckeyinput_teleport1)
+    Teleport ();
+  else
+    return false;
+
+  return true;
+}
+
+void ccBehaviourPlayer::StartFiringWeapon ()
+{
+  // @@@ In future we might want to make the gun entity control
+  // this instead of the player entity. For now we have no gun entity
+  // so we do it here.
+
+  weapon_effect = pl->CreateEntity ("ent_weapon_effect",
+  	bl, "cc_laserbeam",
+	"pcmesh",
+	0);
+  csRef<iCCBehaviourWeaponEffect> effect_behaviour = SCF_QUERY_INTERFACE (
+  	weapon_effect->GetBehaviour (), iCCBehaviourWeaponEffect);
+  if (effect_behaviour)
   {
-    csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (entity, iPcMesh);
-    csRef<iPcZoneManager> pczonemanager = CEL_QUERY_PROPCLASS_ENT (
+    effect_behaviour->InitEffect (GetMesh ());
+  }
+}
+
+void ccBehaviourPlayer::StopFiringWeapon ()
+{
+  // If our weapon effect is still here we cancel it now.
+  if (weapon_effect)
+  {
+    csRef<iCCBehaviourWeaponEffect> effect_behaviour = SCF_QUERY_INTERFACE (
+  	  weapon_effect->GetBehaviour (), iCCBehaviourWeaponEffect);
+    if (effect_behaviour)
+    {
+      effect_behaviour->StopEffect ();
+    }
+  }
+}
+
+void ccBehaviourPlayer::Teleport ()
+{
+  // Note! This teleport function depends on
+  // pczonemanager->FindStartLocations() which can only find start locations
+  // in regions that are loaded! So you can't teleport to regions that are
+  // not yet in memory. We need a better teleport function in the future
+  // that doesn't have this limitation.
+
+  csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (entity, iPcMesh);
+  csRef<iPcZoneManager> pczonemanager = CEL_QUERY_PROPCLASS_ENT (
     	bl->GetApplication ()->GetLevelEntity (),
     	iPcZoneManager);
 
-    scfStringArray regionnames;
-    scfStringArray startnames;
-    scfString last_regionname;
-    scfString last_startname;
-    pczonemanager->GetLastStartLocation (&last_regionname, &last_startname);
-    pczonemanager->FindStartLocations (&regionnames, &startnames);
+  scfStringArray regionnames;
+  scfStringArray startnames;
+  scfString last_regionname;
+  scfString last_startname;
+  pczonemanager->GetLastStartLocation (&last_regionname, &last_startname);
+  pczonemanager->FindStartLocations (&regionnames, &startnames);
 
-    size_t i;
-    size_t curidx = 0;
-    for (i = 0 ; i < regionnames.Length () ; i++)
-    {
-      if (strcmp (last_regionname, regionnames.Get (i)) == 0 &&
-          strcmp (last_startname, startnames.Get (i)) == 0)
-        curidx = i;
-    }
-    curidx++;
-    if (curidx >= regionnames.Length ()) curidx = 0;
-    if (pczonemanager->PointMesh (pcmesh, regionnames.Get (curidx),
-    	startnames.Get (curidx)) != CEL_ZONEERROR_OK)
-      return bl->GetApplication ()->ReportError (
+  size_t i;
+  size_t curidx = 0;
+  for (i = 0 ; i < regionnames.Length () ; i++)
+  {
+    if (strcmp (last_regionname, regionnames.Get (i)) == 0 &&
+        strcmp (last_startname, startnames.Get (i)) == 0)
+      curidx = i;
+  }
+  curidx++;
+  if (curidx >= regionnames.Length ()) curidx = 0;
+  if (pczonemanager->PointMesh (pcmesh, regionnames.Get (curidx),
+  	startnames.Get (curidx)) != CEL_ZONEERROR_OK)
+    bl->GetApplication ()->ReportError (
       	"Error teleporting to region '%s' (start '%s')!",
 	regionnames.Get (curidx),
 	startnames.Get (curidx));
-  }
-  else
-  {
-    return false;
-  }
-  return true;
 }
 

@@ -21,12 +21,16 @@
 #ifndef __CC_BE_PLAYER__
 #define __CC_BE_PLAYER__
 
+// CS Includes
+#include "csutil/weakref.h"
+
 // CC Includes
 #include "be_base.h"
 
 class ccBehaviourLayer;
 struct iPcActorMove;
 struct iPcCamera;
+struct iPcMesh;
 
 /**
  * This is the main behaviour for a player.
@@ -58,6 +62,8 @@ private:
   csStringID id_pckeyinput_run1;
   csStringID id_pckeyinput_run0;
   csStringID id_pckeyinput_cammode1;
+  csStringID id_pckeyinput_fire1;
+  csStringID id_pckeyinput_fire0;
 
   csStringID id_pckeyinput_clip_no;
   csStringID id_pckeyinput_clip_1;
@@ -72,6 +78,20 @@ private:
 
   csRef<iPcCamera> pccamera;
   iPcCamera* GetCamera ();
+
+  csRef<iPcMesh> pcmesh;
+  iPcMesh* GetMesh ();
+
+  // Start firing out current weapon.
+  void StartFiringWeapon ();
+  // Stop firing out current weapon.
+  void StopFiringWeapon ();
+  // A weak reference to the weapon effect. We clear that as soon as
+  // we need to stop firing.
+  csWeakRef<iCelEntity> weapon_effect;
+
+  // Teleport to another map.
+  void Teleport ();
 
 public:
   // Constructor.
