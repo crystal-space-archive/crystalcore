@@ -15,6 +15,12 @@ The history order is reversed so that new features are at the top.
 	    - Updated Autoconf files from master copies in CS repository.
 	    - Updated Jam files from master copies in CS repository.
 	    - Updated msvcgen files from master copies in CS repository.
+	    - Removed TemplateToolkit and AppConfig Perl modules
+	      re-distributions.  Very few people need to generate MSVC project
+	      files, so this extra bulk is hardly warranted. Developers wanting
+	      to generate project files can install these Perl packages locally
+	      using normal Perl package installation mechanisms, such as CPAN
+	      (Unix) or PPM (Windows).
 14-Oct-2004
 	- Eric Sunshine updated Autoconf and Jam utility files from master
 	  copies in CS repository.
