@@ -59,7 +59,7 @@ class ccBehaviourWeaponEffect :
 private:
   // Here we remember all id's that we need for handling messages
   // in this behaviour.
-  //csStringID id_pckeyinput_cammode1;
+  //csStringID id_pccommandinput_cammode1;
 
 public:
   // Constructor.

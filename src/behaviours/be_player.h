@@ -40,38 +40,38 @@ class ccBehaviourPlayer : public ccBehaviourBase
 private:
   // Here we remember all id's that we need for handling messages
   // in this behaviour.
-  csStringID id_pckeyinput_forward1;
-  csStringID id_pckeyinput_forward0;
-  csStringID id_pckeyinput_backward1;
-  csStringID id_pckeyinput_backward0;
-  csStringID id_pckeyinput_rotateleft1;
-  csStringID id_pckeyinput_rotateleft0;
-  csStringID id_pckeyinput_rotateright1;
-  csStringID id_pckeyinput_rotateright0;
-  csStringID id_pckeyinput_strafeleft1;
-  csStringID id_pckeyinput_strafeleft0;
-  csStringID id_pckeyinput_straferight1;
-  csStringID id_pckeyinput_straferight0;
-  csStringID id_pckeyinput_jump1;
-  csStringID id_pckeyinput_jump0;
-  csStringID id_pckeyinput_center1;
-  csStringID id_pckeyinput_lookup1;
-  csStringID id_pckeyinput_lookup0;
-  csStringID id_pckeyinput_lookdown1;
-  csStringID id_pckeyinput_lookdown0;
-  csStringID id_pckeyinput_run1;
-  csStringID id_pckeyinput_run0;
-  csStringID id_pckeyinput_cammode1;
-  csStringID id_pckeyinput_fire1;
-  csStringID id_pckeyinput_fire0;
+  csStringID id_pccommandinput_forward1;
+  csStringID id_pccommandinput_forward0;
+  csStringID id_pccommandinput_backward1;
+  csStringID id_pccommandinput_backward0;
+  csStringID id_pccommandinput_rotateleft1;
+  csStringID id_pccommandinput_rotateleft0;
+  csStringID id_pccommandinput_rotateright1;
+  csStringID id_pccommandinput_rotateright0;
+  csStringID id_pccommandinput_strafeleft1;
+  csStringID id_pccommandinput_strafeleft0;
+  csStringID id_pccommandinput_straferight1;
+  csStringID id_pccommandinput_straferight0;
+  csStringID id_pccommandinput_jump1;
+  csStringID id_pccommandinput_jump0;
+  csStringID id_pccommandinput_center1;
+  csStringID id_pccommandinput_lookup1;
+  csStringID id_pccommandinput_lookup0;
+  csStringID id_pccommandinput_lookdown1;
+  csStringID id_pccommandinput_lookdown0;
+  csStringID id_pccommandinput_run1;
+  csStringID id_pccommandinput_run0;
+  csStringID id_pccommandinput_cammode1;
+  csStringID id_pccommandinput_fire1;
+  csStringID id_pccommandinput_fire0;
 
-  csStringID id_pckeyinput_clip_no;
-  csStringID id_pckeyinput_clip_1;
-  csStringID id_pckeyinput_clip_2;
-  csStringID id_pckeyinput_clip_3;
-  csStringID id_pckeyinput_clip_4;
+  csStringID id_pccommandinput_clip_no;
+  csStringID id_pccommandinput_clip_1;
+  csStringID id_pccommandinput_clip_2;
+  csStringID id_pccommandinput_clip_3;
+  csStringID id_pccommandinput_clip_4;
 
-  csStringID id_pckeyinput_teleport1;
+  csStringID id_pccommandinput_teleport1;
 
   // Weak references to various property classes (weak refs
   // to avoid circular references and thus memory leaks).

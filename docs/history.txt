@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+2-Mar-2005
+	- Jorrit fixed Crystal Core for the CEL pckeyinput->pccommandinput
+	  rename.
 28-Feb-2005
 	- Eric Sunshine updated Autoconf, Jam, and Msvcgen files from master
 	  copies in CS repository.

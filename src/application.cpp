@@ -144,7 +144,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
 	"pcmesh",		// This is the mesh for the player.
 	"pclinearmovement",	// Movement system property class.
 	"pcactormove",		// Actor movement control.
-	"pckeyinput",		// Keyboard movement.
+	"pccommandinput",	// Keyboard movement.
   	0);
   if (!player) return false;
 
@@ -580,8 +580,8 @@ bool CrystalCore::Application ()
     return ReportError ("Error loading pcsolid factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.linmove"))
     return ReportError ("Error loading pclinmove factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.pckeyinput"))
-    return ReportError ("Error loading pckeyinput factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.pccommandinput"))
+    return ReportError ("Error loading pccommandinput factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.colldet"))
     return ReportError ("Error loading pccolldet factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.actormove"))

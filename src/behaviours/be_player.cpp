@@ -46,38 +46,38 @@
 ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
 	: ccBehaviourBase (bl, entity)
 {
-  id_pckeyinput_forward1 = pl->FetchStringID ("pckeyinput_forward1");
-  id_pckeyinput_forward0 = pl->FetchStringID ("pckeyinput_forward0");
-  id_pckeyinput_backward1 = pl->FetchStringID ("pckeyinput_backward1");
-  id_pckeyinput_backward0 = pl->FetchStringID ("pckeyinput_backward0");
-  id_pckeyinput_rotateleft1 = pl->FetchStringID ("pckeyinput_rotateleft1");
-  id_pckeyinput_rotateleft0 = pl->FetchStringID ("pckeyinput_rotateleft0");
-  id_pckeyinput_rotateright1 = pl->FetchStringID ("pckeyinput_rotateright1");
-  id_pckeyinput_rotateright0 = pl->FetchStringID ("pckeyinput_rotateright0");
-  id_pckeyinput_strafeleft1 = pl->FetchStringID ("pckeyinput_strafeleft1");
-  id_pckeyinput_strafeleft0 = pl->FetchStringID ("pckeyinput_strafeleft0");
-  id_pckeyinput_straferight1 = pl->FetchStringID ("pckeyinput_straferight1");
-  id_pckeyinput_straferight0 = pl->FetchStringID ("pckeyinput_straferight0");
-  id_pckeyinput_jump1 = pl->FetchStringID ("pckeyinput_jump1");
-  id_pckeyinput_jump0 = pl->FetchStringID ("pckeyinput_jump0");
-  id_pckeyinput_lookup1 = pl->FetchStringID ("pckeyinput_lookup1");
-  id_pckeyinput_lookup0 = pl->FetchStringID ("pckeyinput_lookup0");
-  id_pckeyinput_lookdown1 = pl->FetchStringID ("pckeyinput_lookdown1");
-  id_pckeyinput_lookdown0 = pl->FetchStringID ("pckeyinput_lookdown0");
-  id_pckeyinput_center1 = pl->FetchStringID ("pckeyinput_center1");
-  id_pckeyinput_run1 = pl->FetchStringID ("pckeyinput_run1");
-  id_pckeyinput_run0 = pl->FetchStringID ("pckeyinput_run0");
-  id_pckeyinput_cammode1 = pl->FetchStringID ("pckeyinput_cammode1");
-  id_pckeyinput_fire1 = pl->FetchStringID ("pckeyinput_fire1");
-  id_pckeyinput_fire0 = pl->FetchStringID ("pckeyinput_fire0");
+  id_pccommandinput_forward1 = pl->FetchStringID ("pccommandinput_forward1");
+  id_pccommandinput_forward0 = pl->FetchStringID ("pccommandinput_forward0");
+  id_pccommandinput_backward1 = pl->FetchStringID ("pccommandinput_backward1");
+  id_pccommandinput_backward0 = pl->FetchStringID ("pccommandinput_backward0");
+  id_pccommandinput_rotateleft1 = pl->FetchStringID ("pccommandinput_rotateleft1");
+  id_pccommandinput_rotateleft0 = pl->FetchStringID ("pccommandinput_rotateleft0");
+  id_pccommandinput_rotateright1 = pl->FetchStringID ("pccommandinput_rotateright1");
+  id_pccommandinput_rotateright0 = pl->FetchStringID ("pccommandinput_rotateright0");
+  id_pccommandinput_strafeleft1 = pl->FetchStringID ("pccommandinput_strafeleft1");
+  id_pccommandinput_strafeleft0 = pl->FetchStringID ("pccommandinput_strafeleft0");
+  id_pccommandinput_straferight1 = pl->FetchStringID ("pccommandinput_straferight1");
+  id_pccommandinput_straferight0 = pl->FetchStringID ("pccommandinput_straferight0");
+  id_pccommandinput_jump1 = pl->FetchStringID ("pccommandinput_jump1");
+  id_pccommandinput_jump0 = pl->FetchStringID ("pccommandinput_jump0");
+  id_pccommandinput_lookup1 = pl->FetchStringID ("pccommandinput_lookup1");
+  id_pccommandinput_lookup0 = pl->FetchStringID ("pccommandinput_lookup0");
+  id_pccommandinput_lookdown1 = pl->FetchStringID ("pccommandinput_lookdown1");
+  id_pccommandinput_lookdown0 = pl->FetchStringID ("pccommandinput_lookdown0");
+  id_pccommandinput_center1 = pl->FetchStringID ("pccommandinput_center1");
+  id_pccommandinput_run1 = pl->FetchStringID ("pccommandinput_run1");
+  id_pccommandinput_run0 = pl->FetchStringID ("pccommandinput_run0");
+  id_pccommandinput_cammode1 = pl->FetchStringID ("pccommandinput_cammode1");
+  id_pccommandinput_fire1 = pl->FetchStringID ("pccommandinput_fire1");
+  id_pccommandinput_fire0 = pl->FetchStringID ("pccommandinput_fire0");
 
-  id_pckeyinput_clip_no = pl->FetchStringID ("pckeyinput_clip_no1");
-  id_pckeyinput_clip_1 = pl->FetchStringID ("pckeyinput_clip_11");
-  id_pckeyinput_clip_2 = pl->FetchStringID ("pckeyinput_clip_21");
-  id_pckeyinput_clip_3 = pl->FetchStringID ("pckeyinput_clip_31");
-  id_pckeyinput_clip_4 = pl->FetchStringID ("pckeyinput_clip_41");
+  id_pccommandinput_clip_no = pl->FetchStringID ("pccommandinput_clip_no1");
+  id_pccommandinput_clip_1 = pl->FetchStringID ("pccommandinput_clip_11");
+  id_pccommandinput_clip_2 = pl->FetchStringID ("pccommandinput_clip_21");
+  id_pccommandinput_clip_3 = pl->FetchStringID ("pccommandinput_clip_31");
+  id_pccommandinput_clip_4 = pl->FetchStringID ("pccommandinput_clip_41");
 
-  id_pckeyinput_teleport1 = pl->FetchStringID ("pckeyinput_teleport1");
+  id_pccommandinput_teleport1 = pl->FetchStringID ("pccommandinput_teleport1");
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
@@ -119,83 +119,83 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
 {
   GetActorMove ();
   GetCamera ();
-  if (msg_id == id_pckeyinput_forward1)
+  if (msg_id == id_pccommandinput_forward1)
     pcactormove->Forward (true);
-  else if (msg_id == id_pckeyinput_forward0)
+  else if (msg_id == id_pccommandinput_forward0)
     pcactormove->Forward (false);
-  else if (msg_id == id_pckeyinput_backward1)
+  else if (msg_id == id_pccommandinput_backward1)
     pcactormove->Backward (true);
-  else if (msg_id == id_pckeyinput_backward0)
+  else if (msg_id == id_pccommandinput_backward0)
     pcactormove->Backward (false);
-  else if (msg_id == id_pckeyinput_rotateleft1)
+  else if (msg_id == id_pccommandinput_rotateleft1)
     pcactormove->RotateLeft (true);
-  else if (msg_id == id_pckeyinput_rotateleft0)
+  else if (msg_id == id_pccommandinput_rotateleft0)
     pcactormove->RotateLeft (false);
-  else if (msg_id == id_pckeyinput_rotateright1)
+  else if (msg_id == id_pccommandinput_rotateright1)
     pcactormove->RotateRight (true);
-  else if (msg_id == id_pckeyinput_rotateright0)
+  else if (msg_id == id_pccommandinput_rotateright0)
     pcactormove->RotateRight (false);
-  else if (msg_id == id_pckeyinput_strafeleft1)
+  else if (msg_id == id_pccommandinput_strafeleft1)
     pcactormove->StrafeLeft (true);
-  else if (msg_id == id_pckeyinput_strafeleft0)
+  else if (msg_id == id_pccommandinput_strafeleft0)
     pcactormove->StrafeLeft (false);
-  else if (msg_id == id_pckeyinput_straferight1)
+  else if (msg_id == id_pccommandinput_straferight1)
     pcactormove->StrafeRight (true);
-  else if (msg_id == id_pckeyinput_straferight0)
+  else if (msg_id == id_pccommandinput_straferight0)
     pcactormove->StrafeRight (false);
-  else if (msg_id == id_pckeyinput_jump1)
+  else if (msg_id == id_pccommandinput_jump1)
     pcactormove->Jump ();
-  else if (msg_id == id_pckeyinput_run1)
+  else if (msg_id == id_pccommandinput_run1)
     pcactormove->Run (true);
-  else if (msg_id == id_pckeyinput_lookup1)
+  else if (msg_id == id_pccommandinput_lookup1)
     pccamera->SetPitchVelocity (1.0f);
-  else if (msg_id == id_pckeyinput_lookup0)
+  else if (msg_id == id_pccommandinput_lookup0)
     pccamera->SetPitchVelocity (0.0f);
-  else if (msg_id == id_pckeyinput_lookdown1)
+  else if (msg_id == id_pccommandinput_lookdown1)
     pccamera->SetPitchVelocity (-1.0f);
-  else if (msg_id == id_pckeyinput_lookdown0)
+  else if (msg_id == id_pccommandinput_lookdown0)
     pccamera->SetPitchVelocity (0.0f);
-  else if (msg_id == id_pckeyinput_center1)
+  else if (msg_id == id_pccommandinput_center1)
     pccamera->CenterCamera ();
-  else if (msg_id == id_pckeyinput_run0)
+  else if (msg_id == id_pccommandinput_run0)
     pcactormove->Run (false);
-  else if (msg_id == id_pckeyinput_fire1)
+  else if (msg_id == id_pccommandinput_fire1)
     StartFiringWeapon ();
-  else if (msg_id == id_pckeyinput_fire0)
+  else if (msg_id == id_pccommandinput_fire0)
     StopFiringWeapon ();
-  else if (msg_id == id_pckeyinput_cammode1)
+  else if (msg_id == id_pccommandinput_cammode1)
   {
     pcactormove->ToggleCameraMode ();
     printf ("%s\n", pccamera->GetModeName ()); fflush (stdout);
   }
-  else if (msg_id == id_pckeyinput_clip_no)
+  else if (msg_id == id_pccommandinput_clip_no)
   {
     pccamera->DisableDistanceClipping ();
     printf ("Disabled distance clipping!\n"); fflush (stdout);
   }
-  else if (msg_id == id_pckeyinput_clip_1)
+  else if (msg_id == id_pccommandinput_clip_1)
   {
     pccamera->EnableFixedDistanceClipping (60.0);
     printf ("Fixed distance clipping at 60!\n"); fflush (stdout);
   }
-  else if (msg_id == id_pckeyinput_clip_2)
+  else if (msg_id == id_pccommandinput_clip_2)
   {
     pccamera->EnableFixedDistanceClipping (120.0);
     printf ("Fixed distance clipping at 120!\n"); fflush (stdout);
   }
-  else if (msg_id == id_pckeyinput_clip_3)
+  else if (msg_id == id_pccommandinput_clip_3)
   {
     pccamera->EnableAdaptiveDistanceClipping (30.0, 40.0, 30.0);
     printf ("Adaptive clipping: minfps=30 maxfps=40 mindist=30!\n");
     fflush (stdout);
   }
-  else if (msg_id == id_pckeyinput_clip_4)
+  else if (msg_id == id_pccommandinput_clip_4)
   {
     pccamera->EnableAdaptiveDistanceClipping (40.0, 50.0, 20.0);
     printf ("Adaptive clipping: minfps=40 maxfps=50 mindist=20!\n");
     fflush (stdout);
   }
-  else if (msg_id == id_pckeyinput_teleport1)
+  else if (msg_id == id_pccommandinput_teleport1)
     Teleport ();
   else
     return false;
