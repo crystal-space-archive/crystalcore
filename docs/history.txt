@@ -3,6 +3,9 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+11-Jul-2004
+	- Jorrit started working on a rewrite of how the entities
+	  are created from map files. This is currently not fully working.
 9-Jul-2004
 	- Jorrit changed the behaviours to get a string ID from the
 	  CEL physical layer now instead of a custom stringset.

@@ -41,6 +41,11 @@ ccBehaviourBase::~ccBehaviourBase ()
   SCF_DESTRUCT_IBASE ();
 }
 
+bool ccBehaviourBase::InitEntity (iKeyValuePair* /*kvp*/)
+{
+  return true;
+}
+
 bool ccBehaviourBase::SendMessage (const char* msg_id,
   	celData& ret, iCelParameterBlock* params, ...)
 {

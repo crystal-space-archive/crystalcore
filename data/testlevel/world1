@@ -20,6 +20,13 @@
         <key name="CrystalCore.Entity"
 		type="UglyBastard"
 		position="-10,0,-10" />
+	<!--
+	<key name="CrystalCore.Entity"
+		type="Spawn"
+		position"-7,0,-10" />
+		repeat="false"
+		spawners="c" />
+	-->
 	<portals name="to_room2">
             <portal>
                 <v x="-1" y="5" z="20" />

@@ -29,6 +29,7 @@
 
 class ccBehaviourLayer;
 struct iCelPlLayer;
+struct iKeyValuePair;
 
 /**
  * This is the base behaviour for all entities in Crystal Core.
@@ -61,6 +62,15 @@ public:
   virtual bool SendMessage (csStringID msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg);
 
+  /**
+   * Initialize our entity. This is called immediatelly after creating
+   * an entity from the map file. The input is the iKeyValuePair that
+   * is in the map file. Default implementation of this function does nothing.
+   * Subclasses are supposed to override for their specific functionality.
+   * Returns false on failure. Error is already reported then.
+   */
+  virtual bool InitEntity (iKeyValuePair* kvp);
+  
   SCF_DECLARE_IBASE;
 
   virtual const char* GetName () const { return "cc_base"; }
