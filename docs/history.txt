@@ -17,6 +17,18 @@
 	  files to crystalcore.cfg.
 	- Jorrit changed Crystal Core so that the names of the player and
 	  level config file are now in crystalcore.cfg.
+	- Jorrit added a new ccBehaviourCreature class for creatures.
+	  Doesn't do much at this moment.
+	- Jorrit added a system so that it is now possible to specify creatures
+	  from a map file. You should add this to a sector for every creature
+	  you want:
+	    <key name="CrystalCore.Creature" value="UglyBastard,-10,0,-10" />
+	  The first parameter is the name of the creature. This name will be
+	  mapped in the global config file so that you get a config file
+	  containing information about that creature type. The other three
+	  parameters are the start position for that creature.
+	- Jorrit added uglybastard_creature.cfg which is the file that
+	  describes our UglyBastard creature.
 11-May-2004
 	- Jorrit fixed Crystal Core so that the crystalcore.cfg is now used.
 	  Still uses ugly /this though!

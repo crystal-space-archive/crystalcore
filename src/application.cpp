@@ -23,13 +23,17 @@
 // CS Includes
 #include "iutil/vfs.h"
 #include "cstool/initapp.h"
+#include "cstool/keyval.h"
 #include "csutil/cmdhelp.h"
 #include "csutil/event.h"
 #include "csutil/cfgacc.h"
 #include "csutil/csstring.h"
+#include "csutil/scanstr.h"
 #include "iutil/event.h"
 #include "iutil/eventq.h"
 #include "iengine/engine.h"
+#include "iengine/sector.h"
+#include "iengine/region.h"
 #include "ivideo/fontserv.h"
 #include "ivideo/graph3d.h"
 #include "igraphic/imageio.h"
@@ -102,6 +106,23 @@ bool CrystalCore::StartLevel (const char* regionname, const char* configname)
     return ReportError ("Couldn't load region '%s' at vfs path '%s'!",
     	regionname, (const char*)vfspath);
 
+  // Now we traverse all newly loaded sectors so that we can
+  // create the requested creatures in them.
+  csRef<iEngine> engine = CS_QUERY_REGISTRY (object_reg, iEngine);
+  // Find our region (CreateRegion() will find the region if the region
+  // already exists).
+  iRegion* region = engine->CreateRegion (regionname);
+  int i;
+  iSectorList* sl = engine->GetSectors ();
+  for (i = 0 ; i < sl->GetCount () ; i++)
+  {
+    iSector* sector = sl->Get (i);
+    // Only create creatures if the sector is in the current region.
+    if (region->IsInRegion (sector->QueryObject ()))
+      if (!CreateCreatures (sector))
+        return false;
+  }
+
   return true;
 }
 
@@ -173,6 +194,85 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   return true;
 }
 
+bool CrystalCore::CreateCreature (const char* creaturename, iSector* sector,
+  	const csVector3& pos)
+{
+  // First we try to find the config file that belongs to this type of
+  // creature.
+  csString creatureconfig = "CrystalCore.Creature.";
+  creatureconfig += creaturename;
+  csString creatureconfigfile = app_cfg->GetStr (creatureconfig, "");
+  if (creatureconfigfile.IsEmpty ())
+    return ReportError ("Can't find config file for creature '%s'!",
+    	creaturename);
+
+  // Then we add our configuration file to the system.
+  // After doing this we can get the values from that file.
+  csConfigAccess config;
+  config.AddConfig (object_reg, creatureconfigfile);
+
+  // Now we construct the first part of our config name which is based
+  // on the playername.
+  csString cfgkey = "CrystalCore.Creature.";
+  cfgkey += creaturename;
+  cfgkey += ".";
+
+  // Create the creature entity.
+  csRef<iCelEntity> creature = pl->CreateEntity ("ent_creature", bl,
+  	config->GetStr (cfgkey+"Behaviour", "cc_creature"),
+	"pcmesh",		// This is the mesh for the creature.
+	"pclinearmovement",	// Movement system property class.
+  	0);
+  if (!creature) return false;
+
+  // Get the iPcMesh interface so we can load the right mesh
+  // for our creature.
+  csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (creature, iPcMesh);
+  pcmesh->SetMesh (
+	config->GetStr (cfgkey+"ModelName", "box"),
+	config->GetStr (cfgkey+"ModelFile", "/this/data/testlevel/box"));
+  pcmesh->MoveMesh (sector, pos);
+
+  // Get iPcLinearMovement so we can setup the movement system.
+  csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (creature,
+  	iPcLinearMovement);
+  pclinmove->InitCD (
+  	GetConfigVector (config, cfgkey+"Body", "0.5,0.8,0.5"),
+  	GetConfigVector (config, cfgkey+"Legs", "0.5,0.4,0.5"),
+  	GetConfigVector (config, cfgkey+"Offset", "0,0,0"));
+
+  return true;
+}
+
+bool CrystalCore::CreateCreatures (iSector* sector)
+{
+  // We use the iObject system here to find all the key/value pairs
+  // in this sector. That way we can find the creatures to create.
+  csRef<iObjectIterator> it = sector->QueryObject ()->GetIterator ();
+  while (it->HasNext ())
+  {
+    csRef<iKeyValuePair> kp = SCF_QUERY_INTERFACE (it->Next (), iKeyValuePair);
+    if (kp)
+    {
+      // We found a key/value pair. Check if it is the one we need.
+      // @@@ In future consider using a string hash for this.
+      if (!strcmp (kp->GetKey (), "CrystalCore.Creature"))
+      {
+        char creaturename[1024];	// @@@ Hardcoded!
+	csVector3 pos;
+	// csScanStr is a little bit more powerful then sscanf.
+	csScanStr (kp->GetValue (), "%s,%f,%f,%f", creaturename,
+		&pos.x, &pos.y, &pos.z);
+        if (!CreateCreature (creaturename, sector, pos))
+	  return ReportError ("Error creating creature '%s' in sector '%s'!",
+	  	creaturename, sector->QueryObject ()->GetName ());
+      }
+    }
+  }
+
+  return true;
+}
+
 void CrystalCore::ProcessFrame ()
 {
   // We let the CEL entity system do this so there is nothing here.
@@ -213,11 +313,8 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
   // options for the game.
   // @@@ /this is not good! Need to fix!
   if (!csInitializer::SetupConfigManager (object_reg, "/this/crystalcore.cfg", 
-    GetApplicationName ()))
-  {
-    ReportError ("Can't initialize configuration manager!");
-    return false;
-  }
+      GetApplicationName ()))
+    return ReportError ("Can't initialize configuration manager!");
 
   /*
    * Check if a CEL environment variable is present, and if yes,
@@ -251,10 +348,7 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
 	CS_REQUEST_PLUGIN ("crystalspace.sound.loader.multiplexer",
 		iSoundLoader),
 	CS_REQUEST_END))
-  {
-    ReportError ("Can't initialize plugins!");
-    return false;
-  }
+    return ReportError ("Can't initialize plugins!");
 
   // Now we need to setup an event handler for our application.
   // Crystal Space is fully event-driven. Everything (except for this

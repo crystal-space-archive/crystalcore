@@ -103,6 +103,14 @@ private:
    */
   virtual bool OnKeyboard (iEvent &event);
 
+  /**
+   * StartLevel() calls this function for a sector to find all
+   * creatures in that sector. This will create all creatures it
+   * can find in that sector (using key-value pairs with key name
+   * equal to 'CrystalCore.Creature'). Returns false on failure.
+   */
+  bool CreateCreatures (iSector* sector);
+
 public:
   /**
    * Construct our game. This will do nothing yet, just set the application 
@@ -146,6 +154,11 @@ public:
    * The error will be already reported.
    * The 'configname' is the name of the configuration file used to
    * setup this level.
+   * This function will also find all creatures in the world file and create
+   * entities for them. Creatures in the world file are are indicated as
+   * follows:
+   *   <key name="CrystalCore.Creature" value="<name>,<x>,<y>,<z>" />
+   * These are placed in a sector.
    */
   bool StartLevel (const char* regionname, const char* configname);
 
@@ -155,6 +168,12 @@ public:
    * setup this player.
    */
   bool CreatePlayer (const char* playername, const char* configname);
+
+  /**
+   * Create a creature entity (usually called from within StartLevel()).
+   */
+  bool CreateCreature (const char* creaturename, iSector* sector,
+  	const csVector3& pos);
 };
 
 #endif

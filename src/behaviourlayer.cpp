@@ -29,6 +29,7 @@
 #include "behaviourlayer.h"
 #include "behaviours/be_level.h"
 #include "behaviours/be_player.h"
+#include "behaviours/be_creature.h"
 
 SCF_IMPLEMENT_IBASE (ccBehaviourLayer)
   SCF_IMPLEMENTS_INTERFACE (iCelBlLayer)
@@ -55,6 +56,8 @@ iCelBehaviour* ccBehaviourLayer::CreateBehaviour (iCelEntity* entity,
     behave = new ccBehaviourLevel (this, entity);
   else if (!strcmp (name, "cc_player"))
     behave = new ccBehaviourPlayer (this, entity);
+  else if (!strcmp (name, "cc_creature"))
+    behave = new ccBehaviourCreature (this, entity);
 
   if (behave)
   {

@@ -70,7 +70,6 @@
         </material>
     </materials>
     <plugins>
-        <plugin name="celentity">cel.addons.celentity</plugin>
         <plugin name="thing">crystalspace.mesh.loader.thing</plugin>
         <plugin name="rainFact">crystalspace.mesh.loader.factory.rain</plugin>
         <plugin name="rain">crystalspace.mesh.loader.rain</plugin>
@@ -131,6 +130,7 @@
     </meshfact>
 
     <sector name="room">
+        <key name="CrystalCore.Creature" value="UglyBastard,-10,0,-10" />
         <meshobj name="walls">
             <zfill />
             <plugin>thing</plugin>

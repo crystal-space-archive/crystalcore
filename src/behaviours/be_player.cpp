@@ -245,6 +245,10 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
     }
     pccamera->SetMode (mode);
   }
-  return false;
+  else
+  {
+    return false;
+  }
+  return true;
 }
 
