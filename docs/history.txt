@@ -3,6 +3,9 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+6-Jul-2004
+	- Eric Sunshine fixed bug in CrystalCore::OnInitialize() where it asked
+	  SCF to scan CEL plugin directory multiple times.
 22-Jun-2004
 	- Eric Sunshine augmented configure.ac so that it invokes AC_DEFINE()
 	  for CEL_PLUGIN_DIR.  This provides C++ code with the path to the CEL

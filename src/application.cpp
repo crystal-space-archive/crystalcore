@@ -29,6 +29,7 @@
 #include "csutil/cfgacc.h"
 #include "csutil/csstring.h"
 #include "csutil/scanstr.h"
+#include "csutil/syspath.h"
 #include "iutil/event.h"
 #include "iutil/eventq.h"
 #include "iengine/engine.h"
@@ -384,18 +385,20 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
     return ReportError ("Can't initialize configuration manager!");
 
   // Instruct SCF to also scan for CEL plugins.
+  csPluginPaths cel_paths;
   csString cel_path = getenv("CEL");
   if (!cel_path.IsEmpty())
   {
-    iSCF::SCF->ScanPluginsPath(cel_path, false, "cel");
+    cel_paths.AddOnce(cel_path, false, "cel");
     cel_path << PATH_SEPARATOR << "lib";
-    iSCF::SCF->ScanPluginsPath(cel_path, false, "cel");
+    cel_paths.AddOnce(cel_path, false, "cel");
     cel_path << PATH_SEPARATOR << "cel";
-    iSCF::SCF->ScanPluginsPath(cel_path, false, "cel");
+    cel_paths.AddOnce(cel_path, false, "cel");
   }
 #ifdef CEL_PLUGIN_DIR
-  iSCF::SCF->ScanPluginsPath(CEL_PLUGIN_DIR, false, "cel");
+  cel_paths.AddOnce(CEL_PLUGIN_DIR, false, "cel");
 #endif
+  scfInitialize(&cel_paths);
 
   // RequestPlugins() will load all plugins we specify. In addition
   // it will also check if there are plugins that need to be loaded
