@@ -236,14 +236,35 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   {
     csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
     iPcCamera::CameraMode mode = pccamera->GetMode ();
+    const char* mode_str;
     switch (mode)
     {
-      case iPcCamera::freelook: mode = iPcCamera::follow; break;
-      case iPcCamera::follow: mode = iPcCamera::rotational; break;
-      case iPcCamera::rotational: mode = iPcCamera::firstperson; break;
-      case iPcCamera::firstperson: mode = iPcCamera::freelook; break;
+      case iPcCamera::freelook:
+        mode = iPcCamera::firstperson;
+	mode_str = "firstperson";
+	break;
+      case iPcCamera::firstperson:
+        mode = iPcCamera::thirdperson;
+	mode_str = "thirdperson";
+	break;
+      case iPcCamera::thirdperson:
+        mode = iPcCamera::m64_thirdperson;
+	mode_str = "m64_thirdperson";
+	break;
+      case iPcCamera::m64_thirdperson:
+        mode = iPcCamera::lara_thirdperson;
+	mode_str = "lara_thirdperson";
+	break;
+      case iPcCamera::lara_thirdperson:
+        mode = iPcCamera::freelook;
+	mode_str = "freelook";
+	break;
+      default:
+        mode_str = "unknown";
+        break;
     }
     pccamera->SetMode (mode);
+    printf ("%s\n", mode_str); fflush (stdout);
   }
   else
   {

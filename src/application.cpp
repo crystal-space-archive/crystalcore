@@ -155,10 +155,10 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   // by now.
   csRef<iPcRegion> pcregion = CEL_QUERY_PROPCLASS_ENT (level, iPcRegion);
   pccamera->SetRegion (pcregion);
-  pccamera->SetMode (iPcCamera::follow);
-  pccamera->SetFollowPos (
-  	GetConfigVector (config, cfgkey+"FollowPos", "0,1.4,4"),
-	GetConfigVector (config, cfgkey+"LookAt", "0,0,0"));
+  pccamera->SetMode (iPcCamera::thirdperson);
+  //pccamera->SetFollowPos (
+  	//GetConfigVector (config, cfgkey+"FollowPos", "0,1.4,4"),
+	//GetConfigVector (config, cfgkey+"LookAt", "0,0,0"));
 
   // Get the iPcMesh interface so we can load the right mesh
   // for our player.
