@@ -5,6 +5,9 @@
  * All other files should include this one.
  */
 
+#ifndef __crystalcore_h
+#define __crystalcore_h
+
 /* We expect to use Crystal Space everywhere. */
 #include <cssysdef.h>
 
@@ -16,3 +19,5 @@
 #endif
 
 /* Insert additional project-specific declarations here. */
+
+#endif // __crystalcore_h
