@@ -26,6 +26,7 @@
 
 class ccBehaviourLayer;
 struct iPcLinearMovement;
+struct iSpriteCal3DState;
 
 /**
  * This is the main behaviour for a player.
@@ -54,8 +55,11 @@ private:
   csStringID id_pckeyinput_cammode1;
 
   csRef<iPcLinearMovement> pclinmove;
-
   iPcLinearMovement* GetLinMove ();
+
+  bool sprcal3d_checked;
+  csRef<iSpriteCal3DState> sprcal3d;
+  iSpriteCal3DState* GetSprCal3d ();
 
   // State we keep for movement.
   bool forward;

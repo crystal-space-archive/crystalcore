@@ -22,12 +22,16 @@
 
 // CS Includes
 #include "csgeom/vector3.h"
+#include "iengine/mesh.h"
+#include "imesh/object.h"
+#include "imesh/spritecal3d.h"
 
 // CEL Includes
 #include "physicallayer/propclas.h"
 #include "physicallayer/entity.h"
 #include "propclass/linmove.h"
 #include "propclass/camera.h"
+#include "propclass/mesh.h"
 
 // CC Includes
 #include "be_player.h"
@@ -62,10 +66,25 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   rotateleft = false;
   autorun = false;
   running = false;
+
+  sprcal3d_checked = false;
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
 {
+}
+
+iSpriteCal3DState* ccBehaviourPlayer::GetSprCal3d ()
+{
+  if (!sprcal3d_checked)
+  {
+    sprcal3d_checked = true;
+    csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (entity, iPcMesh);
+    sprcal3d = SCF_QUERY_INTERFACE (pcmesh->GetMesh ()->GetMeshObject (),
+    	iSpriteCal3DState);
+  printf ("sprcal3d=%p\n", (iSpriteCal3DState*)sprcal3d); fflush (stdout);
+  }
+  return sprcal3d;
 }
 
 iPcLinearMovement* ccBehaviourPlayer::GetLinMove ()
@@ -81,6 +100,7 @@ iPcLinearMovement* ccBehaviourPlayer::GetLinMove ()
 void ccBehaviourPlayer::HandleMovement (bool jump)
 {
   GetLinMove ();
+  GetSprCal3d ();
 
   float movementspeed;
   if (running)
@@ -137,6 +157,7 @@ void ccBehaviourPlayer::HandleMovement (bool jump)
     velocity.z = 0;
   }
   pclinmove->SetVelocity (velocity);
+  if (sprcal3d) sprcal3d->SetVelocity (velocity.z);
 
   if (rotateright)
     pclinmove->SetRotation (csVector3 (0, -1.75, 0));
@@ -149,6 +170,7 @@ void ccBehaviourPlayer::HandleMovement (bool jump)
   {
     velocity.y = 6.31f;
     pclinmove->SetVelocity (velocity);
+    if (sprcal3d) sprcal3d->SetVelocity (velocity.z);
   }
 }
 

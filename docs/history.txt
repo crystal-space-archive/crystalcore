@@ -1,4 +1,8 @@
 
+14-May-2004
+	- Jorrit changed the ccBehaviourPlayer class so that it will now
+	  control the velocity of the sprcal3d animation if the model is
+	  using sprcal3d.
 13-May-2004
 	- Jorrit fixed Crystal Core for the latest CEL changes with the
 	  new camera.
