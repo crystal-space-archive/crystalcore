@@ -3,6 +3,9 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+8-Sep-2004
+	- Jorrit added new 'x' key to center camera and also 'pgdn'/'pgup'
+	  to change the pitch of the camera.
 3-Sep-2004
 	- Eric Sunshine upgraded CEL to completely new (from scratch) msvcgen
 	  facility based upon Template Toolkit.

@@ -26,6 +26,7 @@
 
 class ccBehaviourLayer;
 struct iPcActorMove;
+struct iPcCamera;
 
 /**
  * This is the main behaviour for a player.
@@ -49,6 +50,11 @@ private:
   csStringID id_pckeyinput_straferight0;
   csStringID id_pckeyinput_jump1;
   csStringID id_pckeyinput_jump0;
+  csStringID id_pckeyinput_center1;
+  csStringID id_pckeyinput_lookup1;
+  csStringID id_pckeyinput_lookup0;
+  csStringID id_pckeyinput_lookdown1;
+  csStringID id_pckeyinput_lookdown0;
   csStringID id_pckeyinput_run1;
   csStringID id_pckeyinput_run0;
   csStringID id_pckeyinput_cammode1;
@@ -63,6 +69,9 @@ private:
 
   csRef<iPcActorMove> pcactormove;
   iPcActorMove* GetActorMove ();
+
+  csRef<iPcCamera> pccamera;
+  iPcCamera* GetCamera ();
 
 public:
   // Constructor.

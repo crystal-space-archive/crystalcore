@@ -59,6 +59,11 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   id_pckeyinput_straferight0 = pl->FetchStringID ("pckeyinput_straferight0");
   id_pckeyinput_jump1 = pl->FetchStringID ("pckeyinput_jump1");
   id_pckeyinput_jump0 = pl->FetchStringID ("pckeyinput_jump0");
+  id_pckeyinput_lookup1 = pl->FetchStringID ("pckeyinput_lookup1");
+  id_pckeyinput_lookup0 = pl->FetchStringID ("pckeyinput_lookup0");
+  id_pckeyinput_lookdown1 = pl->FetchStringID ("pckeyinput_lookdown1");
+  id_pckeyinput_lookdown0 = pl->FetchStringID ("pckeyinput_lookdown0");
+  id_pckeyinput_center1 = pl->FetchStringID ("pckeyinput_center1");
   id_pckeyinput_run1 = pl->FetchStringID ("pckeyinput_run1");
   id_pckeyinput_run0 = pl->FetchStringID ("pckeyinput_run0");
   id_pckeyinput_cammode1 = pl->FetchStringID ("pckeyinput_cammode1");
@@ -86,10 +91,21 @@ iPcActorMove* ccBehaviourPlayer::GetActorMove ()
   return pcactormove;
 }
 
+iPcCamera* ccBehaviourPlayer::GetCamera ()
+{
+  if (!pccamera)
+  {
+    pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
+    CS_ASSERT (pccamera != 0);
+  }
+  return pccamera;
+}
+
 bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg)
 {
   GetActorMove ();
+  GetCamera ();
   if (msg_id == id_pckeyinput_forward1)
     pcactormove->Forward (true);
   else if (msg_id == id_pckeyinput_forward0)
@@ -118,42 +134,46 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
     pcactormove->Jump ();
   else if (msg_id == id_pckeyinput_run1)
     pcactormove->Run (true);
+  else if (msg_id == id_pckeyinput_lookup1)
+    pccamera->SetPitchVelocity (1.0f);
+  else if (msg_id == id_pckeyinput_lookup0)
+    pccamera->SetPitchVelocity (0.0f);
+  else if (msg_id == id_pckeyinput_lookdown1)
+    pccamera->SetPitchVelocity (-1.0f);
+  else if (msg_id == id_pckeyinput_lookdown0)
+    pccamera->SetPitchVelocity (0.0f);
+  else if (msg_id == id_pckeyinput_center1)
+    pccamera->CenterCamera ();
   else if (msg_id == id_pckeyinput_run0)
     pcactormove->Run (false);
   else if (msg_id == id_pckeyinput_cammode1)
   {
     pcactormove->ToggleCameraMode ();
-    csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
     printf ("%s\n", pccamera->GetModeName ()); fflush (stdout);
   }
   else if (msg_id == id_pckeyinput_clip_no)
   {
-    csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
     pccamera->DisableDistanceClipping ();
     printf ("Disabled distance clipping!\n"); fflush (stdout);
   }
   else if (msg_id == id_pckeyinput_clip_1)
   {
-    csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
     pccamera->EnableFixedDistanceClipping (60.0);
     printf ("Fixed distance clipping at 60!\n"); fflush (stdout);
   }
   else if (msg_id == id_pckeyinput_clip_2)
   {
-    csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
     pccamera->EnableFixedDistanceClipping (120.0);
     printf ("Fixed distance clipping at 120!\n"); fflush (stdout);
   }
   else if (msg_id == id_pckeyinput_clip_3)
   {
-    csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
     pccamera->EnableAdaptiveDistanceClipping (30.0, 40.0, 30.0);
     printf ("Adaptive clipping: minfps=30 maxfps=40 mindist=30!\n");
     fflush (stdout);
   }
   else if (msg_id == id_pckeyinput_clip_4)
   {
-    csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
     pccamera->EnableAdaptiveDistanceClipping (40.0, 50.0, 20.0);
     printf ("Adaptive clipping: minfps=40 maxfps=50 mindist=20!\n");
     fflush (stdout);

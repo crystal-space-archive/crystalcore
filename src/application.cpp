@@ -252,6 +252,9 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.run", "shift"), "run");
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.cammode", "m"), "cammode");
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.jump", "space"), "jump");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.center", "x"), "center");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.lookup", "pgup"), "lookup");
+  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.lookdown", "pgdn"), "lookdown");
 
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_no", "f1"), "clip_no");
   pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_1", "f2"), "clip_1");
