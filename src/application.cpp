@@ -289,7 +289,8 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   pcmesh->SetMesh (
 	config->GetStr (cfgkey+"ModelName", "box"),
 	config->GetStr (cfgkey+"ModelFile", "/this/data/testlevel/box"));
-  pczonemgr->PointMesh (pcmesh, level_start_region, level_start_name);
+  if (pczonemgr->PointMesh (pcmesh, level_start_region, level_start_name))
+    return ReportError ("Can't find region or start position in region!");
 
   // Get iPcLinearMovement so we can setup the movement system.
   csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (player,

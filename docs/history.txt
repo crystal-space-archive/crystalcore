@@ -12,6 +12,8 @@ The history order is reversed so that new features are at the top.
 	- Jorrit changed the cc_level behaviour so it prints a message
 	  upon receival of the new startloading/stoploading/errorloading
 	  messages from CEL.
+	- Jorrit added error checking when setting the mesh location to
+	  the region start in case that start cannot be found.
 8-Jul-2004
 	- Jorrit implemented a completely new system to load levels based
 	  on the new pczonemanager property class in CEL. Basically with
