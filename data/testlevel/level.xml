@@ -1,4 +1,32 @@
 <level name="test" description="Crystal Core Test Level">
+    <region name="part1">
+    	<map name="world1" file="world1" />
+    </region>
+    <region name="part2">
+    	<map name="world2" file="world2" />
+    </region>
+    <region name="part3">
+    	<map name="world3" file="world3" />
+    </region>
+    <region name="part4">
+    	<map name="world4" file="world4" />
+    </region>
+    <zone name="zone1">
+    	<region>part1</region>
+    	<region>part2</region>
+    </zone>
+    <zone name="zone2">
+    	<region>part2</region>
+    	<region>part3</region>
+    </zone>
+    <zone name="zone3">
+    	<region>part3</region>
+    	<region>part4</region>
+    </zone>
+    <start>
+    	<region>part1</region>
+    </start>
+<!--
     <region name="base">
     	<map name="testworld" file="world" />
     </region>
@@ -8,5 +36,6 @@
     <start>
     	<region>base</region>
     </start>
+-->
 </level>
 
