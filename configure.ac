@@ -75,7 +75,7 @@ AS_IF([test $with_cs != no],
 ])], [cstool csgfx csgeom csutil])])
 
 AC_ARG_WITH([cel], [AC_HELP_STRING([--without-cel],
-  [do not look for an installed Crystal EntityLayer SDK; this option is useful
+  [do not look for an installed Crystal Entity Layer SDK; this option is useful
   only if you need to perform routine maintenance tasks, such as generating
   project files or converting documentation, without having the CEL SDK
   installed])])

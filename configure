@@ -835,7 +835,7 @@ Optional Packages:
                           or converting documentation, without having the
                           Crystal Space SDK installed
   --with-cs-prefix=PFX    Prefix where Crystal Space is installed (optional)
-  --without-cel           do not look for an installed Crystal EntityLayer
+  --without-cel           do not look for an installed Crystal Entity Layer
                           SDK; this option is useful only if you need to
                           perform routine maintenance tasks, such as
                           generating project files or converting
