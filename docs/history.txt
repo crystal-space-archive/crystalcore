@@ -2,6 +2,9 @@
 13-May-2004
 	- Jorrit fixed Crystal Core for the latest CEL changes with the
 	  new camera.
+	- Jorrit did some more camera enhancements now that CEL has better
+	  support. There are now a lot more configuration parameters
+	  in male_player.cfg.
 12-May-2004
 	- Jorrit changed movement so that it now fully works. You can move
 	  around (arrow keys), jump (space), strafe (a and d), run (shift),

@@ -155,10 +155,58 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   // by now.
   csRef<iPcRegion> pcregion = CEL_QUERY_PROPCLASS_ENT (level, iPcRegion);
   pccamera->SetRegion (pcregion);
+
+  pccamera->SetMode (iPcCamera::firstperson);
+  pccamera->SetSpringParameters (
+  	config->GetFloat (cfgkey+"firstperson.SpringCoef", 10.0f),
+  	config->GetFloat (cfgkey+"firstperson.DampeningCoef", 0.1f),
+  	config->GetFloat (cfgkey+"firstperson.SpringLength", 0.01f));
+
   pccamera->SetMode (iPcCamera::thirdperson);
-  //pccamera->SetFollowPos (
-  	//GetConfigVector (config, cfgkey+"FollowPos", "0,1.4,4"),
-	//GetConfigVector (config, cfgkey+"LookAt", "0,0,0"));
+  pccamera->SetSpringParameters (
+  	config->GetFloat (cfgkey+"thirdperson.SpringCoef", 3.5f),
+  	config->GetFloat (cfgkey+"thirdperson.DampeningCoef", 0.25f),
+  	config->GetFloat (cfgkey+"thirdperson.SpringLength", 0.01f));
+
+  pccamera->SetMode (iPcCamera::m64_thirdperson);
+  pccamera->SetSpringParameters (
+  	config->GetFloat (cfgkey+"m64_thirdperson.SpringCoef", 3.5f),
+  	config->GetFloat (cfgkey+"m64_thirdperson.DampeningCoef", 0.25f),
+  	config->GetFloat (cfgkey+"m64_thirdperson.SpringLength", 0.01f));
+  pccamera->SetMinMaxCameraDistance (
+  	config->GetFloat (cfgkey+"m64_thirdperson.MinDistance", 2.0f),
+  	config->GetFloat (cfgkey+"m64_thirdperson.MaxDistance", 6.0f));
+  pccamera->SetTurnSpeed (
+  	config->GetFloat (cfgkey+"m64_thirdperson.TurnSpeed", 1.0f));
+
+  pccamera->SetMode (iPcCamera::lara_thirdperson);
+  pccamera->SetSpringParameters (
+  	config->GetFloat (cfgkey+"lara_thirdperson.SpringCoef", 3.5f),
+  	config->GetFloat (cfgkey+"lara_thirdperson.DampeningCoef", 0.25f),
+  	config->GetFloat (cfgkey+"lara_thirdperson.SpringLength", 0.01f));
+  pccamera->SetMinMaxCameraDistance (
+  	config->GetFloat (cfgkey+"lara_thirdperson.MinDistance", 2.0f),
+  	config->GetFloat (cfgkey+"lara_thirdperson.MaxDistance", 6.0f));
+  pccamera->SetTurnSpeed (
+  	config->GetFloat (cfgkey+"lara_thirdperson.TurnSpeed", 1.0f));
+  pccamera->SetSwingCoef (
+  	config->GetFloat (cfgkey+"lara_thirdperson.SwingCoef", 0.7f));
+
+  pccamera->SetMode (iPcCamera::freelook);
+  pccamera->SetSpringParameters (
+  	config->GetFloat (cfgkey+"freelook.SpringCoef", 3.5f),
+  	config->GetFloat (cfgkey+"freelook.DampeningCoef", 0.25f),
+  	config->GetFloat (cfgkey+"freelook.SpringLength", 0.01f));
+  pccamera->SetMinMaxCameraDistance (
+  	config->GetFloat (cfgkey+"freelook.MinDistance", 2.0f),
+  	config->GetFloat (cfgkey+"freelook.MaxDistance", 16.0f));
+
+  pccamera->SetFirstPersonOffset (
+  	GetConfigVector (config, cfgkey+"FirstPersonOffset", "0,1,0"));
+  pccamera->SetThirdPersonOffset (
+  	GetConfigVector (config, cfgkey+"ThirdPersonOffset", "0,1,3"));
+
+  pccamera->SetModeName (config->GetStr (cfgkey+"CameraMode", "thirdperson"));
 
   // Get the iPcMesh interface so we can load the right mesh
   // for our player.
