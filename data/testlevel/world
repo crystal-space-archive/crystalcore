@@ -130,7 +130,9 @@
     </meshfact>
 
     <sector name="room">
-        <key name="CrystalCore.Creature" value="UglyBastard,-10,0,-10" />
+        <key name="CrystalCore.Creature"
+		type="UglyBastard"
+		position="-10,0,-10" />
         <meshobj name="walls">
             <zfill />
             <plugin>thing</plugin>

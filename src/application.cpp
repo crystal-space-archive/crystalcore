@@ -315,11 +315,10 @@ bool CrystalCore::CreateCreatures (iSector* sector)
       // @@@ In future consider using a string hash for this.
       if (!strcmp (kp->GetKey (), "CrystalCore.Creature"))
       {
-        char creaturename[1024];	// @@@ Hardcoded!
+	const char* creaturename = kp->GetValue ("type");
 	csVector3 pos;
 	// csScanStr is a little bit more powerful then sscanf.
-	csScanStr (kp->GetValue (), "%s,%f,%f,%f", creaturename,
-		&pos.x, &pos.y, &pos.z);
+	csScanStr (kp->GetValue ("position"), "%f,%f,%f", &pos.x, &pos.y, &pos.z);
         if (!CreateCreature (creaturename, sector, pos))
 	  return ReportError ("Error creating creature '%s' in sector '%s'!",
 	  	creaturename, sector->QueryObject ()->GetName ());

@@ -3,6 +3,9 @@ http://crystal.sourceforge.net/
 
 The history order is reversed so that new features are at the top.
 
+16-May-2004
+	- Jorrit reports: Crystal Space has a new way to attach multiple
+	  values to a <key> node. This is now used to add creatures.
 15-May-2004
 	- Eric Sunshine fixed aesthetic problem with reported result of "build
 	  mode" check in configure.ac.
