@@ -3,14 +3,18 @@ region in memory, CC will scan all sectors and find all key value pairs
 with the name 'CrystalCore.Entity'. Here is an example of such a key
 value pair in XML:
 
-  <key name="CrystalCore.Entity" type="UglyBastard" position="-10,0,-10" />
+  <key name="CrystalCore.Entity" type="RockAlien" position="-10,0,-10" />
+
+It is possible to include these keys directly in the world file but it
+is often more conveniant to put them in a seperate world file and use
+the zone manager (level.xml) to load the entities as an additional map.
 
 CC will ignore all attributes of this key value pair except for 'name'
 and 'type'. In the example above the type is 'UglyBastard'. CC will match
 this type with a table that is defined in crystalcore.cfg. For 'UglyBastard'
 that entry looks as follows:
 
-  CrystalCore.Entity.UglyBastard = /this/data/entities/uglybastard_creature.xml
+  CrystalCore.Entity.RockAlien = /cc/entities/rockalien_ent.xml
 
 This points to an XML file that describes the main structure of the entity.
 It is of a form similar to this:
