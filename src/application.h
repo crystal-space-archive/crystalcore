@@ -14,7 +14,7 @@
     GNU General Public License for more details.
 
     You should have received a copy of the GNU General Public License
-    along with Foobar; if not, write to the Free Software
+    along with Crystal Core; if not, write to the Free Software
     Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 
@@ -23,6 +23,8 @@
 
 // CS Includes
 #include "csutil/ref.h"
+#include "csutil/csbaseeventh.h"
+#include "cstool/csapplicationframework.h"
 
 struct iObjectRegistry;
 struct iEvent;
@@ -36,15 +38,10 @@ struct iCelEntity;
  * This is the main class of the Crystal Core project. It contains the
  * basic initialization code and the main event handler.
  */
-class CrystalCore
+class CrystalCore : public csApplicationFramework,
+		    public csBaseEventHandler
 {
 private:
-  /**
-   * A pointer to the global object registry. This is very important to
-   * get various modules and plugins from Crystal Space.
-   */
-  iObjectRegistry* object_reg;
-
   /**
    * A pointer to the 3D renderer plugin.
    */
@@ -71,67 +68,52 @@ private:
   csRef<iCelEntity> level;
 
   /**
-   * Our event handler. This is a static function because we need to register
-   * a function pointer to the event handler. This function will do nothing
-   * more but call the real event handler in this class.
-   */
-  static bool CrystalCoreEventHandler (iEvent& ev);
-
-  /**
-   * This is the real event handler which is called by the static
-   * CrystalCoreEventHandler() function.
-   */
-  bool HandleEvent (iEvent& ev);
-
-  /**
    * Setup everything that needs to be rendered on screen. This routine
    * is called from the event handler in response to a cscmdProcess
    * broadcast message.
    */
-  void SetupFrame ();
+  virtual void ProcessFrame ();
 
   /**
    * Finally render the screen. This routine is called from the event
    * handler in response to a cscmdFinalProcess broadcast message.
    */
-  void FinishFrame ();
+  virtual void FinishFrame ();
 
+  /**
+   * Handle keyboard events - ie key presses and releases.
+   * This routine is called from the event handler in response to a 
+   * csevKeyboard event.
+   */
+  virtual bool OnKeyboard (iEvent &event);
 public:
   /**
-   * Construct our game. This will do nothing yet, just store the object
-   * registry.
+   * Construct our game. This will do nothing yet, just set the application 
+   * ID.
    */
-  CrystalCore (iObjectRegistry* object_reg);
+  CrystalCore ();
   /**
-   * Final destruction.
+   * Final cleanup.
    */
-  ~CrystalCore ();
+  virtual void OnExit ();
 
   /**
-   * Report an error.
-   * This is a conveniance function specific to Crystal Core for reporting
-   * errors. You can use printf style errors here.
-   * This function always returns false. So you can do:
-   *    return ReportError (...);
-   */
-  bool ReportError (const char* msg, ...);
-
-  /**
-   * Main initialization routine. This routine will set up everything that
-   * is needed for Crystal Space and CEL (like load all needed plugins,
-   * setup the event handler, ...).
+   * Main initialization routine. This routine will set up some basic stuff
+   * (like load all needed plugins, setup the event handler, ...).
    * In case of failure this routine will return false. You can assume
    * that the error message has been reported to the user.
    */
-  bool Initialize ();
+  virtual bool OnInitialize (int argc, char* argv[]);
 
   /**
-   * This routine fires up the main event loop. This is where everything
-   * starts. This loop will basically start firing events which actually
-   * causes Crystal Space to function. Only when the program exits this function
-   * will return.
+   * Run the application.
+   * First, there are some more initialization (everything that is needed 
+   * by CrystalCore to use Crystal Space and CEL), Then this routine fires up 
+   * the main event loop. This is where everything starts. This loop will 
+   * basically start firing events which actually causes Crystal Space to 
+   * function. Only when the program exits this function will return.
    */
-  void Start ();
+  virtual bool Application ();
 
   /**
    * Start a level on the given vfs path. This function will load the

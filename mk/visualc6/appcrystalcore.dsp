@@ -99,6 +99,18 @@ PostBuild_Cmds=echo Moving output to CS root.	copy "$(TargetPath)"  ..\..	echo M
 
 SOURCE=..\..\src\application.h
 # End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviourlayer.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_base.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_level.h
+# End Source File
 
 # End Group
 # Begin Group "Resource Files"
@@ -116,6 +128,18 @@ SOURCE=..\..\mk\visualc6\appcrystalcore.rc
 # Begin Source File
 
 SOURCE=..\..\src\application.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviourlayer.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_base.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\behaviours\be_level.cpp
 # End Source File
 # Begin Source File
 

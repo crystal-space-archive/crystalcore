@@ -14,7 +14,7 @@
     GNU General Public License for more details.
 
     You should have received a copy of the GNU General Public License
-    along with Foobar; if not, write to the Free Software
+    along with Crystal Core; if not, write to the Free Software
     Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 
@@ -48,29 +48,10 @@
 #include "application.h"
 #include "behaviourlayer.h"
 
-CrystalCore* cc = 0;
-
-CrystalCore::CrystalCore (iObjectRegistry* object_reg)
+CrystalCore::CrystalCore () : csApplicationFramework()
 {
-  CrystalCore::object_reg = object_reg;
-  cc = this;
+  SetApplicationName ("crystalcore");
 }
-
-CrystalCore::~CrystalCore ()
-{
-  cc = 0;
-}
-
-bool CrystalCore::ReportError (const char* msg, ...)
-{
-  va_list arg;
-  va_start (arg, msg);
-  csReportV (object_reg, CS_REPORTER_SEVERITY_ERROR,
-  	"crystalcore", msg, arg);
-  va_end (arg);
-  return false;
-}
-
 
 bool CrystalCore::StartLevel (const char* regionname, const char* vfspath)
 {
@@ -97,7 +78,7 @@ bool CrystalCore::StartLevel (const char* regionname, const char* vfspath)
   return true;
 }
 
-void CrystalCore::SetupFrame ()
+void CrystalCore::ProcessFrame ()
 {
   // We let the CEL entity system do this so there is nothing here.
 }
@@ -109,62 +90,49 @@ void CrystalCore::FinishFrame ()
   g3d->Print (0);
 }
 
-bool CrystalCore::HandleEvent (iEvent& ev)
+bool CrystalCore::OnKeyboard (iEvent &ev)
 {
-  switch (ev.Type)
+  // We got a keyboard event.
+  if (csKeyEventHelper::GetEventType (&ev) == csKeyEventTypeDown)
   {
-    case csevBroadcast:
-      // We got a broadcast message.
-      switch (ev.Command.Code)
-      {
-        case cscmdProcess:
-	  // When this message is called we start a new frame.
-	  SetupFrame ();
-	  return true;
-        case cscmdFinalProcess:
-	  // When this message is called we render the frame.
-	  FinishFrame ();
-	  return true;
-      }
-      break;
-    case csevKeyboard:
-      // We got a keyboard event.
-      if (csKeyEventHelper::GetEventType (&ev) == csKeyEventTypeDown)
-      {
-        // The user pressed a key (as opposed to releasing it).
-	utf32_char code = csKeyEventHelper::GetCookedCode (&ev);
-	if (code == CSKEY_ESC)
-	{
-	  // The user pressed escape. For now we will simply exit the
-	  // application. The proper way to quit a Crystal Space application
-	  // is by broadcasting a cscmdQuit event. That will cause the
-	  // main runloop to stop. To do that we get the event queue from
-	  // the object registry and then post the event.
-	  csRef<iEventQueue> q = CS_QUERY_REGISTRY (object_reg, iEventQueue);
-	  q->GetEventOutlet ()->Broadcast (cscmdQuit);
-	  return true;
-	}
-      }
-      break;
+    // The user pressed a key (as opposed to releasing it).
+    utf32_char code = csKeyEventHelper::GetCookedCode (&ev);
+    if (code == CSKEY_ESC)
+    {
+      // The user pressed escape. For now we will simply exit the
+      // application. The proper way to quit a Crystal Space application
+      // is by broadcasting a cscmdQuit event. That will cause the
+      // main runloop to stop. To do that we get the event queue from
+      // the object registry and then post the event.
+      csRef<iEventQueue> q = CS_QUERY_REGISTRY (object_reg, iEventQueue);
+      q->GetEventOutlet ()->Broadcast (cscmdQuit);
+    }
   }
-
   return false;
 }
 
-bool CrystalCore::CrystalCoreEventHandler (iEvent& ev)
-{
-  if (!cc) return false;
-  return cc->HandleEvent (ev);
-}
-
-bool CrystalCore::Initialize ()
+bool CrystalCore::OnInitialize (int argc, char* argv[])
 {
   // Setup config manager sets up an application specific configuration
   // file. In that config file we can add various tweaks and other
   // options for the game.
   //@@@@@if (!csInitializer::SetupConfigManager (object_reg, "/this/crystalcore.cfg"))
-  if (!csInitializer::SetupConfigManager (object_reg, 0))
-    return ReportError ("Can't initialize configuration manager!");
+  if (!csInitializer::SetupConfigManager (object_reg, 0, 
+    GetApplicationName ()))
+  {
+    ReportError ("Can't initialize configuration manager!");
+    return false;
+  }
+
+  /*
+   * Check if a CEL environment variable is present, and if yes,
+   * add it as a plugin path.
+   */
+  const char* celPath = getenv ("CEL");
+  if (celPath != 0)
+  {
+    iSCF::SCF->ScanPluginsPath (celPath, false, "cel");
+  }
 
   // RequestPlugins() will load all plugins we specify. In addition
   // it will also check if there are plugins that need to be loaded
@@ -188,25 +156,30 @@ bool CrystalCore::Initialize ()
 	CS_REQUEST_PLUGIN ("crystalspace.sound.loader.multiplexer",
 		iSoundLoader),
 	CS_REQUEST_END))
-    return ReportError ("Can't initialize plugins!");
+  {
+    ReportError ("Can't initialize plugins!");
+    return false;
+  }
 
   // Now we need to setup an event handler for our application.
   // Crystal Space is fully event-driven. Everything (except for this
   // initialization) happens in an event.
-  if (!csInitializer::SetupEventHandler (object_reg, CrystalCoreEventHandler))
+  if (!RegisterQueue (object_reg))
     return ReportError ("Can't setup event handler!");
 
-  // Check for commandline help. The only thing this does is give the user
-  // the opportunity to add -help to the commandline.
-  if (csCommandLineHelper::CheckHelp (object_reg))
-  {
-    csCommandLineHelper::Help (object_reg);
-    return false;
-  }
+  return true;
+}
 
+void CrystalCore::OnExit ()
+{
+}
+
+//void CrystalCore::Start ()
+bool CrystalCore::Application ()
+{
   // Open the main system. This will open all the previously loaded plug-ins.
   // i.e. all windows will be opened.
-  if (!csInitializer::OpenApplication (object_reg))
+  if (!OpenApplication (object_reg))
     return ReportError ("Error opening system!");
 
   // Now get the pointer to various modules we need. We fetch them
@@ -215,9 +188,11 @@ bool CrystalCore::Initialize ()
   g3d = CS_QUERY_REGISTRY (object_reg, iGraphics3D);
   if (!g3d)
     return ReportError ("Can't find 3D renderer!");
+
   loader = CS_QUERY_REGISTRY (object_reg, iLoader);
   if (!loader)
     return ReportError ("Can't find the map loader!");
+
   pl = CS_QUERY_REGISTRY (object_reg, iCelPlLayer);
   if (!pl)
     return ReportError ("Can't find the CEL physical layer!");
@@ -231,17 +206,21 @@ bool CrystalCore::Initialize ()
   // that to the physical layer.
   bl.AttachNew (new ccBehaviourLayer (this));
   pl->RegisterBehaviourLayer (bl);
+
   // We also need to register it to the object registry.
   if (!object_reg->Register (bl, "iCelBlLayer"))
     return ReportError ("Can't register our behaviour layer!");
 
-  return true;
-}
+  // This is temporary. In the future we will start levels from within
+  // a game menu. But we don't have a menu system yet.
+  // @@@ Don't use /this either! Temporary code!!!
+  if (!StartLevel ("testlevel", "/this/data/testlevel"))
+    return ReportError ("Could not open level");;
 
-void CrystalCore::Start ()
-{
   // This calls the default runloop. This will basically just keep
   // broadcasting process events to keep the game going.
-  csDefaultRunLoop (object_reg);
+  Run ();
+
+  return true;
 }
 

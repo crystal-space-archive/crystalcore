@@ -152,6 +152,15 @@ copy &quot;$(TargetPath)&quot;  csrelease\bin
 			<File
 				RelativePath="..\..\src\application.h">
 			</File>
+			<File
+				RelativePath="..\..\src\behaviourlayer.h">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_base.h">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_level.h">
+			</File>
 
 		</Filter>
 		<Filter
@@ -167,6 +176,15 @@ copy &quot;$(TargetPath)&quot;  csrelease\bin
 			Filter="">
 			<File
 				RelativePath="..\..\src\application.cpp">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviourlayer.cpp">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_base.cpp">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_level.cpp">
 			</File>
 			<File
 				RelativePath="..\..\src\main.cpp">
