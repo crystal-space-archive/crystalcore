@@ -59,6 +59,11 @@ private:
   csRef<iLoader> loader;
 
   /**
+   * The app config manager.
+   */
+  csRef<iConfigManager> app_cfg;
+
+  /**
    * A pointer to the physical layer (CEL).
    */
   csRef<iCelPlLayer> pl;

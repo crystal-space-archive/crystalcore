@@ -13,6 +13,10 @@
 	  level directory) for that level.
 	- Jorrit changed Crystal Core so that keybindings for player movement
 	  are now read from crystalcore.cfg.
+	- Jorrit added the config file names of the level and player config
+	  files to crystalcore.cfg.
+	- Jorrit changed Crystal Core so that the names of the player and
+	  level config file are now in crystalcore.cfg.
 11-May-2004
 	- Jorrit fixed Crystal Core so that the crystalcore.cfg is now used.
 	  Still uses ugly /this though!

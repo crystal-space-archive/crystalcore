@@ -160,16 +160,15 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   csRef<iPcCommandInput> pcinput = CEL_QUERY_PROPCLASS_ENT (player,
   	iPcCommandInput);
   // We read the key bindings from the standard config file.
-  csRef<iConfigManager> keys = CS_QUERY_REGISTRY (object_reg, iConfigManager);
-  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.forward", "up"), "forward");
-  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.backward", "down"), "backward");
-  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.rotateleft", "left"), "rotateleft");
-  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.rotateright", "right"), "rotateright");
-  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.strafeleft", "a"), "strafeleft");
-  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.straferight", "d"), "straferight");
-  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.run", "shift"), "run");
-  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.cammode", "m"), "cammode");
-  pcinput->Bind (keys->GetStr ("CrystalCore.Keys.jump", "space"), "jump");
+  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.forward", "up"), "forward");
+  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.backward", "down"), "backward");
+  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.rotateleft", "left"), "rotateleft");
+  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.rotateright", "right"), "rotateright");
+  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.strafeleft", "a"), "strafeleft");
+  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.straferight", "d"), "straferight");
+  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.run", "shift"), "run");
+  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.cammode", "m"), "cammode");
+  pcinput->Bind (app_cfg->GetStr ("CrystalCore.Keys.jump", "space"), "jump");
 
   return true;
 }
@@ -293,6 +292,10 @@ bool CrystalCore::Application ()
   if (!pl)
     return ReportError ("Can't find the CEL physical layer!");
 
+  app_cfg = CS_QUERY_REGISTRY (object_reg, iConfigManager);
+  if (!app_cfg)
+    return ReportError ("Can't find the config manager!");
+
   // For CEL we also need to load all property class factories that
   // we will need in the game.
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.region"))
@@ -321,12 +324,15 @@ bool CrystalCore::Application ()
 
   // This is temporary. In the future we will start levels from within
   // a game menu. But we don't have a menu system yet.
-  // @@@ Don't use /this either! Temporary code!!!
-  if (!StartLevel ("TestLevel", "/this/test_level.cfg"))
+  if (!StartLevel (
+  	app_cfg->GetStr ("CrystalCore.Level.Name"),
+	app_cfg->GetStr ("CrystalCore.Level.Config")))
     return ReportError ("Could not open level!");
+
   // Create our player.
-  // @@@ Don't use /this!
-  if (!CreatePlayer ("MalePlayer", "/this/male_player.cfg"))
+  if (!CreatePlayer (
+  	app_cfg->GetStr ("CrystalCore.Player.Name"),
+	app_cfg->GetStr ("CrystalCore.Player.Config")))
     return ReportError ("Could not create our hero!");
 
   // This calls the default runloop. This will basically just keep
