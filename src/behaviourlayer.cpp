@@ -52,9 +52,9 @@ iCelBehaviour* ccBehaviourLayer::CreateBehaviour (iCelEntity* entity,
 
   // @@@ This is slow! We need to use a string set here!
   if (!strcmp (name, "cc_level"))
-    behave = new ccBehaviourLevel (this);
+    behave = new ccBehaviourLevel (this, entity);
   else if (!strcmp (name, "cc_player"))
-    behave = new ccBehaviourPlayer (this);
+    behave = new ccBehaviourPlayer (this, entity);
 
   if (behave)
   {

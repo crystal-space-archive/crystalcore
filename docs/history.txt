@@ -16,6 +16,9 @@
 	- Jorrit added a string set to the behaviour layer to optimize
 	  reaction to messages from the property classes towards the
 	  behaviour implementations.
+	- Jorrit extended the ccBehaviourPlayer behaviour class so that it
+	  now reacts to the forward command from the pckeyinput property
+	  class. Still not very useful. You can move forward now :-)
 10-May-2004
 	- Jorrit added ccBehaviourLevel. This behaviour is responsible for
 	  managing a level.

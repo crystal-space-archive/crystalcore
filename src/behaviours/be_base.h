@@ -37,12 +37,15 @@ class ccBehaviourLayer;
  */
 class ccBehaviourBase : public iCelBehaviour
 {
-private:
+protected:
   ccBehaviourLayer* bl;
+
+  // Entity associated with this behaviour.
+  iCelEntity* entity;
 
 public:
   // Constructor.
-  ccBehaviourBase (ccBehaviourLayer* bl);
+  ccBehaviourBase (ccBehaviourLayer* bl, iCelEntity* entity);
   // Destructor.
   virtual ~ccBehaviourBase ();
 

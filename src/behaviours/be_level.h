@@ -35,7 +35,7 @@ private:
 
 public:
   // Constructor.
-  ccBehaviourLevel (ccBehaviourLayer* bl);
+  ccBehaviourLevel (ccBehaviourLayer* bl, iCelEntity* entity);
   // Destructor.
   virtual ~ccBehaviourLevel ();
 

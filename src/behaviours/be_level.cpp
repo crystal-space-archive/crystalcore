@@ -23,8 +23,8 @@
 // CC Includes
 #include "be_level.h"
 
-ccBehaviourLevel::ccBehaviourLevel (ccBehaviourLayer* bl) :
-	ccBehaviourBase (bl)
+ccBehaviourLevel::ccBehaviourLevel (ccBehaviourLayer* bl, iCelEntity* entity) :
+	ccBehaviourBase (bl, entity)
 {
 printf ("level!\n"); fflush (stdout);
 }

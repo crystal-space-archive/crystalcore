@@ -27,10 +27,11 @@ SCF_IMPLEMENT_IBASE (ccBehaviourBase)
   SCF_IMPLEMENTS_INTERFACE (iCelBehaviour)
 SCF_IMPLEMENT_IBASE_END
 
-ccBehaviourBase::ccBehaviourBase (ccBehaviourLayer* bl)
+ccBehaviourBase::ccBehaviourBase (ccBehaviourLayer* bl, iCelEntity* entity)
 {
   SCF_CONSTRUCT_IBASE (0);
   ccBehaviourBase::bl = bl;
+  ccBehaviourBase::entity = entity;
 }
 
 ccBehaviourBase::~ccBehaviourBase ()

@@ -20,21 +20,49 @@
 
 #include <config.h>
 
+// CS Includes
+#include "csgeom/vector3.h"
+
+// CEL Includes
+#include "physicallayer/propclas.h"
+#include "physicallayer/entity.h"
+#include "propclass/linmove.h"
+
 // CC Includes
 #include "be_player.h"
 
-ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl) :
-	ccBehaviourBase (bl)
+ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
+	: ccBehaviourBase (bl, entity)
 {
-  printf ("player!\n"); fflush (stdout);
+  csStringSet& set = bl->GetStringSet ();
+  id_pckeyinput_forward1 = set.Request ("pckeyinput_forward1");
+  id_pckeyinput_forward0 = set.Request ("pckeyinput_forward0");
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
 {
 }
 
+iPcLinearMovement* ccBehaviourPlayer::GetLinMove ()
+{
+  if (!pclinmove)
+  {
+    pclinmove = CEL_QUERY_PROPCLASS_ENT (entity, iPcLinearMovement);
+    CS_ASSERT (pclinmove != 0);
+  }
+  return pclinmove;
+}
+
 bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   	celData& ret, iCelParameterBlock* params, va_list arg)
 {
+  if (msg_id == id_pckeyinput_forward1)
+  {
+    GetLinMove ()->SetVelocity (csVector3 (0, 0, -.5));
+  }
+  else if (msg_id == id_pckeyinput_forward0)
+  {
+    GetLinMove ()->SetVelocity (csVector3 (0, 0, 0));
+  }
   return false;
 }

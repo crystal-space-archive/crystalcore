@@ -25,6 +25,7 @@
 #include "be_base.h"
 
 class ccBehaviourLayer;
+struct iPcLinearMovement;
 
 /**
  * This is the main behaviour for a player.
@@ -32,10 +33,18 @@ class ccBehaviourLayer;
 class ccBehaviourPlayer : public ccBehaviourBase
 {
 private:
+  // Here we remember all id's that we need for handling messages
+  // in this behaviour.
+  csStringID id_pckeyinput_forward1;
+  csStringID id_pckeyinput_forward0;
+
+  csRef<iPcLinearMovement> pclinmove;
+
+  iPcLinearMovement* GetLinMove ();
 
 public:
   // Constructor.
-  ccBehaviourPlayer (ccBehaviourLayer* bl);
+  ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity);
   // Destructor.
   virtual ~ccBehaviourPlayer ();
 
