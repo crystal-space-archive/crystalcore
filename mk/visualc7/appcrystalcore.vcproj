@@ -166,6 +166,9 @@ copy &quot;$(TargetPath)&quot; ..\..
 			<File
 				RelativePath="..\..\src\crystalcore.h">
 			</File>
+			<File
+				RelativePath="..\..\src\levelloader.h">
+			</File>
 
 		</Filter>
 		<Filter
@@ -196,6 +199,9 @@ copy &quot;$(TargetPath)&quot; ..\..
 			</File>
 			<File
 				RelativePath="..\..\src\behaviours\be_player.cpp">
+			</File>
+			<File
+				RelativePath="..\..\src\levelloader.cpp">
 			</File>
 			<File
 				RelativePath="..\..\src\main.cpp">

@@ -123,6 +123,10 @@ SOURCE=..\..\src\behaviours\be_player.h
 
 SOURCE=..\..\src\crystalcore.h
 # End Source File
+# Begin Source File
+
+SOURCE=..\..\src\levelloader.h
+# End Source File
 
 # End Group
 # Begin Group "Resource Files"
@@ -160,6 +164,10 @@ SOURCE=..\..\src\behaviours\be_level.cpp
 # Begin Source File
 
 SOURCE=..\..\src\behaviours\be_player.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\src\levelloader.cpp
 # End Source File
 # Begin Source File
 
