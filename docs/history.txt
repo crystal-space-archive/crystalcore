@@ -1,8 +1,17 @@
+Crystal Core detailed change log.
+http://crystal.sourceforge.net/
+
+The history order is reversed so that new features are at the top.
 
 14-May-2004
 	- Jorrit changed the ccBehaviourPlayer class so that it will now
 	  control the velocity of the sprcal3d animation if the model is
 	  using sprcal3d.
+	- Eric Sunshine made the following changes:
+	    - Updated to the latest master copies of the .m4 and .jam files
+	      from the CS repository.
+	    - configure.ac invokes the new CS_CHECK_MKDIR to glean correct
+	      values for CMD.MKDIR and CMD.MKDIRS.
 13-May-2004
 	- Jorrit fixed Crystal Core for the latest CEL changes with the
 	  new camera.

@@ -29,6 +29,10 @@ AH_TOP([/* We expect to use CS everywhere, so include cssysdef.h. */
 #----------------------------------------------------------------------------
 # Check for applications
 #----------------------------------------------------------------------------
+CS_CHECK_MKDIR
+CS_EMIT_BUILD_PROPERTY([CMD.MKDIR], [$MKDIR])
+CS_EMIT_BUILD_PROPERTY([CMD.MKDIRS], [$MKDIRS])
+
 CS_PROG_CC
 AS_IF([test -z "$CC"],
     [AC_MSG_ERROR([Could not find a usable C compiler.])])
@@ -47,12 +51,12 @@ AS_IF([test -n "$RANLIB"], [CS_JAMCONFIG_PROPERTY([RANLIB], [$RANLIB])])
 # Determine system type
 #----------------------------------------------------------------------------
 CS_CHECK_HOST
-                                                                                
+
 #----------------------------------------------------------------------------
 # Check for syntax problems / header files
 #----------------------------------------------------------------------------
 # Nothing yet.
-                                                                                
+
 #----------------------------------------------------------------------------
 # Check for external libraries
 #----------------------------------------------------------------------------
@@ -104,8 +108,8 @@ AS_IF([test $enable_debug = yes],
 # Output Installpaths/package info
 #-----------------------------------------------------------------------------
 CS_OUTPUT_INSTALLDIRS
-CS_EMIT_PACKAGEINFO([jam])
-                                                                                
+CS_EMIT_PACKAGEINFO
+
 #----------------------------------------------------------------------------
 # Output generated files.  Also create a Jamfile when compiling outside
 # source directory.
@@ -114,9 +118,9 @@ CS_JAMCONFIG_PROPERTY([JAMCONFIG_READ], [yes])
 CS_JAMCONFIG_OUTPUT([Jamconfig])
 CS_INIT_JAMFILE
 AC_OUTPUT
-                                                                                
+
 AC_MSG_NOTICE([
-                                                                                
+
 Please note that this project uses Jam as its build tool,
 therefore you must type 'jam' to build the project.
 ])
