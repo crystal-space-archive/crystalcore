@@ -5,6 +5,9 @@
 	  and change camera modes (m).
 	- Jorrit improved the box player a bit. No longer sinks in the floor
 	  and is also taller.
+	- Jorrit added male_player.cfg. All player settings (like model
+	  and dimensions) are now read from that config file. That way it
+	  should be easier to add different player models later.
 11-May-2004
 	- Jorrit fixed Crystal Core so that the crystalcore.cfg is now used.
 	  Still uses ugly /this though!

@@ -25,6 +25,8 @@
 #include "cstool/initapp.h"
 #include "csutil/cmdhelp.h"
 #include "csutil/event.h"
+#include "csutil/cfgacc.h"
+#include "csutil/csstring.h"
 #include "iutil/event.h"
 #include "iutil/eventq.h"
 #include "iengine/engine.h"
@@ -81,9 +83,31 @@ bool CrystalCore::StartLevel (const char* regionname, const char* vfspath)
   return true;
 }
 
-bool CrystalCore::CreatePlayer (const char* playername)
+// Conveniance function to get a csVector3 from a config file.
+static csVector3 GetConfigVector (csConfigAccess& config,
+	const char* key, const char* def)
 {
-  player = pl->CreateEntity ("ent_player", bl, "cc_player",
+  csVector3 v;
+  sscanf (config->GetStr (key, def), "%f,%f,%f", &v.x, &v.y, &v.z);
+  return v;
+}
+
+bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
+{
+  // First we add our configuration file to the system.
+  // After doing this we can get the values from that file.
+  csConfigAccess config;
+  config.AddConfig (object_reg, configname);
+
+  // Now we construct the first part of our config name which is based
+  // on the playername.
+  csString cfgkey = "CrystalCore.";
+  cfgkey += playername;
+  cfgkey += ".";
+
+  // Create our player entity.
+  player = pl->CreateEntity ("ent_player", bl,
+  	config->GetStr (cfgkey+"Behaviour", "cc_player"),
 	"pccamera",		// The player has a camera.
 	"pcmesh",		// This is the mesh for the player.
 	"pclinearmovement",	// Movement system property class.
@@ -98,21 +122,25 @@ bool CrystalCore::CreatePlayer (const char* playername)
   csRef<iPcRegion> pcregion = CEL_QUERY_PROPCLASS_ENT (level, iPcRegion);
   pccamera->SetRegion (pcregion);
   pccamera->SetMode (iPcCamera::follow);
-  pccamera->SetFollowPos (csVector3 (0, 1.4, 4), csVector3 (0, 0, 0));
+  pccamera->SetFollowPos (
+  	GetConfigVector (config, cfgkey+"FollowPos", "0,1.4,4"),
+	GetConfigVector (config, cfgkey+"LookAt", "0,0,0"));
 
   // Get the iPcMesh interface so we can load the right mesh
   // for our player.
   csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (player, iPcMesh);
-  // @@@ Don't use /this!
-  pcmesh->SetMesh ("box", "/this/data/testlevel/box");
+  pcmesh->SetMesh (
+	config->GetStr (cfgkey+"ModelName", "box"),
+	config->GetStr (cfgkey+"ModelFile", "/this/data/testlevel/box"));
   pcmesh->MoveMesh (pcregion->GetStartSector (), pcregion->GetStartPosition ());
 
   // Get iPcLinearMovement so we can setup the movement system.
   csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (player,
   	iPcLinearMovement);
-  pclinmove->InitCD (csVector3 (0.5f, 0.8f, 0.5f),
-  	csVector3 (0.5f, 0.4f, 0.5f),
-	csVector3 (0, 0, 0));
+  pclinmove->InitCD (
+  	GetConfigVector (config, cfgkey+"Body", "0.5,0.8,0.5"),
+  	GetConfigVector (config, cfgkey+"Legs", "0.5,0.4,0.5"),
+  	GetConfigVector (config, cfgkey+"Offset", "0,0,0"));
 
   // Get iPcCommandInput so we can do key bindings. The behaviour layer
   // will interprete the commands so the actor can move.
@@ -282,7 +310,8 @@ bool CrystalCore::Application ()
   if (!StartLevel ("testlevel", "/this/data/testlevel"))
     return ReportError ("Could not open level!");
   // Create our player.
-  if (!CreatePlayer ("hero"))
+  // @@@ Don't use /this!
+  if (!CreatePlayer ("MalePlayer", "/this/male_player.cfg"))
     return ReportError ("Could not create our hero!");
 
   // This calls the default runloop. This will basically just keep

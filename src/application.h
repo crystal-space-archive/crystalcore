@@ -144,8 +144,10 @@ public:
 
   /**
    * Create the player entity.
+   * The 'configname' is the name of the configuration file used to
+   * setup this player.
    */
-  bool CreatePlayer (const char* playername);
+  bool CreatePlayer (const char* playername, const char* configname);
 };
 
 #endif
