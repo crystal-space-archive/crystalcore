@@ -12,7 +12,7 @@ Zach/Snargle (grunt5000@yahoo.com): space station model
 Dariusz Dawidowski (dariusz.dawidowski@chromeflower.com): weapon models
 Jad Nohra (jadnohra@gmx.net): music
 Anders Stenberg (andersstenberg@telia.com): shaders, textures, and materials
-Xotic (Snowboard20_86@hotmail.com): models
+Xotic (ANDERS CHRISTIAN WISUR) (Snowboard20_86@hotmail.com): models
 (infinity@infinityanalog.com): models, effects
 Indrek42 (indrek@mare.ee): sausages
 Joseph Connolly (JosephMConnolly@eircom.net): ugly creatures

@@ -126,10 +126,6 @@
         <params />
     </meshfact>
 
-    <addon plugin="celentity" entityname="ent_level">
-        <behaviour name="cc_level" />
-    </addon>
-
     <sector name="room">
         <meshobj name="walls">
             <zfill />

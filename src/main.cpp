@@ -53,7 +53,7 @@ int main (int argc, char** argv)
     // This is temporary. In the future we will start levels from within
     // a game menu. But we don't have a menu system yet.
     // @@@ Don't use /this either! Temporary code!!!
-    if (!cc->StartLevel ("/this/data/testlevel/world"))
+    if (!cc->StartLevel ("testlevel", "/this/data/testlevel"))
     {
       delete cc;
       return 3;

@@ -29,6 +29,8 @@ struct iEvent;
 struct iGraphics3D;
 struct iLoader;
 struct iCelPlLayer;
+struct iCelBlLayer;
+struct iCelEntity;
 
 /**
  * This is the main class of the Crystal Core project. It contains the
@@ -57,6 +59,16 @@ private:
    * A pointer to the physical layer (CEL).
    */
   csRef<iCelPlLayer> pl;
+
+  /**
+   * A pointer to our own behaviour layer.
+   */
+  csRef<iCelBlLayer> bl;
+
+  /**
+   * The reference to our level entity. This is created by StartLevel().
+   */
+  csRef<iCelEntity> level;
 
   /**
    * Our event handler. This is a static function because we need to register
@@ -128,7 +140,7 @@ public:
    * This function returns false if there is a failure to load the level.
    * The error will be already reported.
    */
-  bool StartLevel (const char* vfspath);
+  bool StartLevel (const char* regionname, const char* vfspath);
 };
 
 #endif
