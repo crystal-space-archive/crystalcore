@@ -34,6 +34,7 @@ class ccBehaviourLayer;
 struct iCelPlLayer;
 struct iKeyValuePair;
 struct iSector;
+struct iObjectRegistry;
 
 
 SCF_VERSION (iCCBehaviour, 0, 0, 1);
