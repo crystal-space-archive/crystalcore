@@ -28,11 +28,11 @@ MsvcGenTemplateDir TOP mk msvcgen template ;
 MsvcGenWorkspace crystalcore ;
 
 MsvcGenConfig CRYSTAL.AVAILABLE : yes ;
-MsvcGenConfig CRYSTAL.CFLAGS ;
+MsvcGenConfig CRYSTAL.CFLAGS : "/D \"CS_USE_NEW_RENDERER\"" ;
 MsvcGenConfig CRYSTAL.LFLAGS ;
 MsvcGenConfig CRYSTAL.LIBS : 
   "libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib" ;
-MsvcGenConfig CRYSTAL.CFLAGS.DEBUG ;
+MsvcGenConfig CRYSTAL.CFLAGS.DEBUG : "/D \"CS_USE_NEW_RENDERER\"" ;
 MsvcGenConfig CRYSTAL.LFLAGS.DEBUG ;
 MsvcGenConfig CRYSTAL.LIBS.DEBUG : 
   "libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib" ;

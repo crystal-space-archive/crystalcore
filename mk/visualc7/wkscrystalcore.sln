@@ -12,10 +12,7 @@ EndProject
 Global
 	GlobalSection(SolutionConfiguration) = preSolution
 		ConfigName.0 = Debug
-		ConfigName.1 = ExtensiveMemDebug
 		ConfigName.2 = Release
-		ConfigName.3 = Debug_NR
-		ConfigName.4 = Release_NR
 	EndGlobalSection
 	GlobalSection(ProjectDependencies) = postSolution
 		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.0 = {361440A0-758C-461D-8E2E-0C2D6C2827B8}
@@ -24,54 +21,24 @@ Global
 	GlobalSection(ProjectConfiguration) = postSolution
 		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Debug.ActiveCfg = Debug|Win32
 		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Debug.Build.0 = Debug|Win32
-		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.ExtensiveMemDebug.ActiveCfg = ExtensiveMemDebug|Win32
-		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.ExtensiveMemDebug.Build.0 = ExtensiveMemDebug|Win32
 		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Release.ActiveCfg = Release|Win32
 		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Release.Build.0 = Release|Win32
-		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Debug_NR.ActiveCfg = Debug_NR|Win32
-		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Debug_NR.Build.0 = Debug_NR|Win32
-		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Release_NR.ActiveCfg = Release_NR|Win32
-		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Release_NR.Build.0 = Release_NR|Win32
 		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Debug.ActiveCfg = Debug|Win32
 		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Debug.Build.0 = Debug|Win32
-		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.ExtensiveMemDebug.ActiveCfg = ExtensiveMemDebug|Win32
-		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.ExtensiveMemDebug.Build.0 = ExtensiveMemDebug|Win32
 		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Release.ActiveCfg = Release|Win32
 		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Release.Build.0 = Release|Win32
-		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Debug_NR.ActiveCfg = Debug_NR|Win32
-		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Debug_NR.Build.0 = Debug_NR|Win32
-		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Release_NR.ActiveCfg = Release_NR|Win32
-		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Release_NR.Build.0 = Release_NR|Win32
 		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.Debug.ActiveCfg = Debug|Win32
 		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.Debug.Build.0 = Debug|Win32
-		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.ExtensiveMemDebug.ActiveCfg = ExtensiveMemDebug|Win32
-		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.ExtensiveMemDebug.Build.0 = ExtensiveMemDebug|Win32
 		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.Release.ActiveCfg = Release|Win32
 		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.Release.Build.0 = Release|Win32
-		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.Debug_NR.ActiveCfg = Debug_NR|Win32
-		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.Debug_NR.Build.0 = Debug_NR|Win32
-		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.Release_NR.ActiveCfg = Release_NR|Win32
-		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.Release_NR.Build.0 = Release_NR|Win32
 		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.Debug.ActiveCfg = Debug|Win32
 		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.Debug.Build.0 = Debug|Win32
-		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.ExtensiveMemDebug.ActiveCfg = ExtensiveMemDebug|Win32
-		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.ExtensiveMemDebug.Build.0 = ExtensiveMemDebug|Win32
 		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.Release.ActiveCfg = Release|Win32
 		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.Release.Build.0 = Release|Win32
-		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.Debug_NR.ActiveCfg = Debug_NR|Win32
-		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.Debug_NR.Build.0 = Debug_NR|Win32
-		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.Release_NR.ActiveCfg = Release_NR|Win32
-		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.Release_NR.Build.0 = Release_NR|Win32
 		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.Debug.ActiveCfg = Debug|Win32
 		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.Debug.Build.0 = Debug|Win32
-		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.ExtensiveMemDebug.ActiveCfg = ExtensiveMemDebug|Win32
-		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.ExtensiveMemDebug.Build.0 = ExtensiveMemDebug|Win32
 		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.Release.ActiveCfg = Release|Win32
 		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.Release.Build.0 = Release|Win32
-		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.Debug_NR.ActiveCfg = Debug_NR|Win32
-		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.Debug_NR.Build.0 = Debug_NR|Win32
-		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.Release_NR.ActiveCfg = Release_NR|Win32
-		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.Release_NR.Build.0 = Release_NR|Win32
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 	EndGlobalSection

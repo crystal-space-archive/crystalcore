@@ -12,8 +12,8 @@
 	<Configurations>
 		<Configuration
 			Name="Release|Win32"
-			OutputDirectory=".\csrelease\temp\%project%"
-			IntermediateDirectory=".\csrelease\temp\%project%"
+			OutputDirectory=".\release\temp\%project%"
+			IntermediateDirectory=".\release\temp\%project%"
 			ConfigurationType="2"
 			UseOfMFC="0"
 			ATLMinimizesCRunTimeLibraryUsage="FALSE">
@@ -27,15 +27,15 @@
 				OmitFramePointers="TRUE"
 				OptimizeForProcessor="1"
 				AdditionalOptions="%cflags%"
-				AdditionalIncludeDirectories="."
-				PreprocessorDefinitions="NDEBUG;_WINDOWS;WIN32;WIN32_VOLATILE;__CRYSTAL_SPACE__;CS_STRICT_SMART_POINTERS;CS_USE_NEW_RENDERER"
+				AdditionalIncludeDirectories=".,%sourceroot%,%sourceroot%\include"
+				PreprocessorDefinitions="NDEBUG;_WINDOWS;WIN32;WIN32_VOLATILE;__CRYSTAL_SPACE__"
 				StringPooling="TRUE"
 				RuntimeLibrary="2"
 				EnableFunctionLevelLinking="TRUE"
-				PrecompiledHeaderFile=".\csrelease\temp\%project%/%project%.pch"
-				AssemblerListingLocation=".\csrelease\temp\%project%/"
-				ObjectFile=".\csrelease\temp\%project%/"
-				ProgramDataBaseFileName=".\csrelease\temp\%project%/%project%.pdb"
+				PrecompiledHeaderFile=".\release\temp\%project%/%project%.pch"
+				AssemblerListingLocation=".\release\temp\%project%/"
+				ObjectFile=".\release\temp\%project%/"
+				ProgramDataBaseFileName=".\release\temp\%project%/%project%.pdb"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"
 				CompileAs="0"/>
@@ -45,18 +45,18 @@
 				Name="VCLinkerTool"
 				IgnoreImportLibrary="TRUE"
 				AdditionalOptions="%lflags%"
-				AdditionalDependencies="libceltools.lib libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib delayimp.lib %libs%"
-				OutputFile="csrelease\temp\%project%\%target%"
+				AdditionalDependencies="delayimp.lib %libs%"
+				OutputFile="release\temp\%project%\%target%"
 				Version="4.0"
 				LinkIncremental="1"
 				SuppressStartupBanner="TRUE"
 				AdditionalLibraryDirectories=""
 				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMT,LIBCMTD"
 				DelayLoadDLLs="%delaylibs%"
-				ProgramDatabaseFile=".\csrelease\temp\%project%/%project%.pdb"
+				ProgramDatabaseFile=".\release\temp\%project%/%project%.pdb"
 				SubSystem="2"
 				OptimizeReferences="1"
-				ImportLibrary=".\csrelease\temp\%project%/%project%.lib"
+				ImportLibrary=".\release\temp\%project%/%project%.lib"
 				TargetMachine="1"/>
 			<Tool
 				Name="VCMIDLTool"
@@ -64,13 +64,11 @@
 				MkTypLibCompatible="TRUE"
 				SuppressStartupBanner="TRUE"
 				TargetEnvironment="1"
-				TypeLibraryName=".\csrelease\temp\%project%/%project%.tlb"/>
+				TypeLibraryName=".\release\temp\%project%/%project%.tlb"/>
 			<Tool
 				Name="VCPostBuildEventTool"
-				CommandLine="echo Moving output to CS root.
-copy &quot;$(TargetPath)&quot;  ..\..
-echo Moving output to MSVC Release Bin.
-copy &quot;$(TargetPath)&quot;  csrelease\bin
+				CommandLine="echo Moving output to build root.
+copy &quot;$(TargetPath)&quot; %buildroot%
 "/>
 			<Tool
 				Name="VCPreBuildEventTool"/>
@@ -88,8 +86,8 @@ copy &quot;$(TargetPath)&quot;  csrelease\bin
 		</Configuration>
 		<Configuration
 			Name="Debug|Win32"
-			OutputDirectory=".\csdebug\temp\%project%"
-			IntermediateDirectory=".\csdebug\temp\%project%"
+			OutputDirectory=".\debug\temp\%project%"
+			IntermediateDirectory=".\debug\temp\%project%"
 			ConfigurationType="2"
 			UseOfMFC="0"
 			ATLMinimizesCRunTimeLibraryUsage="FALSE">
@@ -98,15 +96,15 @@ copy &quot;$(TargetPath)&quot;  csrelease\bin
 				Optimization="0"
 				OptimizeForProcessor="1"
 				AdditionalOptions="%debugcflags%"
-				AdditionalIncludeDirectories="."
-				PreprocessorDefinitions="_DEBUG;WIN32;_WINDOWS;WIN32_VOLATILE;__CRYSTAL_SPACE__;CS_DEBUG;CS_STRICT_SMART_POINTERS;CS_USE_NEW_RENDERER"
+				AdditionalIncludeDirectories=".,%sourceroot%,%sourceroot%\include"
+				PreprocessorDefinitions="_DEBUG;WIN32;_WINDOWS;WIN32_VOLATILE;__CRYSTAL_SPACE__;CS_DEBUG"
 				MinimalRebuild="TRUE"
 				RuntimeLibrary="3"
 				RuntimeTypeInfo="TRUE"
-				PrecompiledHeaderFile=".\csdebug\temp\%project%/%project%.pch"
-				AssemblerListingLocation=".\csdebug\temp\%project%/"
-				ObjectFile=".\csdebug\temp\%project%/"
-				ProgramDataBaseFileName=".\csdebug\temp\%project%/%project%.pdb"
+				PrecompiledHeaderFile=".\debug\temp\%project%/%project%.pch"
+				AssemblerListingLocation=".\debug\temp\%project%/"
+				ObjectFile=".\debug\temp\%project%/"
+				ProgramDataBaseFileName=".\debug\temp\%project%/%project%.pdb"
 				BrowseInformation="1"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"
@@ -119,7 +117,7 @@ copy &quot;$(TargetPath)&quot;  csrelease\bin
 				IgnoreImportLibrary="TRUE"
 				AdditionalOptions="%debuglflags%"
 				AdditionalDependencies="%debuglibs%"
-				OutputFile="csdebug\temp\%project%\%target%"
+				OutputFile="debug\temp\%project%\%target%"
 				Version="1.0"
 				LinkIncremental="2"
 				SuppressStartupBanner="TRUE"
@@ -127,9 +125,9 @@ copy &quot;$(TargetPath)&quot;  csrelease\bin
 				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMTD"
 				DelayLoadDLLs="%delaylibs%"
 				GenerateDebugInformation="TRUE"
-				ProgramDatabaseFile=".\csdebug\temp\%project%/%project%.pdb"
+				ProgramDatabaseFile=".\debug\temp\%project%/%project%.pdb"
 				SubSystem="2"
-				ImportLibrary=".\csdebug\temp\%project%/%project%.lib"
+				ImportLibrary=".\debug\temp\%project%/%project%.lib"
 				TargetMachine="1"/>
 			<Tool
 				Name="VCMIDLTool"
@@ -137,13 +135,11 @@ copy &quot;$(TargetPath)&quot;  csrelease\bin
 				MkTypLibCompatible="TRUE"
 				SuppressStartupBanner="TRUE"
 				TargetEnvironment="1"
-				TypeLibraryName=".\csdebug\temp\%project%/%project%.tlb"/>
+				TypeLibraryName=".\debug\temp\%project%/%project%.tlb"/>
 			<Tool
 				Name="VCPostBuildEventTool"
-				CommandLine="echo Moving output to CS root.
-copy &quot;$(TargetPath)&quot;  ..\..
-echo Moving output to MSVC Debug Bin.
-copy &quot;$(TargetPath)&quot;  csdebug\bin
+				CommandLine="echo Moving output to build root.
+copy &quot;$(TargetPath)&quot; %buildroot%
 "/>
 			<Tool
 				Name="VCPreBuildEventTool"/>

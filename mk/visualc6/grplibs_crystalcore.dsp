@@ -17,9 +17,6 @@ CFG=grplibs_crystalcore - Win32 Debug
 !MESSAGE 
 !MESSAGE Possible choices for configuration are:
 !MESSAGE 
-!MESSAGE "grplibs_crystalcore - Win32 ExtensiveMemDebug" (based on "Win32 (x86) Static Library")
-!MESSAGE "grplibs_crystalcore - Win32 Debug_NR" (based on "Win32 (x86) Static Library")
-!MESSAGE "grplibs_crystalcore - Win32 Release_NR" (based on "Win32 (x86) Static Library")
 !MESSAGE "grplibs_crystalcore - Win32 Debug" (based on "Win32 (x86) Static Library")
 !MESSAGE "grplibs_crystalcore - Win32 Release" (based on "Win32 (x86) Static Library")
 !MESSAGE 
@@ -35,13 +32,13 @@ RSC=rc.exe
 
 # PROP BASE Use_MFC 0
 # PROP BASE Use_Debug_Libraries 0
-# PROP BASE Output_Dir "csrelease"
-# PROP BASE Intermediate_Dir "csrelease"
+# PROP BASE Output_Dir "release"
+# PROP BASE Intermediate_Dir "release"
 # PROP BASE Target_Dir ""
 # PROP Use_MFC 0
 # PROP Use_Debug_Libraries 0
-# PROP Output_Dir "csrelease\temp\grplibs_crystalcore"
-# PROP Intermediate_Dir "csrelease\temp\grplibs_crystalcore"
+# PROP Output_Dir "release\temp\grplibs_crystalcore"
+# PROP Intermediate_Dir "release\temp\grplibs_crystalcore"
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /W3 /O2 /D "WIN32" /D "NDEBUG" /D "_MBCS" /D "_LIB" /YX /FD /c
 # ADD CPP /nologo /MD /W3 /GX /O2 /YX /FD  /c
@@ -58,85 +55,16 @@ LIB32=link.exe -lib
 
 # PROP BASE Use_MFC 0
 # PROP BASE Use_Debug_Libraries 1
-# PROP BASE Output_Dir "csdebug"
-# PROP BASE Intermediate_Dir "csdebug"
+# PROP BASE Output_Dir "debug"
+# PROP BASE Intermediate_Dir "debug"
 # PROP BASE Target_Dir ""
 # PROP Use_MFC 0
 # PROP Use_Debug_Libraries 1
-# PROP Output_Dir "csdebug\temp\grplibs_crystalcore"
-# PROP Intermediate_Dir "csdebug\temp\grplibs_crystalcore"
+# PROP Output_Dir "debug\temp\grplibs_crystalcore"
+# PROP Intermediate_Dir "debug\temp\grplibs_crystalcore"
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /W3 /Gm /Zi /Od /D "WIN32" /D "_DEBUG" /D "_MBCS" /D "_LIB" /YX /FD /c
 # ADD CPP /nologo /W3 /Gm /GX /Zi /Od /FR /YX /FD  /c
-# ADD BASE RSC /l 0x407 /d "_DEBUG"
-# ADD RSC /l 0x407 /d "_DEBUG"
-BSC32=bscmake.exe
-# ADD BASE BSC32 /nologo
-# ADD BSC32 /nologo
-LIB32=link.exe -lib
-# ADD BASE LIB32 /nologo
-# ADD LIB32 /nologo
-
-!ELSEIF  "$(CFG)" == "grplibs_crystalcore - Win32 ExtensiveMemDebug"
-
-# PROP BASE Use_MFC 0
-# PROP BASE Use_Debug_Libraries 1
-# PROP BASE Output_Dir "csmemdbg"
-# PROP BASE Intermediate_Dir "csmemdbg"
-# PROP BASE Target_Dir ""
-# PROP Use_MFC 0
-# PROP Use_Debug_Libraries 1
-# PROP Output_Dir "csmemdbg\temp\grplibs_crystalcore"
-# PROP Intermediate_Dir "csmemdbg\temp\grplibs_crystalcore"
-# PROP Target_Dir ""
-# ADD BASE CPP /nologo /W3 /Gm /Zi /Od /D "WIN32" /D "_DEBUG" /D "_MBCS" /D "_LIB" /YX /FD /c
-# ADD CPP /nologo /W3 /Gm /GX /Zi /Od /FR /YX /FD  /c
-# ADD BASE RSC /l 0x407 /d "_DEBUG"
-# ADD RSC /l 0x407 /d "_DEBUG"
-BSC32=bscmake.exe
-# ADD BASE BSC32 /nologo
-# ADD BSC32 /nologo
-LIB32=link.exe -lib
-# ADD BASE LIB32 /nologo
-# ADD LIB32 /nologo
-
-!ELSEIF  "$(CFG)" == "grplibs_crystalcore - Win32 Release_NR"
-
-# PROP BASE Use_MFC 0
-# PROP BASE Use_Debug_Libraries 0
-# PROP BASE Output_Dir "csrelease"
-# PROP BASE Intermediate_Dir "csrelease"
-# PROP BASE Target_Dir ""
-# PROP Use_MFC 0
-# PROP Use_Debug_Libraries 0
-# PROP Output_Dir "csrelease\temp\grplibs_crystalcore"
-# PROP Intermediate_Dir "csrelease\temp\grplibs_crystalcore"
-# PROP Target_Dir ""
-# ADD BASE CPP /nologo /W3 /O2 /D "WIN32" /D "NDEBUG" /D "_MBCS" /D "_LIB" /YX /FD /c
-# ADD CPP /nologo /MD /W3 /GX /O2 /YX /D "CS_USE_NEW_RENDERER" /FD  /c
-# ADD BASE RSC /l 0x407 /d "NDEBUG"
-# ADD RSC /l 0x407 /d "NDEBUG"
-BSC32=bscmake.exe
-# ADD BASE BSC32 /nologo
-# ADD BSC32 /nologo
-LIB32=link.exe -lib
-# ADD BASE LIB32 /nologo
-# ADD LIB32 /nologo
-
-!ELSEIF  "$(CFG)" == "grplibs_crystalcore - Win32 Debug_NR"
-
-# PROP BASE Use_MFC 0
-# PROP BASE Use_Debug_Libraries 1
-# PROP BASE Output_Dir "csdebug"
-# PROP BASE Intermediate_Dir "csdebug"
-# PROP BASE Target_Dir ""
-# PROP Use_MFC 0
-# PROP Use_Debug_Libraries 1
-# PROP Output_Dir "csdebug\temp\grplibs_crystalcore"
-# PROP Intermediate_Dir "csdebug\temp\grplibs_crystalcore"
-# PROP Target_Dir ""
-# ADD BASE CPP /nologo /W3 /Gm /Zi /Od /D "WIN32" /D "_DEBUG" /D "_MBCS" /D "_LIB" /YX /FD /c
-# ADD CPP /nologo /W3 /Gm /GX /Zi /Od /FR /YX /D "CS_USE_NEW_RENDERER" /FD  /c
 # ADD BASE RSC /l 0x407 /d "_DEBUG"
 # ADD RSC /l 0x407 /d "_DEBUG"
 BSC32=bscmake.exe
@@ -150,10 +78,7 @@ LIB32=link.exe -lib
 
 # Begin Target
 
-# Name "grplibs_crystalcore - Win32 ExtensiveMemDebug"
 # Name "grplibs_crystalcore - Win32 Debug"
 # Name "grplibs_crystalcore - Win32 Release"
-# Name "grplibs_crystalcore - Win32 Debug_NR"
-# Name "grplibs_crystalcore - Win32 Release_NR"
 # End Target
 # End Project

@@ -12,8 +12,8 @@
 	<Configurations>
 		<Configuration
 			Name="Debug|Win32"
-			OutputDirectory=".\csdebug\temp\appcrystalcore"
-			IntermediateDirectory=".\csdebug\temp\appcrystalcore"
+			OutputDirectory=".\debug\temp\appcrystalcore"
+			IntermediateDirectory=".\debug\temp\appcrystalcore"
 			ConfigurationType="1"
 			UseOfMFC="0"
 			ATLMinimizesCRunTimeLibraryUsage="FALSE"
@@ -22,16 +22,16 @@
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				OptimizeForProcessor="1"
-				AdditionalOptions=""
-				AdditionalIncludeDirectories="."
-				PreprocessorDefinitions="_DEBUG,WIN32,_CONSOLE,WIN32_VOLATILE,__CRYSTAL_SPACE__,CS_DEBUG,CS_STRICT_SMART_POINTERS;CS_USE_NEW_RENDERER"
+				AdditionalOptions="/D &quot;CS_USE_NEW_RENDERER&quot;"
+				AdditionalIncludeDirectories=".,..\..,..\..\include"
+				PreprocessorDefinitions="_DEBUG,WIN32,_CONSOLE,WIN32_VOLATILE,__CRYSTAL_SPACE__,CS_DEBUG"
 				MinimalRebuild="TRUE"
 				RuntimeLibrary="3"
 				RuntimeTypeInfo="TRUE"
-				PrecompiledHeaderFile=".\csdebug\temp\appcrystalcore/appcrystalcore.pch"
-				AssemblerListingLocation=".\csdebug\temp\appcrystalcore/"
-				ObjectFile=".\csdebug\temp\appcrystalcore/"
-				ProgramDataBaseFileName=".\csdebug\temp\appcrystalcore/appcrystalcore.pdb"
+				PrecompiledHeaderFile=".\debug\temp\appcrystalcore/appcrystalcore.pch"
+				AssemblerListingLocation=".\debug\temp\appcrystalcore/"
+				ObjectFile=".\debug\temp\appcrystalcore/"
+				ProgramDataBaseFileName=".\debug\temp\appcrystalcore/appcrystalcore.pdb"
 				BrowseInformation="1"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"
@@ -44,24 +44,22 @@
 				IgnoreImportLibrary="TRUE"
 				AdditionalOptions=""
 				AdditionalDependencies="libcstool_d.lib libcsgfx_d.lib libcsgeom_d.lib libcsutil_d.lib libceltool_d.lib"
-				OutputFile="csdebug\temp\appcrystalcore\crystalcore.exe"
+				OutputFile="debug\temp\appcrystalcore\crystalcore.exe"
 				LinkIncremental="2"
 				SuppressStartupBanner="TRUE"
 				AdditionalLibraryDirectories=""
 				IgnoreDefaultLibraryNames="LIBC"
 				GenerateDebugInformation="TRUE"
-				ProgramDatabaseFile=".\csdebug\temp\appcrystalcore/appcrystalcore.pdb"
+				ProgramDatabaseFile=".\debug\temp\appcrystalcore/appcrystalcore.pdb"
 				SubSystem="1"
 				TargetMachine="1"/>
 			<Tool
 				Name="VCMIDLTool"
-				TypeLibraryName=".\csdebug\temp\appcrystalcore/appcrystalcore.tlb"/>
+				TypeLibraryName=".\debug\temp\appcrystalcore/appcrystalcore.tlb"/>
 			<Tool
 				Name="VCPostBuildEventTool"
-				CommandLine="echo Moving output to CS root.
-copy &quot;$(TargetPath)&quot;  ..\..
-echo Moving output to MSVC Debug Bin.
-copy &quot;$(TargetPath)&quot;  csdebug\bin
+				CommandLine="echo Moving output to build root.
+copy &quot;$(TargetPath)&quot; ..\..
 "/>
 			<Tool
 				Name="VCPreBuildEventTool"/>
@@ -79,8 +77,8 @@ copy &quot;$(TargetPath)&quot;  csdebug\bin
 		</Configuration>
 		<Configuration
 			Name="Release|Win32"
-			OutputDirectory=".\csrelease\temp\appcrystalcore"
-			IntermediateDirectory=".\csrelease\temp\appcrystalcore"
+			OutputDirectory=".\release\temp\appcrystalcore"
+			IntermediateDirectory=".\release\temp\appcrystalcore"
 			ConfigurationType="1"
 			UseOfMFC="0"
 			ATLMinimizesCRunTimeLibraryUsage="FALSE"
@@ -94,14 +92,14 @@ copy &quot;$(TargetPath)&quot;  csdebug\bin
 				FavorSizeOrSpeed="1"
 				OmitFramePointers="TRUE"
 				OptimizeForProcessor="1"
-				AdditionalOptions=""
-				AdditionalIncludeDirectories="."
-				PreprocessorDefinitions="NDEBUG,_WINDOWS,WIN32,_WINDOWS,WIN32_VOLATILE,__CRYSTAL_SPACE__,CS_STRICT_SMART_POINTERS;CS_USE_NEW_RENDERER"
+				AdditionalOptions="/D &quot;CS_USE_NEW_RENDERER&quot;"
+				AdditionalIncludeDirectories=".,..\..,..\..\include"
+				PreprocessorDefinitions="NDEBUG,_WINDOWS,WIN32,_WINDOWS,WIN32_VOLATILE,__CRYSTAL_SPACE__"
 				RuntimeLibrary="2"
-				PrecompiledHeaderFile=".\csrelease\temp\appcrystalcore/appcrystalcore.pch"
-				AssemblerListingLocation=".\csrelease\temp\appcrystalcore/"
-				ObjectFile=".\csrelease\temp\appcrystalcore/"
-				ProgramDataBaseFileName=".\csrelease\temp\appcrystalcore/appcrystalcore.pdb"
+				PrecompiledHeaderFile=".\release\temp\appcrystalcore/appcrystalcore.pch"
+				AssemblerListingLocation=".\release\temp\appcrystalcore/"
+				ObjectFile=".\release\temp\appcrystalcore/"
+				ProgramDataBaseFileName=".\release\temp\appcrystalcore/appcrystalcore.pdb"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"
 				CompileAs="0"/>
@@ -111,24 +109,22 @@ copy &quot;$(TargetPath)&quot;  csdebug\bin
 				Name="VCLinkerTool"
 				AdditionalOptions=""
 				AdditionalDependencies="libcstool.lib libcsgfx.lib libcsgeom.lib libcsutil.lib libceltool.lib"
-				OutputFile="csrelease\temp\appcrystalcore\crystalcore.exe"
+				OutputFile="release\temp\appcrystalcore\crystalcore.exe"
 				LinkIncremental="1"
 				SuppressStartupBanner="TRUE"
 				AdditionalLibraryDirectories=""
 				IgnoreDefaultLibraryNames="LIBC"
-				ProgramDatabaseFile=".\csrelease\temp\appcrystalcore/appcrystalcore.pdb"
+				ProgramDatabaseFile=".\release\temp\appcrystalcore/appcrystalcore.pdb"
 				SubSystem="2"
 				OptimizeReferences="1"
 				TargetMachine="1"/>
 			<Tool
 				Name="VCMIDLTool"
-				TypeLibraryName=".\csrelease\temp\appcrystalcore/appcrystalcore.tlb"/>
+				TypeLibraryName=".\release\temp\appcrystalcore/appcrystalcore.tlb"/>
 			<Tool
 				Name="VCPostBuildEventTool"
-				CommandLine="echo Moving output to CS root.
-copy &quot;$(TargetPath)&quot;  ..\..
-echo Moving output to MSVC Release Bin.
-copy &quot;$(TargetPath)&quot;  csrelease\bin
+				CommandLine="echo Moving output to build root.
+copy &quot;$(TargetPath)&quot; ..\..
 "/>
 			<Tool
 				Name="VCPreBuildEventTool"/>
