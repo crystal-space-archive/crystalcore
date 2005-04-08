@@ -51,16 +51,18 @@ bool ccBehaviourBase::InitEntity (iSector* /*sector*/, iKeyValuePair* /*kvp*/)
 }
 
 bool ccBehaviourBase::SendMessage (const char* msg_id,
+	iCelPropertyClass* pc,
   	celData& ret, iCelParameterBlock* params, ...)
 {
   va_list arg;
   va_start (arg, params);
-  bool rc = SendMessageV (msg_id, ret, params, arg);
+  bool rc = SendMessageV (msg_id, pc, ret, params, arg);
   va_end (arg);
   return rc;
 }
 
 bool ccBehaviourBase::SendMessageV (const char* msg_id,
+	iCelPropertyClass* /*pc*/,
   	celData& ret, iCelParameterBlock* params, va_list arg)
 {
   csStringID id = pl->FetchStringID (msg_id);

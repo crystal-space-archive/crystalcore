@@ -109,8 +109,10 @@ public:
   virtual const char* GetName () const { return "cc_base"; }
   virtual iCelBlLayer* GetBehaviourLayer () const { return bl; }
   virtual bool SendMessage (const char* msg_id,
+  	iCelPropertyClass* pc,
   	celData& ret, iCelParameterBlock* params, ...);
   virtual bool SendMessageV (const char* msg_id,
+  	iCelPropertyClass* pc,
   	celData& ret, iCelParameterBlock* params, va_list arg);
   virtual void* GetInternalObject () { return 0; }
 };
