@@ -5,6 +5,8 @@ The history order is reversed so that new features are at the top.
 
 3-May-2005
 	- Jorrit fixed CC for all latest CEL and CS changes.
+	- Jorrit modified CC to use the new iPcZoneManager->Load() function
+	  in CEL. This replaces the level.xml parsing code.
 8-Apr-2005
 	- Jorrit fixed CC for the latest CEL changes.
 25-Mar-2005

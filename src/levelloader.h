@@ -56,12 +56,6 @@ private:
   csRefArray<iDocumentNode> docnodes;
   csHash<iDocumentNode*, csStrKey> docnodes_hash;
 
-  bool ParseRegion (iDocumentNode* regionnode, iCelRegion* region);
-  bool ParseZone (iDocumentNode* zonenode, iCelZone* zone,
-  	iPcZoneManager* zonemgr);
-  bool ParseStart (iDocumentNode* startnode,
-  	iPcZoneManager* zonemgr);
-
 public:
   /**
    * Initialize.
