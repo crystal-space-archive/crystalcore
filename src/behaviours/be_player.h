@@ -29,7 +29,7 @@
 
 class ccBehaviourLayer;
 struct iPcActorMove;
-struct iPcCamera;
+struct iPcDefaultCamera;
 struct iPcMesh;
 
 /**
@@ -77,8 +77,8 @@ private:
   // to avoid circular references and thus memory leaks).
   csWeakRef<iPcActorMove> pcactormove;
   iPcActorMove* GetActorMove ();
-  csWeakRef<iPcCamera> pccamera;
-  iPcCamera* GetCamera ();
+  csWeakRef<iPcDefaultCamera> pccamera;
+  iPcDefaultCamera* GetCamera ();
   csWeakRef<iPcMesh> pcmesh;
   iPcMesh* GetMesh ();
 

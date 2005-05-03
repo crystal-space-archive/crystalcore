@@ -54,7 +54,7 @@
 #include "celtool/initapp.h"
 #include "physicallayer/persist.h"
 #include "physicallayer/propclas.h"
-#include "propclass/camera.h"
+#include "propclass/defcam.h"
 #include "propclass/mesh.h"
 #include "propclass/input.h"
 #include "propclass/linmove.h"
@@ -140,7 +140,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   // Create our player entity.
   player = pl->CreateEntity ("ent_player", bl,
   	config->GetStr (cfgkey+"Behaviour", "cc_player"),
-	"pccamera",		// The player has a camera.
+	"pcdefaultcamera",	// The player has a camera.
 	"pcmesh",		// This is the mesh for the player.
 	"pclinearmovement",	// Movement system property class.
 	"pcactormove",		// Actor movement control.
@@ -149,7 +149,8 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   if (!player) return false;
 
   // Get the iPcCamera interface so that we can set the camera.
-  csRef<iPcCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (player, iPcCamera);
+  csRef<iPcDefaultCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (
+  	player, iPcDefaultCamera);
   // Get the zone manager from the level entity which should have been created
   // by now.
   csRef<iPcZoneManager> pczonemgr = CEL_QUERY_PROPCLASS_ENT (level,
@@ -157,21 +158,21 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   pccamera->SetZoneManager (pczonemgr, true, levelloader->GetStartRegion (),
   	levelloader->GetStartName ());
 
-  pccamera->SetMode (iPcCamera::firstperson);
+  pccamera->SetMode (iPcDefaultCamera::firstperson);
   pccamera->SetSpringParameters (
   	config->GetFloat (cfgkey+"firstperson.SpringCoef", 10.0f),
   	config->GetFloat (cfgkey+"firstperson.DampeningCoef", 0.1f),
   	config->GetFloat (cfgkey+"firstperson.SpringLength", 0.01f));
   pccamera->SetPitch (config->GetFloat (cfgkey+"firstperson.Pitch", -0.4f));
 
-  pccamera->SetMode (iPcCamera::thirdperson);
+  pccamera->SetMode (iPcDefaultCamera::thirdperson);
   pccamera->SetSpringParameters (
   	config->GetFloat (cfgkey+"thirdperson.SpringCoef", 3.5f),
   	config->GetFloat (cfgkey+"thirdperson.DampeningCoef", 0.25f),
   	config->GetFloat (cfgkey+"thirdperson.SpringLength", 0.01f));
   pccamera->SetPitch (config->GetFloat (cfgkey+"thirdperson.Pitch", -0.4f));
 
-  pccamera->SetMode (iPcCamera::m64_thirdperson);
+  pccamera->SetMode (iPcDefaultCamera::m64_thirdperson);
   pccamera->SetSpringParameters (
   	config->GetFloat (cfgkey+"m64_thirdperson.SpringCoef", 3.5f),
   	config->GetFloat (cfgkey+"m64_thirdperson.DampeningCoef", 0.25f),
@@ -183,7 +184,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   	config->GetFloat (cfgkey+"m64_thirdperson.TurnSpeed", 1.0f));
   pccamera->SetPitch (config->GetFloat (cfgkey+"m64_thirdperson.Pitch", -0.4f));
 
-  pccamera->SetMode (iPcCamera::lara_thirdperson);
+  pccamera->SetMode (iPcDefaultCamera::lara_thirdperson);
   pccamera->SetSpringParameters (
   	config->GetFloat (cfgkey+"lara_thirdperson.SpringCoef", 3.5f),
   	config->GetFloat (cfgkey+"lara_thirdperson.DampeningCoef", 0.25f),
@@ -197,7 +198,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   	config->GetFloat (cfgkey+"lara_thirdperson.SwingCoef", 0.7f));
   pccamera->SetPitch (config->GetFloat (cfgkey+"lara_thirdperson.Pitch", -0.4f));
 
-  pccamera->SetMode (iPcCamera::freelook);
+  pccamera->SetMode (iPcDefaultCamera::freelook);
   pccamera->SetSpringParameters (
   	config->GetFloat (cfgkey+"freelook.SpringCoef", 3.5f),
   	config->GetFloat (cfgkey+"freelook.DampeningCoef", 0.25f),
@@ -451,7 +452,7 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
 	CS_REQUEST_PLUGIN ("crystalspace.documentsystem.xmlread",
 		iDocumentSystem),
 	CS_REQUEST_PLUGIN ("cel.physicallayer", iCelPlLayer),
-	CS_REQUEST_PLUGIN ("cel.persistance.classic", iCelPersistance),
+	CS_REQUEST_PLUGIN ("cel.persistence.classic", iCelPersistence),
 	CS_REQUEST_PLUGIN ("cel.addons.celentity", iEntityLoader),
 	CS_REQUEST_PLUGIN ("crystalspace.collisiondetection.opcode",
 		iCollideSystem),
@@ -572,8 +573,8 @@ bool CrystalCore::Application ()
   // we will need in the game.
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.timer"))
     return ReportError ("Error loading pctimer factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.camera"))
-    return ReportError ("Error loading pccamera factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.defaultcamera"))
+    return ReportError ("Error loading pcdefaultcamera factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.mesh"))
     return ReportError ("Error loading pcmesh factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.solid"))

@@ -3,6 +3,8 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+3-May-2005
+	- Jorrit fixed CC for all latest CEL and CS changes.
 8-Apr-2005
 	- Jorrit fixed CC for the latest CEL changes.
 25-Mar-2005

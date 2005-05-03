@@ -27,7 +27,6 @@
 #include "csutil/csstring.h"
 #include "csutil/refarr.h"
 #include "csutil/hash.h"
-#include "csutil/hashhandlers.h"
 
 // CC Includes
 #include "application.h"
@@ -55,7 +54,7 @@ private:
   // is used to keep the references to our document nodes. The
   // hash is used for quick finding.
   csRefArray<iDocumentNode> docnodes;
-  csHash<iDocumentNode*, csStrKey, csConstCharHashKeyHandler> docnodes_hash;
+  csHash<iDocumentNode*, csStrKey> docnodes_hash;
 
   bool ParseRegion (iDocumentNode* regionnode, iCelRegion* region);
   bool ParseZone (iDocumentNode* zonenode, iCelZone* zone,

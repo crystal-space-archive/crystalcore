@@ -34,7 +34,7 @@
 #include "physicallayer/propclas.h"
 #include "physicallayer/entity.h"
 #include "propclass/actormove.h"
-#include "propclass/camera.h"
+#include "propclass/defcam.h"
 #include "propclass/zone.h"
 #include "propclass/mesh.h"
 
@@ -94,11 +94,11 @@ iPcActorMove* ccBehaviourPlayer::GetActorMove ()
   return pcactormove;
 }
 
-iPcCamera* ccBehaviourPlayer::GetCamera ()
+iPcDefaultCamera* ccBehaviourPlayer::GetCamera ()
 {
   if (!pccamera)
   {
-    pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcCamera);
+    pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcDefaultCamera);
     CS_ASSERT (pccamera != 0);
   }
   return pccamera;
