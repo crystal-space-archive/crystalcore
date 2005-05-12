@@ -825,9 +825,8 @@ if test -n "$ac_init_help"; then
 Optional Features:
   --disable-FEATURE       do not include FEATURE (same as --enable-FEATURE=no)
   --enable-FEATURE[=ARG]  include FEATURE [ARG=yes]
-  --enable-cstest         verify that the Crystal Space SDK is actually
-                          usable
- (default YES)
+  --enable-cstest         verify that the Crystal Space SDK is actually usable
+                          (default YES)
   --disable-cel-test      Do not try to compile and run a cel test program
   --enable-debug          build with debugging information (default NO)
 
@@ -835,28 +834,21 @@ Optional Packages:
   --with-PACKAGE[=ARG]    use PACKAGE [ARG=yes]
   --without-PACKAGE       do not use PACKAGE (same as --with-PACKAGE=no)
   --with-cppunit=dir      specify location of libcppunit if not detected
-                          automatically; searches
- dir/include, dir/lib, and
+                          automatically; searches dir/include, dir/lib, and
                           dir
   --without-cs            do not look for an installed Crystal Space SDK; this
-                          option is useful only
- if you need to perform
-                          routine maintenance tasks, such as generating
-                          project files or converting documentation, without
-                          having the Crystal Space
- SDK installed
+                          option is useful only if you need to perform routine
+                          maintenance tasks, such as generating project files
+                          or converting documentation, without having the
+                          Crystal Space SDK installed
   --with-cs-prefix=CRYSTAL_PREFIX
                           specify location of Crystal Space installation; this
-                          is the \$prefix
- value used when installing the SDK
+                          is the \$prefix value used when installing the SDK
   --without-cel           do not look for an installed Crystal Entity Layer
-                          SDK; this option is useful
- only if you need to
+                          SDK; this option is useful only if you need to
                           perform routine maintenance tasks, such as
-                          generating
- project files or converting
-                          documentation, without having the CEL SDK
- installed
+                          generating project files or converting
+                          documentation, without having the CEL SDK installed
   --with-cel-prefix=CEL_PREFIX
                           Prefix where to CEL is installed (optional)
 
@@ -5972,20 +5964,25 @@ fi
 
 
 #----------------------------------------------------------------------------
-# Check if the Crystal Space static plugins lib was built.
+# Check if the Crystal Space static plugins library was built.
 #----------------------------------------------------------------------------
-echo "$as_me:$LINENO: checking if Crystal Space static plugins are available" >&5
-echo $ECHO_N "checking if Crystal Space static plugins are available... $ECHO_C" >&6
-cc_have_crystal_static=no
-for m in $CRYSTAL_AVAILABLE_LIBS; do
-    if test crystalspace_staticplugins = "$m"; then
+if test $with_cs != no; then
+  echo "$as_me:$LINENO: checking for Crystal Space static plugins" >&5
+echo $ECHO_N "checking for Crystal Space static plugins... $ECHO_C" >&6
+  cc_have_crystal_static=no
+  for m in $CRYSTAL_AVAILABLE_LIBS; do
+      if test crystalspace_staticplugins = "$m"; then
   cc_have_crystal_static=yes
-	break
+	  break
 fi
 
-done
-echo "$as_me:$LINENO: result: $cc_have_crystal_static" >&5
+  done
+  echo "$as_me:$LINENO: result: $cc_have_crystal_static" >&5
 echo "${ECHO_T}$cc_have_crystal_static" >&6
+else
+  cc_have_crystal_static=no
+fi
+
 
 #----------------------------------------------------------------------------
 # Check for Crystal Entity Layer (CEL)
@@ -6647,20 +6644,25 @@ fi
 
 
 #----------------------------------------------------------------------------
-# Check if the CEL static plugins lib was built.
+# Check if the CEL static plugins library was built.
 #----------------------------------------------------------------------------
-echo "$as_me:$LINENO: checking if CEL static plugins are available" >&5
-echo $ECHO_N "checking if CEL static plugins are available... $ECHO_C" >&6
-cc_have_cel_static=no
-for m in $CEL_AVAILABLE_LIBS; do
-    if test cel_staticplugins = "$m"; then
+if test $with_cel != no; then
+  echo "$as_me:$LINENO: checking for CEL static plugins" >&5
+echo $ECHO_N "checking for CEL static plugins... $ECHO_C" >&6
+  cc_have_cel_static=no
+  for m in $CEL_AVAILABLE_LIBS; do
+      if test cel_staticplugins = "$m"; then
   cc_have_cel_static=yes
-	break
+	  break
 fi
 
-done
-echo "$as_me:$LINENO: result: $cc_have_cel_static" >&5
+  done
+  echo "$as_me:$LINENO: result: $cc_have_cel_static" >&5
 echo "${ECHO_T}$cc_have_cel_static" >&6
+else
+  cc_have_cel_static=no
+fi
+
 
 if test $cc_have_cel_static != no && test $cc_have_crystal_static != no; then
   cs_build_prop_val="yes"

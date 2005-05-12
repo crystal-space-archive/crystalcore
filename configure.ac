@@ -88,16 +88,18 @@ AS_IF([test $with_cs != no],
 ])], [crystalspace])])
 
 #----------------------------------------------------------------------------
-# Check if the Crystal Space static plugins lib was built.
+# Check if the Crystal Space static plugins library was built.
 #----------------------------------------------------------------------------
-AC_MSG_CHECKING([if Crystal Space static plugins are available])
-cc_have_crystal_static=no
-for m in $CRYSTAL_AVAILABLE_LIBS; do
-    AS_IF([test crystalspace_staticplugins = "$m"],
-	[cc_have_crystal_static=yes
-	break])
-done
-AC_MSG_RESULT([$cc_have_crystal_static])
+AS_IF([test $with_cs != no],
+  [AC_MSG_CHECKING([for Crystal Space static plugins])
+  cc_have_crystal_static=no
+  for m in $CRYSTAL_AVAILABLE_LIBS; do
+      AS_IF([test crystalspace_staticplugins = "$m"],
+	  [cc_have_crystal_static=yes
+	  break])
+  done
+  AC_MSG_RESULT([$cc_have_crystal_static])],
+  [cc_have_crystal_static=no])
 
 #----------------------------------------------------------------------------
 # Check for Crystal Entity Layer (CEL)
@@ -121,16 +123,18 @@ AC_DEFINE_UNQUOTED([CEL_PLUGIN_DIR], ["$CEL_PLUGIN_DIR"],
 ])
 
 #----------------------------------------------------------------------------
-# Check if the CEL static plugins lib was built.
+# Check if the CEL static plugins library was built.
 #----------------------------------------------------------------------------
-AC_MSG_CHECKING([if CEL static plugins are available])
-cc_have_cel_static=no
-for m in $CEL_AVAILABLE_LIBS; do
-    AS_IF([test cel_staticplugins = "$m"],
-	[cc_have_cel_static=yes
-	break])
-done
-AC_MSG_RESULT([$cc_have_cel_static])
+AS_IF([test $with_cel != no],
+  [AC_MSG_CHECKING([for CEL static plugins])
+  cc_have_cel_static=no
+  for m in $CEL_AVAILABLE_LIBS; do
+      AS_IF([test cel_staticplugins = "$m"],
+	  [cc_have_cel_static=yes
+	  break])
+  done
+  AC_MSG_RESULT([$cc_have_cel_static])],
+  [cc_have_cel_static=no])
 
 AS_IF([test $cc_have_cel_static != no && test $cc_have_crystal_static != no],
   [CS_EMIT_BUILD_PROPERTY([HAVE_STATIC_PLUGINS], [yes])])

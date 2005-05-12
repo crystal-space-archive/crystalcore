@@ -6,6 +6,9 @@ The history order is reversed so that new features are at the top.
 12-May-2005
 	- Eric Sunshine copied over the Jam files from the masters in the CS
 	  repository to fix some more problems resulting from recent changes.
+	- Eric Sunshine updated configure.ac so that the Crystal Space "Python"
+	  and "static plugin" tests are not run if --without-cs has been
+	  specified.
 11-May-2005
 	- res updated mk/jam and mk/autoconf with the master copies from CS
 	  (resp. CEL for cel.m4).
