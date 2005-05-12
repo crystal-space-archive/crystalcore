@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+12-May-2005
+	- Eric Sunshine copied over the Jam files from the masters in the CS
+	  repository to fix some more problems resulting from recent changes.
 11-May-2005
 	- res updated mk/jam and mk/autoconf with the master copies from CS
 	  (resp. CEL for cel.m4).
