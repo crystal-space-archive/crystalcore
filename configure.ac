@@ -88,6 +88,18 @@ AS_IF([test $with_cs != no],
 ])], [crystalspace])])
 
 #----------------------------------------------------------------------------
+# Check if the Crystal Space static plugins lib was built.
+#----------------------------------------------------------------------------
+AC_MSG_CHECKING([if Crystal Space static plugins are available])
+cc_have_crystal_static=no
+for m in $CRYSTAL_AVAILABLE_LIBS; do
+    AS_IF([test crystalspace_staticplugins = "$m"],
+	[cc_have_crystal_static=yes
+	break])
+done
+AC_MSG_RESULT([$cc_have_crystal_static])
+
+#----------------------------------------------------------------------------
 # Check for Crystal Entity Layer (CEL)
 #----------------------------------------------------------------------------
 AC_ARG_WITH([cel], [AC_HELP_STRING([--without-cel],
@@ -98,7 +110,7 @@ AC_ARG_WITH([cel], [AC_HELP_STRING([--without-cel],
 AS_IF([test -z "$with_cel"], [with_cel=yes])
 
 AS_IF([test $with_cel != no],
-[CS_PATH_CEL([0.99], [],
+[CS_PATH_CEL_EMIT([0.99], [],
   [AC_MSG_ERROR([
 *** CEL could not be found. The latest version is always available from
 *** http://cel.sourceforge.net/
@@ -107,6 +119,21 @@ AC_DEFINE([USE_CEL], [], [Define to enable CEL.])
 AC_DEFINE_UNQUOTED([CEL_PLUGIN_DIR], ["$CEL_PLUGIN_DIR"],
   [Define with path to CEL plugins.])
 ])
+
+#----------------------------------------------------------------------------
+# Check if the CEL static plugins lib was built.
+#----------------------------------------------------------------------------
+AC_MSG_CHECKING([if CEL static plugins are available])
+cc_have_cel_static=no
+for m in $CEL_AVAILABLE_LIBS; do
+    AS_IF([test cel_staticplugins = "$m"],
+	[cc_have_cel_static=yes
+	break])
+done
+AC_MSG_RESULT([$cc_have_cel_static])
+
+AS_IF([test $cc_have_cel_static != no && test $cc_have_crystal_static != no],
+  [CS_EMIT_BUILD_PROPERTY([HAVE_STATIC_PLUGINS], [yes])])
 
 #----------------------------------------------------------------------------
 # Package configuration switches.

@@ -3,13 +3,13 @@
 /* Define with path to CEL plugins. */
 #undef CEL_PLUGIN_DIR
 
-/* define when compiling for MacOS/X */
+/* Define when compiling for MacOS/X */
 #undef CS_PLATFORM_MACOSX
 
-/* define when compiling for Unix and Unix-like (i.e. MacOS/X) */
+/* Define when compiling for Unix and Unix-like (i.e. MacOS/X) */
 #undef CS_PLATFORM_UNIX
 
-/* define when compiling for Win32 */
+/* Define when compiling for Win32 */
 #undef CS_PLATFORM_WIN32
 
 /* Define to the address where bug reports for this package should be sent. */

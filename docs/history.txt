@@ -3,6 +3,11 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+11-May-2005
+	- res updated mk/jam and mk/autoconf with the master copies from CS
+	  (resp. CEL for cel.m4).
+	- res added a crystalcore with statically linked plugins (utilizing
+	  the recently added static plugin library helpers).
 3-May-2005
 	- Jorrit fixed CC for all latest CEL and CS changes.
 	- Jorrit modified CC to use the new iPcZoneManager->Load() function
