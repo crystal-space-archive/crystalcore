@@ -827,7 +827,8 @@ Optional Features:
   --enable-FEATURE[=ARG]  include FEATURE [ARG=yes]
   --enable-cstest         verify that the Crystal Space SDK is actually usable
                           (default YES)
-  --disable-cel-test      Do not try to compile and run a cel test program
+  --enable-celtest        verify that the CEL SDK is actually usable (default
+                          YES)
   --enable-debug          build with debugging information (default NO)
 
 Optional Packages:
@@ -850,7 +851,8 @@ Optional Packages:
                           generating project files or converting
                           documentation, without having the CEL SDK installed
   --with-cel-prefix=CEL_PREFIX
-                          Prefix where to CEL is installed (optional)
+                          specify location of CEL installation; this is the
+                          \$prefix value used when installing the SDK
 
 Some influential environment variables:
   CC          C compiler command
@@ -862,7 +864,7 @@ Some influential environment variables:
   CXX         C++ compiler command
   CXXFLAGS    C++ compiler flags
   CRYSTAL     Prefix Where Crystal Space is installed
-  CEL         Prefix Where CEL is installed
+  CEL         Prefix where CEL is installed
 
 Use these variables to override the choices made by `configure' or to help
 it to find libraries and programs with nonstandard names/locations.
@@ -6000,6 +6002,7 @@ fi
 
 if test $with_cel != no; then
 
+
 # Check whether --with-cel-prefix or --without-cel-prefix was given.
 if test "${with_cel_prefix+set}" = set; then
   withval="$with_cel_prefix"
@@ -6007,15 +6010,13 @@ if test "${with_cel_prefix+set}" = set; then
     export CEL
 fi;
 
-# Check whether --enable-cel-test or --disable-cel-test was given.
-if test "${enable_cel_test+set}" = set; then
-  enableval="$enable_cel_test"
-  enable_celtest="$enableval"
-else
-  enable_celtest="no"
-fi;
+# Check whether --enable-celtest or --disable-celtest was given.
+if test "${enable_celtest+set}" = set; then
+  enableval="$enable_celtest"
 
-no_cel=no
+else
+  enable_celtest=yes
+fi;
 
 # Try to find an installed cel-config.
 cel_path=''
@@ -6237,9 +6238,9 @@ fi
 
 if test "$cel_sdk" = yes && test "$enable_celtest" = yes; then
   if test "" != yes; then
-  echo "$as_me:$LINENO: checking if Crystal Space SDK is usable" >&5
-echo $ECHO_N "checking if Crystal Space SDK is usable... $ECHO_C" >&6
-if test "${cel_cv_crystal_sdk+set}" = set; then
+  echo "$as_me:$LINENO: checking if CEL SDK is usable" >&5
+echo $ECHO_N "checking if CEL SDK is usable... $ECHO_C" >&6
+if test "${cel_cv_cel_sdk+set}" = set; then
   echo $ECHO_N "(cached) $ECHO_C" >&6
 else
   ac_ext=cc
@@ -6310,9 +6311,9 @@ fi
     cs_lflags_test=`echo $cs_lflags_test | sed 'y%#% %'`
     cs_libs_test=`echo $cs_libs_test | sed 'y%#% %'`
 
-	CXXFLAGS="$cs_cflags_test  $cs_cflags_save"
+	CXXFLAGS="$cs_cflags_test $CRYSTAL_CFLAGS $cs_cflags_save"
 	LDFLAGS="$cs_lflags_test  $cs_lflags_save"
-	LIBS="$cs_libs_test  $cs_libs_save"
+	LIBS="$cs_libs_test $CRYSTAL_LIBS $cs_libs_save"
 	cat >conftest.$ac_ext <<_ACEOF
 /* confdefs.h.  */
 _ACEOF
@@ -6321,11 +6322,10 @@ cat >>conftest.$ac_ext <<_ACEOF
 /* end confdefs.h.  */
 #include <cssysdef.h>
 	    #include <physicallayer/entity.h>
-	    CS_IMPLEMENT_APPLICATION
 int
 main ()
 {
-/* TODO a nice testapp... */
+/* TODO write a suitable test */
   ;
   return 0;
 }
@@ -6378,23 +6378,23 @@ ac_compiler_gnu=$ac_cv_c_compiler_gnu
 
 
     if test $cs_build_ok = yes; then
-  cs_build_cflags=`echo x$cs_cflags_test  | sed 's/^x//;s/   */ /g;s/^ //;s/ $//'`
+  cs_build_cflags=`echo x$cs_cflags_test $CRYSTAL_CFLAGS | sed 's/^x//;s/   */ /g;s/^ //;s/ $//'`
 	cs_build_lflags=`echo x$cs_lflags_test  | sed 's/^x//;s/   */ /g;s/^ //;s/ $//'`
-	cs_build_libs=`echo x$cs_libs_test  | sed 's/^x//;s/   */ /g;s/^ //;s/ $//'`
-	cel_cv_crystal_sdk=yes
-		cel_cv_crystal_sdk_cflags=$cs_build_cflags
-		cel_cv_crystal_sdk_lflags=$cs_build_lflags
-		cel_cv_crystal_sdk_libs=$cs_build_libs
+	cs_build_libs=`echo x$cs_libs_test $CRYSTAL_LIBS | sed 's/^x//;s/   */ /g;s/^ //;s/ $//'`
+	cel_cv_cel_sdk=yes
+		cel_cv_cel_sdk_cflags=$cs_build_cflags
+		cel_cv_cel_sdk_lflags=$cs_build_lflags
+		cel_cv_cel_sdk_libs=$cs_build_libs
 else
-  cel_cv_crystal_sdk=no
+  cel_cv_cel_sdk=no
 fi
 
 fi
-echo "$as_me:$LINENO: result: $cel_cv_crystal_sdk" >&5
-echo "${ECHO_T}$cel_cv_crystal_sdk" >&6
+echo "$as_me:$LINENO: result: $cel_cv_cel_sdk" >&5
+echo "${ECHO_T}$cel_cv_cel_sdk" >&6
 else
-  echo "$as_me:$LINENO: checking if Crystal Space SDK is usable" >&5
-echo $ECHO_N "checking if Crystal Space SDK is usable... $ECHO_C" >&6
+  echo "$as_me:$LINENO: checking if CEL SDK is usable" >&5
+echo $ECHO_N "checking if CEL SDK is usable... $ECHO_C" >&6
 	    ac_ext=cc
 ac_cpp='$CXXCPP $CPPFLAGS'
 ac_compile='$CXX -c $CXXFLAGS $CPPFLAGS conftest.$ac_ext >&5'
@@ -6463,9 +6463,9 @@ fi
     cs_lflags_test=`echo $cs_lflags_test | sed 'y%#% %'`
     cs_libs_test=`echo $cs_libs_test | sed 'y%#% %'`
 
-	CXXFLAGS="$cs_cflags_test  $cs_cflags_save"
+	CXXFLAGS="$cs_cflags_test $CRYSTAL_CFLAGS $cs_cflags_save"
 	LDFLAGS="$cs_lflags_test  $cs_lflags_save"
-	LIBS="$cs_libs_test  $cs_libs_save"
+	LIBS="$cs_libs_test $CRYSTAL_LIBS $cs_libs_save"
 	cat >conftest.$ac_ext <<_ACEOF
 /* confdefs.h.  */
 _ACEOF
@@ -6474,11 +6474,10 @@ cat >>conftest.$ac_ext <<_ACEOF
 /* end confdefs.h.  */
 #include <cssysdef.h>
 	    #include <physicallayer/entity.h>
-	    CS_IMPLEMENT_APPLICATION
 int
 main ()
 {
-/* TODO a nice testapp... */
+/* TODO write a suitable test */
   ;
   return 0;
 }
@@ -6531,27 +6530,27 @@ ac_compiler_gnu=$ac_cv_c_compiler_gnu
 
 
     if test $cs_build_ok = yes; then
-  cs_build_cflags=`echo x$cs_cflags_test  | sed 's/^x//;s/   */ /g;s/^ //;s/ $//'`
+  cs_build_cflags=`echo x$cs_cflags_test $CRYSTAL_CFLAGS | sed 's/^x//;s/   */ /g;s/^ //;s/ $//'`
 	cs_build_lflags=`echo x$cs_lflags_test  | sed 's/^x//;s/   */ /g;s/^ //;s/ $//'`
-	cs_build_libs=`echo x$cs_libs_test  | sed 's/^x//;s/   */ /g;s/^ //;s/ $//'`
-	cel_cv_crystal_sdk=yes
-		cel_cv_crystal_sdk_cflags=$cs_build_cflags
-		cel_cv_crystal_sdk_lflags=$cs_build_lflags
-		cel_cv_crystal_sdk_libs=$cs_build_libs
+	cs_build_libs=`echo x$cs_libs_test $CRYSTAL_LIBS | sed 's/^x//;s/   */ /g;s/^ //;s/ $//'`
+	cel_cv_cel_sdk=yes
+		cel_cv_cel_sdk_cflags=$cs_build_cflags
+		cel_cv_cel_sdk_lflags=$cs_build_lflags
+		cel_cv_cel_sdk_libs=$cs_build_libs
 else
-  cel_cv_crystal_sdk=no
+  cel_cv_cel_sdk=no
 fi
 
-	    echo "$as_me:$LINENO: result: $cel_cv_crystal_sdk" >&5
-echo "${ECHO_T}$cel_cv_crystal_sdk" >&6
+	    echo "$as_me:$LINENO: result: $cel_cv_cel_sdk" >&5
+echo "${ECHO_T}$cel_cv_cel_sdk" >&6
 fi
 
-    if test $cel_cv_crystal_sdk = yes; then
+    if test $cel_cv_cel_sdk = yes; then
   :
 else
-  cel_cv_crystal_sdk_cflags=''
-	cel_cv_crystal_sdk_lflags=''
-	cel_cv_crystal_sdk_libs=''
+  cel_cv_cel_sdk_cflags=''
+	cel_cv_cel_sdk_lflags=''
+	cel_cv_cel_sdk_libs=''
 	cel_sdk=no
 fi
 
