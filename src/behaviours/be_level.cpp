@@ -104,7 +104,9 @@ bool ccBehaviourLevel::SendMessage (csStringID msg_id,
   else if (msg_id == id_pczonemanager_errorloading)
   {
     return bl->GetApplication ()->ReportError (
-    	"Error loading level! You can download the levels from\nftp://sunsite.dk/pub/projects/crystal/crystalcore. See instructions in README.TXT.");
+    	"Error loading level! You can download the levels from:\n"
+	"http://www.crystalspace3d.org/support/crystalcore/\n"
+	"See instructions in README.TXT.");
   }
   return false;
 }

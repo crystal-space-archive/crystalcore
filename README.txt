@@ -72,7 +72,7 @@ in the crystalcore/mk/msvc directory.
 
 Before running Crystal Core you need to get the data files from:
 
-  ftp://sunsite.dk/pub/projects/crystal/crystalcore/
+  http://www.crystalspace3d.org/support/crystalcore/
 
 The following files must be downloaded and placed in the appropriate folder:
 

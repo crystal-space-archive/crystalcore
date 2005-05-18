@@ -3,6 +3,12 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+18-May-2005
+	- Eric Sunshine moved the downloadable `crystalcore' resources to
+	  http://www.crystalspace.org/support/crystalcore/ from
+	  ftp://sunsite.dk/projects/crystal/crystalcore/ since some people
+	  still have trouble accessing sunsite.dk (and because sunsite.dk isn't
+	  always reliable).
 15-May-2005
 	- Grabbed new copy of cel.m4 in order to fix numerous errors in the
 	  previous version.

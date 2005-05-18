@@ -224,7 +224,9 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
 	config->GetStr (cfgkey+"ModelFile", "/cc/models/box"));
   if (!pcmesh->GetMesh ())
     return ReportError (
-    	"Error loading model! You can download the models from\nftp://sunsite.dk/pub/projects/crystal/crystalcore. See instructions in README.TXT.");
+    	"Error loading model! You can download the models from:\n"
+	"http://www.crystalspace3d.org/support/crystalcore/\n"
+	"See instructions in README.TXT.");
 
   if (pczonemgr->PointMesh (pcmesh, levelloader->GetStartRegion (),
   	levelloader->GetStartName ()))
@@ -509,8 +511,11 @@ bool CrystalCore::CheckMountVersions ()
       if (desired_version != version)
       {
         success = false;
-        ReportError ("Version mismatch for '%s.zip': wanted %d but we got %d!\nGet the right version from ftp://sunsite.dk/pub/projects/crystal/crystalcore",
-		it->GetKey (true), desired_version, version);
+        ReportError (
+	  "Version mismatch for '%s.zip': wanted %d but found %d!\n"
+	  "Get the proper version from:\n"
+	  "http://www.crystalspace3d.org/support/crystalcore/",
+	  it->GetKey (true), desired_version, version);
       }
     }
 
