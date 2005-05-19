@@ -245,7 +245,6 @@ void ccBehaviourPlayer::Teleport ()
   // not yet in memory. We need a better teleport function in the future
   // that doesn't have this limitation.
 
-  csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (entity, iPcMesh);
   csRef<iPcZoneManager> pczonemanager = CEL_QUERY_PROPCLASS_ENT (
     	bl->GetApplication ()->GetLevelEntity (),
     	iPcZoneManager);
@@ -267,7 +266,7 @@ void ccBehaviourPlayer::Teleport ()
   }
   curidx++;
   if (curidx >= regionnames.Length ()) curidx = 0;
-  if (pczonemanager->PointMesh (pcmesh, regionnames.Get (curidx),
+  if (pczonemanager->PointMesh (entity->GetName (), regionnames.Get (curidx),
   	startnames.Get (curidx)) != CEL_ZONEERROR_OK)
     bl->GetApplication ()->ReportError (
       	"Error teleporting to region '%s' (start '%s')!",

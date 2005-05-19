@@ -70,7 +70,8 @@ bool ccBehaviourTeleport::SendMessage (csStringID msg_id,
     	bl->GetApplication ()->GetLevelEntity (),
     	iPcZoneManager);
     csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (player, iPcMesh);
-    if (pczonemanager->PointMesh (pcmesh, destregion, 0) != CEL_ZONEERROR_OK)
+    if (pczonemanager->PointMesh (player->GetName (), destregion, 0)
+    	!= CEL_ZONEERROR_OK)
     {
       printf ("FATAL ERROR! Can't teleport to region '%s'!\n",
       	(const char*)destregion);

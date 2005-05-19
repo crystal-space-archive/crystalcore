@@ -3,6 +3,8 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+19-May-2005
+	- Jorrit fixed CC for latest CEL changes.
 18-May-2005
 	- Eric Sunshine moved the downloadable `crystalcore' resources to
 	  http://www.crystalspace.org/support/crystalcore/ from

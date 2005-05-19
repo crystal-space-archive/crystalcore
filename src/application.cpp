@@ -228,7 +228,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
 	"http://www.crystalspace3d.org/support/crystalcore/\n"
 	"See instructions in README.TXT.");
 
-  if (pczonemgr->PointMesh (pcmesh, levelloader->GetStartRegion (),
+  if (pczonemgr->PointMesh (player->GetName (), levelloader->GetStartRegion (),
   	levelloader->GetStartName ()))
     return ReportError ("Can't find region or start position in region!");
 
