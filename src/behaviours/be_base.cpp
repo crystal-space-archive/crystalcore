@@ -24,7 +24,7 @@
 #include "be_base.h"
 #include "../application.h"
 
-CS_LEAKGUARD_IMPLEMENT (ccBehaviourBase)
+CS_LEAKGUARD_IMPLEMENT (ccBehaviourBase);
 
 SCF_IMPLEMENT_IBASE (ccBehaviourBase)
   SCF_IMPLEMENTS_INTERFACE (iCelBehaviour)

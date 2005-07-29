@@ -22,6 +22,7 @@
 
 // CS Includes
 #include "csutil/scfstr.h"
+#include "csutil/databuf.h"
 #include "iutil/vfs.h"
 #include "iutil/document.h"
 #include "iutil/cfgmgr.h"

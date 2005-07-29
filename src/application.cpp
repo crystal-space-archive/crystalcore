@@ -29,6 +29,7 @@
 #include "csutil/cfgacc.h"
 #include "csutil/csstring.h"
 #include "csutil/syspath.h"
+#include "csutil/databuf.h"
 #include "cstool/collider.h"
 
 #include "iutil/event.h"

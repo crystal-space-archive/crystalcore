@@ -34,7 +34,7 @@
 #include "behaviours/be_teleport.h"
 #include "behaviours/be_comscreenctrl.h"
 
-CS_LEAKGUARD_IMPLEMENT (ccBehaviourLayer)
+CS_LEAKGUARD_IMPLEMENT (ccBehaviourLayer);
 
 SCF_IMPLEMENT_IBASE (ccBehaviourLayer)
   SCF_IMPLEMENTS_INTERFACE (iCelBlLayer)
