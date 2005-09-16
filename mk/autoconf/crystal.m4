@@ -56,7 +56,7 @@ AC_DEFUN([CS_PATH_CRYSTAL_CHECK],
 	value used when installing the SDK])],
 	[CRYSTAL="$withval"
 	export CRYSTAL])
-AC_ARG_VAR([CRYSTAL], [Prefix Where Crystal Space is installed])
+AC_ARG_VAR([CRYSTAL], [Prefix where Crystal Space is installed])
 AC_ARG_ENABLE([cstest],
     [AC_HELP_STRING([--enable-cstest],
 	[verify that the Crystal Space SDK is actually usable
@@ -104,7 +104,8 @@ AS_IF([test "$cs_sdk" = yes && test "$enable_cstest" = yes],
     [CS_CHECK_BUILD([if Crystal Space SDK is usable], [cs_cv_crystal_sdk],
 	[AC_LANG_PROGRAM(
 	    [#include <cssysdef.h>
-	    #include <csutil/csstring.h>],
+	    #include <csutil/csstring.h>
+	    csStaticVarCleanupFN csStaticVarCleanup;],
 	    [csString s; s << "Crystal Space";])],
 	[CS_CREATE_TUPLE([$CRYSTAL_CFLAGS],[],[$CRYSTAL_LIBS])], [C++],
 	[], [cs_sdk=no])])
