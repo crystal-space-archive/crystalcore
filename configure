@@ -825,9 +825,8 @@ if test -n "$ac_init_help"; then
 Optional Features:
   --disable-FEATURE       do not include FEATURE (same as --enable-FEATURE=no)
   --enable-FEATURE[=ARG]  include FEATURE [ARG=yes]
-  --enable-cstest         verify that the Crystal Space SDK is actually
-                          usable
- (default YES)
+  --enable-cstest         verify that the Crystal Space SDK is actually usable
+                          (default YES)
   --enable-celtest        verify that the CEL SDK is actually usable (default
                           YES)
   --enable-debug          build with debugging information (default NO)
@@ -836,32 +835,24 @@ Optional Packages:
   --with-PACKAGE[=ARG]    use PACKAGE [ARG=yes]
   --without-PACKAGE       do not use PACKAGE (same as --with-PACKAGE=no)
   --with-cppunit=dir      specify location of libcppunit if not detected
-                          automatically; searches
- dir/include, dir/lib, and
+                          automatically; searches dir/include, dir/lib, and
                           dir
   --without-cs            do not look for an installed Crystal Space SDK; this
-                          option is useful only
- if you need to perform
-                          routine maintenance tasks, such as generating
-                          project files or converting documentation, without
-                          having the Crystal Space
- SDK installed
+                          option is useful only if you need to perform routine
+                          maintenance tasks, such as generating project files
+                          or converting documentation, without having the
+                          Crystal Space SDK installed
   --with-cs-prefix=CRYSTAL_PREFIX
                           specify location of Crystal Space installation; this
-                          is the \$prefix
- value used when installing the SDK
+                          is the \$prefix value used when installing the SDK
   --without-cel           do not look for an installed Crystal Entity Layer
-                          SDK; this option is useful
- only if you need to
+                          SDK; this option is useful only if you need to
                           perform routine maintenance tasks, such as
-                          generating
- project files or converting
-                          documentation, without having the CEL SDK
- installed
+                          generating project files or converting
+                          documentation, without having the CEL SDK installed
   --with-cel-prefix=CEL_PREFIX
                           specify location of CEL installation; this is the
-                          \$prefix value used
- when installing the SDK
+                          \$prefix value used when installing the SDK
 
 Some influential environment variables:
   CC          C compiler command
