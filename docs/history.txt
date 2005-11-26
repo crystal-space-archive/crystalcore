@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+26-Sep-2005
+	- Jorrit started work on a screen system for the different screens
+	  in CC. Only the game screen is working for now.
 16-Sep-2005
 	- Jorrit fixed CC for latest CS configure changes.
 29-Jul-2005

@@ -2,7 +2,8 @@ SubDir TOP src ;
 
 Description crystalcore : "Crystal Core: FPS Demo Game for Crystal Space" ;
 Application crystalcore : [ Wildcard *.cpp *.h ]
-	[ Wildcard [ ConcatDirs behaviours ] : *.cpp *.h ] ;
+	[ Wildcard [ ConcatDirs behaviours ] : *.cpp *.h ]
+	[ Wildcard [ ConcatDirs screens ] : *.cpp *.h ] ;
 ExternalLibs crystalcore : CRYSTAL CEL ;
 
 if $(HAVE_STATIC_PLUGINS) = "yes"
@@ -10,7 +11,8 @@ if $(HAVE_STATIC_PLUGINS) = "yes"
   SubVariant static ;
   
   Application crystalcore_static : [ Wildcard *.cpp *.h ]
-	[ Wildcard [ ConcatDirs behaviours ] : *.cpp *.h ] ;
+	[ Wildcard [ ConcatDirs behaviours ] : *.cpp *.h ]
+	[ Wildcard [ ConcatDirs screens ] : *.cpp *.h ] ;
   CFlags crystalcore_static : [ FDefines CS_STATIC_LINKED ] ;
   LFlags crystalcore_static : -lcel_staticplugins -lcrystalspace_staticplugins ;
   LinkStaticPlugins crystalcore_static :

@@ -68,6 +68,9 @@
 #include "behaviourlayer.h"
 #include "levelloader.h"
 #include "behaviours/be_base.h"
+#include "screens/screen.h"
+#include "screens/startscreen.h"
+#include "screens/gamescreen.h"
 
 //------------------------------------------------------------------------
 
@@ -80,6 +83,7 @@ CrystalCore::CrystalCore () : csApplicationFramework()
 CrystalCore::~CrystalCore ()
 {
   delete levelloader;
+  delete screenmanager;
 }
 
 // Convenience function to get a csVector3 from a config file.
@@ -625,25 +629,18 @@ bool CrystalCore::Application ()
   // levels and entities in Crystal Core.
   levelloader = new ccLevelLoader (this);
 
-  // This is temporary. In the future we will start levels from within
-  // a game menu. But we don't have a menu system yet.
-  // First we check if there is a level file given on the commandline. If
-  // yes then we use that. Otherwise we use the level file as given
-  // in the 'CrystalCore.DefaultLevel' config. Note that the default level
-  // is a directory in which we will try to find 'level.xml'.
-  csRef<iCommandLineParser> cmdline = CS_QUERY_REGISTRY (object_reg,
-  	iCommandLineParser);
-  const char* level;
-  if (!(level = cmdline->GetName ()))
-    level = app_cfg->GetStr ("CrystalCore.DefaultLevel");
-  if (!StartLevel (level))
-    return ReportError ("Could not open level '%s'!", level);
+  // The screen manager.
+  screenmanager = new ccScreenManager ();
+  ccStartScreen* start_screen = new ccStartScreen (this);
+  screenmanager->RegisterScreen (start_screen);
+  start_screen->DecRef ();
+  ccGameScreen* game_screen = new ccGameScreen (this);
+  screenmanager->RegisterScreen (game_screen);
+  game_screen->DecRef ();
 
-  // Create our player.
-  if (!CreatePlayer (
-  	app_cfg->GetStr ("CrystalCore.Player.Name"),
-	app_cfg->GetStr ("CrystalCore.Player.Config")))
-    return ReportError ("Could not create our hero!");
+  // Activate the start menu.
+  if (!screenmanager->ActivateScreen ("ccGameScreen"))
+    return false;
 
   // This calls the default runloop. This will basically just keep
   // broadcasting process events to keep the game going.

@@ -52,6 +52,7 @@ struct iCollideSystem;
 struct iPcCamera;
 
 class ccLevelLoader;
+class ccScreenManager;
 
 /**
  * This is the main class of the Crystal Core project. It contains the
@@ -115,6 +116,11 @@ private:
    * Our Crystal Core specific level loader class.
    */
   ccLevelLoader* levelloader;
+
+  /**
+   * Screen manager.
+   */
+  ccScreenManager* screenmanager;
 
   /**
    * The entity loader.
