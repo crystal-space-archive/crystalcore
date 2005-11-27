@@ -80,10 +80,10 @@ csPtr<iDocument> ccLevelLoader::LoadXML (const char* file)
   return csPtr<iDocument> (doc);
 }
 
-bool ccLevelLoader::ParseLevel (iDocumentNode* levelnode,
+bool ccLevelLoader::ParseLevel (const char* levelfile,
 	iPcZoneManager* zonemgr)
 {
-  bool rc = zonemgr->Load (levelnode);
+  bool rc = zonemgr->Load (0, levelfile);
   if (!rc) return false;
 
   scfString regionname, startname;

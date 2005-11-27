@@ -31,8 +31,6 @@
 
 bool ccGameScreen::Activate ()
 {
-  // This is temporary. In the future we will start levels from within
-  // a game menu. But we don't have a menu system yet.
   // First we check if there is a level file given on the commandline. If
   // yes then we use that. Otherwise we use the level file as given
   // in the 'CrystalCore.DefaultLevel' config. Note that the default level
@@ -43,7 +41,7 @@ bool ccGameScreen::Activate ()
   const char* level;
   if (!(level = cmdline->GetName ()))
     level = cc->GetAppCfg ()->GetStr ("CrystalCore.DefaultLevel");
-  if (!cc->StartLevel (level))
+  if (!cc->StartLevel (level, "level.xml", "cc_level"))
     return cc->ReportError ("Could not open level '%s'!", level);
 
   // Create our player.
@@ -56,5 +54,6 @@ bool ccGameScreen::Activate ()
 
 void ccGameScreen::Deactivate ()
 {
+  cc->StopLevel ();
 }
 

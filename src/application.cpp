@@ -37,6 +37,7 @@
 #include "iutil/document.h"
 #include "iutil/cmdline.h"
 #include "iutil/csinput.h"
+#include "iutil/plugin.h"
 #include "iengine/engine.h"
 #include "iengine/sector.h"
 #include "iengine/region.h"
@@ -95,35 +96,37 @@ static csVector3 GetConfigVector (csConfigAccess& config,
   return v;
 }
 
-bool CrystalCore::StartLevel (const char* leveldir)
+bool CrystalCore::CreateGameManager ()
+{
+  gamemanager = pl->CreateEntity ("ent_gamemanager", bl, "cc_gamemanager",
+	(const char*)0);
+  if (!gamemanager) return false;
+  return true;
+}
+
+bool CrystalCore::StartLevel (const char* leveldir, const char* levelfile,
+    const char* behaviour, int loadingmode)
 {
   // Make 'leveldir' current vfs directory.
-  if (!vfs->ChDirAuto (leveldir, 0, 0, "level.xml"))
+  if (!vfs->ChDirAuto (leveldir, 0, 0, levelfile))
     return false;
-
-  // Load 'level.xml' there.
-  csRef<iDocument> leveldoc = levelloader->LoadXML ("level.xml");
-  if (!leveldoc)
-    return false;
-  csRef<iDocumentNode> levelnode = leveldoc->GetRoot ()->GetNode ("level");
-  if (!levelnode)
-    return ReportError ("level.xml in '%s' is not a valid level file!",
-    	leveldir);
 
   // To start a level we basically create the level entity,
   // assign it the cc_level behaviour and then setup the pczonemanager
   // property class which will load the actual levels.
-  level = pl->CreateEntity ("ent_level", bl, "cc_level",
+  level = pl->CreateEntity ("ent_level", bl, behaviour,
   	"pczonemanager",	// Keep level data in this property class.
-	0);
+	(const char*)0);
   if (!level) return false;
 
   // Now get the iPcZoneManager interface so we can setup the level.
   csRef<iPcZoneManager> zonemgr = CEL_QUERY_PROPCLASS_ENT (level,
   	iPcZoneManager);
+  
+  zonemgr->SetLoadingMode (loadingmode);
 
   // Create the levelloader to load our level.
-  if (!levelloader->ParseLevel (levelnode, zonemgr))
+  if (!levelloader->ParseLevel (levelfile, zonemgr))
     return false;
 
   return true;
@@ -150,7 +153,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
 	"pclinearmovement",	// Movement system property class.
 	"pcactormove",		// Actor movement control.
 	"pccommandinput",	// Keyboard movement.
-  	0);
+  	(const char*)0);
   if (!player) return false;
 
   // Get the iPcCamera interface so that we can set the camera.
@@ -290,6 +293,20 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   return true;
 }
 
+void CrystalCore::StopLevel ()
+{
+  if (player)
+  {
+    pl->RemoveEntity (player);
+    player = 0;
+  }
+  if (level)
+  {
+    pl->RemoveEntity (level);
+    level = 0;
+  }
+}
+
 bool CrystalCore::CreateEntityFromMap (const char* entityname, iSector* sector,
   	iKeyValuePair* kvp, iCelRegion* region)
 {
@@ -415,8 +432,7 @@ bool CrystalCore::OnKeyboard (iEvent &ev)
       // is by broadcasting a cscmdQuit event. That will cause the
       // main runloop to stop. To do that we get the event queue from
       // the object registry and then post the event.
-      csRef<iEventQueue> q = CS_QUERY_REGISTRY (object_reg, iEventQueue);
-      q->GetEventOutlet ()->Broadcast (cscmdQuit);
+      Exit ();
     }
   }
   return false;
@@ -476,6 +492,12 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
     return ReportError ("Can't setup event handler!");
 
   return true;
+}
+
+void CrystalCore::Exit ()
+{
+  csRef<iEventQueue> q = CS_QUERY_REGISTRY (object_reg, iEventQueue);
+  q->GetEventOutlet ()->Broadcast (cscmdQuit);
 }
 
 void CrystalCore::OnExit ()
@@ -603,15 +625,24 @@ bool CrystalCore::Application ()
     return ReportError ("Error loading pczonemanager factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.trigger"))
     return ReportError ("Error loading trigger factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.awswindow"))
+    return ReportError ("Error loading awswindow factory!");
 
   // Here we create an instance of our own behaviour layer and register
   // that to the physical layer.
   bl.AttachNew (new ccBehaviourLayer (this));
   pl->RegisterBehaviourLayer (bl);
+  object_reg->Register (bl, "iCelBlLayer");
 
-  // We also need to register it to the object registry.
-  if (!object_reg->Register (bl, "iCelBlLayer"))
-    return ReportError ("Can't register our behaviour layer!");
+  // Now create the XML behaviour layer as well.
+  csRef<iPluginManager> plugin_mgr = CS_QUERY_REGISTRY (object_reg,
+  	iPluginManager);
+  csRef<iCelBlLayer> blxml = CS_LOAD_PLUGIN (plugin_mgr,
+      "cel.behaviourlayer.xml", iCelBlLayer);
+  if (!blxml)
+    return ReportError ("Can't load XML behaviour layer!");
+  object_reg->Register (blxml, "blxml");
+  pl->RegisterBehaviourLayer (blxml);
 
   // Mount all VFS paths we need from crystalcore.cfg.
   if (!ProcessMounts ())
@@ -629,6 +660,10 @@ bool CrystalCore::Application ()
   // levels and entities in Crystal Core.
   levelloader = new ccLevelLoader (this);
 
+  // Create the game manager entity.
+  if (!CreateGameManager ())
+    return false;
+
   // The screen manager.
   screenmanager = new ccScreenManager ();
   ccStartScreen* start_screen = new ccStartScreen (this);
@@ -639,7 +674,7 @@ bool CrystalCore::Application ()
   game_screen->DecRef ();
 
   // Activate the start menu.
-  if (!screenmanager->ActivateScreen ("ccGameScreen"))
+  if (!screenmanager->ActivateScreen ("ccStartScreen"))
     return false;
 
   // This calls the default runloop. This will basically just keep

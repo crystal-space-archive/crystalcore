@@ -73,8 +73,10 @@ public:
    * Parse the given 'level' node and initialize the zone manager
    * with all data. Returns false on error. Error will be reported
    * already.
+   * This function assumes that the VFS directory is set to where
+   * the 'levelfile' is.
    */
-  bool ParseLevel (iDocumentNode* levelnode, iPcZoneManager* zonemgr);
+  bool ParseLevel (const char* levelfile, iPcZoneManager* zonemgr);
 
   /**
    * Return the start region as found in the parsed file. Returns 0 if

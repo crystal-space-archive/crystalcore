@@ -3,6 +3,24 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+27-Sep-2005
+	- Jorrit finished the basic operations of the screen manager
+	  in CC.
+	- Jorrit added a game manager entity for Crystal Core. This
+	  entity is responsible for managing the state of the game (which
+	  screen is active, if the user wants to exit, score system, ...)
+	- Jorrit changed CC to also load the XML behaviour layer.
+	- Jorrit added a working start screen to CC. The definition of
+	  this screen is in data/menus/startmenu.xml. The AWS definition
+	  of the window used for this screen is data/menus/startmenu.def.
+	- Jorrit reports: The behaviour layer of the game manager (called
+	  'ent_gamemanager') listens to events like 'cc_exit' and
+	  'cc_startgame'. Using the XML behaviour layer the menu system
+	  can use XML behaviours that listen to messages (triggers) from
+	  AWS and then translates those triggers in events for the
+	  game manager.
+	- Jorrit reports: currently the start window doesn't go away
+	  when starting the game yet.
 26-Sep-2005
 	- Jorrit started work on a screen system for the different screens
 	  in CC. Only the game screen is working for now.

@@ -35,6 +35,7 @@
 #include "physicallayer/entity.h"
 #include "physicallayer/pl.h"
 #include "behaviourlayer/bl.h"
+#include "propclass/zone.h"
 
 struct iObjectRegistry;
 struct iEvent;
@@ -106,6 +107,12 @@ private:
    * A pointer to our own behaviour layer.
    */
   csRef<iCelBlLayer> bl;
+
+  /**
+   * The reference to our game manager entity. This entity is responsible
+   * for switching between different states of the game.
+   */
+  csRef<iCelEntity> gamemanager;
 
   /**
    * The reference to our level entity. This is created by StartLevel().
@@ -213,6 +220,16 @@ public:
   iCelEntity* GetLevelEntity () const { return level; }
 
   /**
+   * Get the screen manager.
+   */
+  ccScreenManager* GetScreenManager () { return screenmanager; }
+
+  /**
+   * Exit the game.
+   */
+  void Exit ();
+  
+  /**
    * Final cleanup.
    */
   virtual void OnExit ();
@@ -237,7 +254,7 @@ public:
 
   /**
    * Start a level on the given vfs path. This function will load the
-   * level.xml file it can find in the given directory. This level
+   * given level file it can find in the given directory. This level
    * descriptor file will describe the zones, regions, and maps that
    * are needed to fire a level.
    * This function returns false if there is a failure to load the level.
@@ -247,8 +264,14 @@ public:
    * follows:
    *   <key name="CrystalCore.Entity" type="<type>" position="<x>,<y>,<z>" />
    * These are placed in a sector.
+   * \param leveldir is the VFS path of the level.
+   * \param levelfile is the name level file in that dir.
+   * \param behaviour is the name of the behaviour to use for the
+   *        level entity.
+   * \param the loading mode for the zone manager (CEL_ZONE_xxx).
    */
-  bool StartLevel (const char* leveldir);
+  bool StartLevel (const char* leveldir, const char* levelfile,
+      const char* behaviour, int loadingmode = CEL_ZONE_NORMAL);
 
   /**
    * Create the player entity.
@@ -256,6 +279,16 @@ public:
    * setup this player.
    */
   bool CreatePlayer (const char* playername, const char* configname);
+
+  /**
+   * Stop a game: remove the player and level.
+   */
+  void StopLevel ();
+
+  /**
+   * Create the game manager entity.
+   */
+  bool CreateGameManager ();
 
   /**
    * Create a entity (usually called from within StartLevel()).

@@ -32,6 +32,9 @@
  */
 class ccStartScreen : public ccScreen
 {
+private:
+  csRef<iCelEntity> menu_entity;
+
 public:
   /**
    * Initialize.
