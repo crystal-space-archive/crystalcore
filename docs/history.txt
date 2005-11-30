@@ -3,7 +3,10 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
-27-Sep-2005
+30-Nov-2005
+	- Jorrit changed the menu system in CC to use billboards instead
+	  of AWS.
+27-Nov-2005
 	- Jorrit finished the basic operations of the screen manager
 	  in CC.
 	- Jorrit added a game manager entity for Crystal Core. This
@@ -21,7 +24,7 @@ The history order is reversed so that new features are at the top.
 	  game manager.
 	- Jorrit reports: currently the start window doesn't go away
 	  when starting the game yet.
-26-Sep-2005
+26-Nov-2005
 	- Jorrit started work on a screen system for the different screens
 	  in CC. Only the game screen is working for now.
 16-Sep-2005
