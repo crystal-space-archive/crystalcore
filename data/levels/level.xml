@@ -1,44 +1,50 @@
-<level name="CC" description="Crystal Core Game Level">
-    <mount vfs="/cc/cave" real="$*data$/levels$/lev1_caves.zip" />
-    <mount vfs="/cc/entrance" real="$*data$/levels$/lev1_entrance_in.zip" />
-    <mount vfs="/cc/gccin" real="$*data$/levels$/lev1_gccin.zip" />
-    <mount vfs="/cc/terrain" real="$*data$/levels$/ac_terr.zip" />
-    <region name="cave">
-    	<!--<map
-		name="cave_entities"
-		path="/cc/cave"
-		file="cc_comcenter_in_entities.xml" />-->
+<level name="test" description="Crystal Core Game Level">
+    <mount vfs="/cc/comcenter_in" real="$*data$/levels$/cc_comcenter_in.zip" />
+    <mount vfs="/cc/ground" real="$*data$/levels$/cc_ground.zip" />
+    <mount vfs="/cc/ground_terr" real="$*data$/levels$/cc_ground_terr.zip" />
+    <mount vfs="/cc/lab" real="$*data$/levels$/cc_lab.zip" />
+    <mount vfs="/cc/textures" real="$*data$/levels$/textures.zip" />
+    <region name="comcenter_in">
     	<map
-		name="cave_world"
-		path="/cc/cave"
+		name="entities_comcenter_in"
+		path="/cc/entities"
+		file="cc_comcenter_in_entities.xml" />
+    	<map
+		name="world_comcenter_in"
+		path="/cc/comcenter_in"
 		file="world" />
     </region>
-    <region name="entrance">
+    <region name="ground">
     	<map
-		name="entrance_world"
-		path="/cc/entrance"
+		name="entities_ground"
+		path="/cc/entities"
+		file="cc_ground_entities.xml" />
+    	<map
+		name="world_ground_terr"
+		path="/cc/ground_terr"
+		file="world" />
+    	<map
+		name="world_ground"
+		path="/cc/ground"
 		file="world" />
     </region>
-    <region name="gccin">
+    <region name="lab">
     	<map
-		name="gccin_world"
-		path="/cc/gccin"
-		file="world" />
-    </region>
-    <region name="terrain">
+		name="entities_lab"
+		path="/cc/entities"
+		file="cc_lab_entities.xml" />
     	<map
-		name="terrain_world"
-		path="/cc/terrain"
+		name="world_lab"
+		path="/cc/lab"
 		file="world" />
     </region>
     <zone name="zone_all">
-    	<!--<region>cave</region>-->
-    	<region>gccin</region>
-	<!--<region>entrance</region>-->
-    	<!--<region>terrain</region>-->
+    	<region>comcenter_in</region>
+    	<region>ground</region>
+    	<region>lab</region>
     </zone>
     <start>
-    	<region>gccin</region>
+    	<region>comcenter_in</region>
 	<name>Camera</name>
     </start>
 </level>
