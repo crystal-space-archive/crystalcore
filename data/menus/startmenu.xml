@@ -5,13 +5,18 @@
 	    <keepimage />
         </texture>
         <texture name="doorred">
-	    <file>/cellib/images/doorred.png</file>
+	    <file>/lib/stdtex/fp2.png</file>
+	    <keepimage />
+        </texture>
+        <texture name="menu_bg">
+	    <file>/cc/menu_textures/menu_bg.png</file>
 	    <keepimage />
         </texture>
     </textures>
     <materials>
         <material name="doorred"> <texture>doorred</texture> </material>
         <material name="doorgreen"> <texture>doorgreen</texture> </material>
+        <material name="menu_bg"> <texture>menu_bg</texture> </material>
     </materials>
     <sector name="room">
     	<addon plugin="cel.addons.xmlscripts">
@@ -20,8 +25,25 @@
 
 	    <script name="menu">
 	        <event name="init">
+		    <createentity name="background" layer="blxml" behaviour="menu_bg" />
 		    <createentity name="start_button" layer="blxml" behaviour="start_button" />
 		    <createentity name="exit_button" layer="blxml" behaviour="exit_button" />
+		</event>
+	    </script>
+
+	    <script name="menu_bg">
+	        <event name="init">
+	            <createpropclass name="pcbillboard" />
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(name)" value="bg" />
+	            <property id="propid(materialname)" value="menu_bg" />
+	            <property id="propid(movable)" value="false" />
+	            <property id="propid(clickable)" value="false" />
+	            <property id="propid(restack)" value="false" />
+	            <property id="propid(width)" value="307200" />
+	            <property id="propid(height)" value="307200" />
+	            <property id="propid(x)" value="0" />
+	            <property id="propid(y)" value="0" />
 		</event>
 	    </script>
 
