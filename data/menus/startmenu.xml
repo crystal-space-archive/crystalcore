@@ -8,26 +8,211 @@
 	    <file>/lib/stdtex/fp2.png</file>
 	    <keepimage />
         </texture>
+        <texture name="menu_outside">
+	    <file>/cc/menu_textures/outside.png</file>
+	    <keepimage />
+        </texture>
         <texture name="menu_bg">
 	    <file>/cc/menu_textures/menu_bg.png</file>
+	    <keepimage />
+        </texture>
+        <texture name="menu_container">
+	    <file>/cc/menu_textures/menu_container.png</file>
+	    <keepimage />
+        </texture>
+        <texture name="menu_item_def">
+	    <file>/cc/menu_textures/menu_item_def.png</file>
+	    <keepimage />
+        </texture>
+        <texture name="menu_item_hit">
+	    <file>/cc/menu_textures/menu_item_hit.png</file>
 	    <keepimage />
         </texture>
     </textures>
     <materials>
         <material name="doorred"> <texture>doorred</texture> </material>
         <material name="doorgreen"> <texture>doorgreen</texture> </material>
+        <material name="menu_outside"> <texture>menu_outside</texture> </material>
         <material name="menu_bg"> <texture>menu_bg</texture> </material>
+        <material name="menu_container"> <texture>menu_container</texture> </material>
+        <material name="menu_item_def"> <texture>menu_item_def</texture> </material>
+        <material name="menu_item_hit"> <texture>menu_item_hit</texture> </material>
     </materials>
     <sector name="room">
     	<addon plugin="cel.addons.xmlscripts">
 	    <pcfactory>cel.pcfactory.billboard</pcfactory>
+	    <pcfactory>cel.pcfactory.properties</pcfactory>
+	    <pcfactory>cel.pcfactory.inventory</pcfactory>
 	    <layer>blxml</layer>
 
 	    <script name="menu">
 	        <event name="init">
 		    <createentity name="background" layer="blxml" behaviour="menu_bg" />
+		    <createentity name="outside" layer="blxml" behaviour="menu_outside" />
+		    <createentity name="menu_container" layer="blxml" behaviour="menu_container" />
 		    <createentity name="start_button" layer="blxml" behaviour="start_button" />
 		    <createentity name="exit_button" layer="blxml" behaviour="exit_button" />
+		    <createentity name="menu_item_start" layer="blxml" behaviour="menu_item_start" />
+		    <createentity name="menu_item_exit" layer="blxml" behaviour="menu_item_exit" />
+		</event>
+	    </script>
+
+	    <script name="menu_item">
+	        <event name="init">
+	            <createpropclass name="pcbillboard" />
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(name)" value="item" />
+	            <property id="propid(materialname)" value="menu_item_def" />
+	            <property id="propid(movable)" value="false" />
+	            <property id="propid(clickable)" value="true" />
+	            <property id="propid(restack)" value="false" />
+	            <property id="propid(width)" value="67000" />
+	            <property id="propid(height)" value="20000" />
+		    <inventory propclass="pc(menu_container,pcinventory)" />
+		    <inventory_add child="ent()" />
+		</event>
+	        <event name="moveto">
+		    <bb_move x="-75000" y="@y" delta="0" />
+		    <bb_move x="0" y="@y" delta="500" />
+		</event>
+	        <event name="pcbillboard_move">
+		    <expr eval="menu_container::selectmenu(item=ent())" />
+		</event>
+	    </script>
+
+	    <script name="menu_item_start">
+	    	<superscript name="menu_item" />
+	        <event name="init">
+		    <super />
+		    <expr eval="moveto(y=117000)" />
+		</event>
+	        <event name="pcbillboard_select">
+		    <print value="start" />
+		    <expr eval="menu_container::closemenu(event=cc_startgame)" />
+		</event>
+	    </script>
+
+	    <script name="menu_item_exit">
+	    	<superscript name="menu_item" />
+	        <event name="init">
+		    <super />
+		    <expr eval="moveto(y=137100)" />
+		</event>
+	        <event name="pcbillboard_select">
+		    <print value="exit" />
+		    <expr eval="menu_container::closemenu(event=cc_exit)" />
+		</event>
+	    </script>
+
+	    <script name="menu_container">
+	        <event name="init">
+		    <createpropclass name="pctimer" />
+	            <createpropclass name="pcproperties" />
+	            <createpropclass name="pcinventory" />
+	            <createpropclass name="pcbillboard" />
+
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(name)" value="cont" />
+	            <property id="propid(materialname)" value="menu_container" />
+	            <property id="propid(movable)" value="false" />
+	            <property id="propid(clickable)" value="false" />
+	            <property id="propid(restack)" value="false" />
+	            <property id="propid(width)" value="75000" />
+	            <property id="propid(height)" value="185000" />
+	            <property id="propid(x)" value="-75000" />
+	            <property id="propid(y)" value="90000" />
+		    <bb_move x="0" y="90000" delta="500" />
+
+		    <!-- Current selected menu item -->
+		    <var name="curmenu" value="''" />
+
+		    <!-- If this becomes filled then we fire this event in the timer -->
+		    <var name="exit_event" value="''" />
+
+		    <!-- Every few milliseconds we check if we're still on top of the
+		         current menu. If not we switch that menu back to old material -->
+		    <action propclass="pc(pctimer)" id="actid(WakeUp)">
+		    	<par id="parid(time)" value="100" />
+		    	<par id="parid(repeat)" value="true" />
+		    </action>
+		</event>
+
+		<!--
+		  Select a menu item. Parameter is @item which is the entity for the item.
+		  -->
+		<event name="selectmenu">
+		    <default propclass="pc(@item,pcbillboard)" />
+		    <property id="propid(materialnamefast)" value="menu_item_hit" />
+		    <if eval="?curmenu && ?curmenu != @item">
+		        <default propclass="pc(?curmenu,pcbillboard)" />
+		        <property id="propid(materialnamefast)" value="menu_item_def" />
+		    </if>
+		    <var name="curmenu" value="@item" />
+		</event>
+
+		<!--
+		  Close the menu and perform the specific event (in @event) on the game manager afterwards.
+		  -->
+		<event name="closemenu">
+		    <inventory propclass="pc(pcinventory)" />
+		    <lvar name="c" value="inventory_count()" />
+		    <while eval="#c>0" >
+		    	<lvar name="c" value="#c-1" />
+		        <lvar name="child" value="inventory_get(#c)" />
+			<lvar name="pcbb" value="pc(#child,pcbillboard)" />
+			<print value="'XXX'+#child" />
+			<lvar name="y" value="property(#pcbb,propid(y))" />
+			<bb_move pc="#pcbb" x="-75000" y="#y" delta="500" />
+		    </while>
+		    <!-- The timer in this entity will catch the exit_event and then
+		         handle this -->
+		    <var name="exit_event" value="@event" />
+		    <var name="exit_event_counter" value="5" />
+		</event>
+
+		<!--
+		  Check if we're still on top of the menu item.
+		  -->
+		<event name="pctimer_wakeup">
+		    <if eval="?exit_event">
+			<var name="exit_event_counter" value="?exit_event_counter-1" />
+		    	<if eval="?exit_event_counter<=0">
+		            <action propclass="pc(pctimer)" id="actid(Clear)" />
+		            <call entity="ent_gamemanager" event="?exit_event" />
+			    <stop />
+		        </if>
+		    </if>
+		    <if eval="?curmenu">
+			<lvar name="pcbb" value="pc(?curmenu,pcbillboard)" />
+		    	<lvar name="mx" value="bb_mousex()" />
+		    	<lvar name="my" value="bb_mousey()" />
+			<lvar name="cx" value="property(#pcbb,propid(x))" />
+			<lvar name="cy" value="property(#pcbb,propid(y))" />
+			<lvar name="cw" value="property(#pcbb,propid(width))" />
+			<lvar name="ch" value="property(#pcbb,propid(height))" />
+			<print value="#mx+' '+#my+' : '+#cx+','+#cy" />
+			<if eval="!(#mx>#cx && #mx<(#cx+#cw) && #my>#cy && #my<(#cy+#ch))">
+		            <default propclass="#pcbb" />
+		            <property id="propid(materialnamefast)" value="menu_item_def" />
+		            <var name="curmenu" value="''" />
+			</if>
+		    </if>
+		</event>
+	    </script>
+
+	    <script name="menu_outside">
+	        <event name="init">
+	            <createpropclass name="pcbillboard" />
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(name)" value="bg_outside" />
+	            <property id="propid(materialname)" value="menu_outside" />
+	            <property id="propid(movable)" value="false" />
+	            <property id="propid(clickable)" value="false" />
+	            <property id="propid(restack)" value="false" />
+	            <property id="propid(width)" value="179000" />
+	            <property id="propid(height)" value="144000" />
+	            <property id="propid(x)" value="88500" />
+	            <property id="propid(y)" value="105000" />
 		</event>
 	    </script>
 

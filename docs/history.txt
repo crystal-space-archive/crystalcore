@@ -8,6 +8,7 @@ The history order is reversed so that new features are at the top.
 	  Important! Crystal Core now depends on the presence of the
 	  CCDATA environment variable. This variable should point to the
 	  trunk/art directory inside Crystal Core SVN repository.
+	- Jorrit did more work on the menu system.
 30-Nov-2005
 	- Jorrit changed the menu system in CC to use billboards instead
 	  of AWS.
