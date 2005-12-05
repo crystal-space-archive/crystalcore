@@ -68,12 +68,16 @@
 	            <property id="propid(restack)" value="false" />
 	            <property id="propid(width)" value="67000" />
 	            <property id="propid(height)" value="20000" />
+	            <property id="propid(text_font_size)" value="20.0" />
+	            <property id="propid(text_font)" value="'/cc/fonts/Seized Future.ttf'" />
 		    <inventory propclass="pc(menu_container,pcinventory)" />
 		    <inventory_add child="ent()" />
 		</event>
-	        <event name="moveto">
+	        <event name="setup">
 		    <bb_move x="-75000" y="@y" delta="0" />
 		    <bb_move x="0" y="@y" delta="500" />
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(text)" value="@text" />
 		</event>
 	        <event name="pcbillboard_move">
 		    <expr eval="menu_container::selectmenu(item=ent())" />
@@ -84,7 +88,7 @@
 	    	<superscript name="menu_item" />
 	        <event name="init">
 		    <super />
-		    <expr eval="moveto(y=117000)" />
+		    <expr eval="setup(text='Start',y=117000)" />
 		</event>
 	        <event name="pcbillboard_select">
 		    <print value="start" />
@@ -96,7 +100,7 @@
 	    	<superscript name="menu_item" />
 	        <event name="init">
 		    <super />
-		    <expr eval="moveto(y=137100)" />
+		    <expr eval="setup(text='Exit',y=137100)" />
 		</event>
 	        <event name="pcbillboard_select">
 		    <print value="exit" />
@@ -160,7 +164,6 @@
 		    	<lvar name="c" value="#c-1" />
 		        <lvar name="child" value="inventory_get(#c)" />
 			<lvar name="pcbb" value="pc(#child,pcbillboard)" />
-			<print value="'XXX'+#child" />
 			<lvar name="y" value="property(#pcbb,propid(y))" />
 			<bb_move pc="#pcbb" x="-75000" y="#y" delta="500" />
 		    </while>
@@ -190,7 +193,6 @@
 			<lvar name="cy" value="property(#pcbb,propid(y))" />
 			<lvar name="cw" value="property(#pcbb,propid(width))" />
 			<lvar name="ch" value="property(#pcbb,propid(height))" />
-			<print value="#mx+' '+#my+' : '+#cx+','+#cy" />
 			<if eval="!(#mx>#cx && #mx<(#cx+#cw) && #my>#cy && #my<(#cy+#ch))">
 		            <default propclass="#pcbb" />
 		            <property id="propid(materialnamefast)" value="menu_item_def" />
