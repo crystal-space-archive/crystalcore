@@ -38,10 +38,7 @@
 	    <script name="menu">
 	        <event name="init">
 		    <createentity name="background" layer="blxml" behaviour="menu_bg" />
-		    <createentity name="outside" layer="blxml" behaviour="menu_outside" />
-		    <createentity name="menu_container" layer="blxml" behaviour="menu_container" />
-		    <createentity name="menu_item_start" layer="blxml" behaviour="menu_item_start" />
-		    <createentity name="menu_item_exit" layer="blxml" behaviour="menu_item_exit" />
+		    <createentity name="start_menu" layer="blxml" behaviour="start_menu" />
 		</event>
 	    </script>
 
@@ -56,45 +53,33 @@
 	            <property id="propid(restack)" value="false" />
 	            <property id="propid(width)" value="67000" />
 	            <property id="propid(height)" value="20000" />
-		    <inventory propclass="pc(menu_container,pcinventory)" />
-		    <inventory_add child="ent()" />
 		</event>
+
+		<!--
+		  Setup this menu item:
+		    @y is the y location of the menu item.
+		    @text is the text to use on the menu item.
+		    @event is the CC event to use when the item is selected.
+		  -->
 	        <event name="setup">
 		    <bb_move x="-75000" y="@y" delta="0" />
 		    <bb_move x="0" y="@y" delta="500" />
 		    <default propclass="pc(pcbillboard)" />
 		    <property id="propid(text)" value="@text" />
 		    <property id="propid(text_offset)" value="[5000,3700]" />
+		    <var name="event" value="@event" />
 		</event>
 	        <event name="pcbillboard_move">
-		    <expr eval="menu_container::selectmenu(item=ent())" />
-		</event>
-	    </script>
-
-	    <script name="menu_item_start">
-	    	<superscript name="menu_item" />
-	        <event name="init">
-		    <super />
-		    <expr eval="setup(text='Start',y=117000)" />
+		    <expr eval="(?container)::selectmenu(item=ent())" />
 		</event>
 	        <event name="pcbillboard_select">
-		    <print value="start" />
-		    <expr eval="menu_container::closemenu(event=cc_startgame)" />
+		    <expr eval="(?container)::closemenu(event=?event)" />
 		</event>
 	    </script>
 
-	    <script name="menu_item_exit">
-	    	<superscript name="menu_item" />
-	        <event name="init">
-		    <super />
-		    <expr eval="setup(text='Exit',y=137100)" />
-		</event>
-	        <event name="pcbillboard_select">
-		    <print value="exit" />
-		    <expr eval="menu_container::closemenu(event=cc_exit)" />
-		</event>
-	    </script>
-
+	    <!--
+	      The main parent script for a menu.
+	      -->
 	    <script name="menu_container">
 	        <event name="init">
 		    <createpropclass name="pctimer" />
@@ -126,6 +111,44 @@
 		    	<par id="parid(time)" value="100" />
 		    	<par id="parid(repeat)" value="true" />
 		    </action>
+
+		    <expr eval="resetmenu()" />
+		</event>
+
+		<!--
+		  Destroy this menu.
+		  -->
+		<event name="destroymenu">
+		    <inventory propclass="pc(pcinventory)" />
+		    <while eval="inventory_count()>0" >
+		        <lvar name="c" value="inventory_get(0)" />
+		        <inventory_rem child="#c" />
+		        <destroyentity name="#c" />
+		    </while>
+		</event>
+
+		<!--
+		  Reset the menu.
+		  -->
+		<event name="resetmenu">
+		    <var name="menu_y" value="117000" />
+		    <var name="menu_ent" value="1" />
+		</event>
+
+		<!--
+		  Create a menu item.
+		      @text is the text for the item
+		      @event is the event to fire
+		  -->
+		<event name="createitem">
+		    <lvar name="ent" value="'m'+?menu_ent" />
+		    <createentity name="#ent" layer="blxml" behaviour="menu_item" />
+		    <expr eval="(#ent)::setup(text=@text,y=?menu_y,event=@event)" />
+		    <var name="menu_y" value="?menu_y+20100" />
+		    <var name="menu_ent" value="?menu_ent+1" />
+		    <inventory propclass="pc(ent(),pcinventory)" />
+		    <inventory_add child="#ent" />
+		    <var entity="#ent" name="container" value="ent()" />
 		</event>
 
 		<!--
@@ -142,7 +165,8 @@
 		</event>
 
 		<!--
-		  Close the menu and perform the specific event (in @event) on the game manager afterwards.
+		  Close the menu and perform the specific event (in @event) on the game manager
+		  afterwards.
 		  -->
 		<event name="closemenu">
 		    <inventory propclass="pc(pcinventory)" />
@@ -154,6 +178,12 @@
 			<lvar name="y" value="property(#pcbb,propid(y))" />
 			<bb_move pc="#pcbb" x="-75000" y="#y" delta="500" />
 		    </while>
+		    <!-- If we have a MENU_ event then we also slide away the background -->
+		    <if eval="strsub(@event,0,5)=='MENU_'">
+			<lvar name="pcbb" value="pc(pcbillboard)" />
+			<lvar name="y" value="property(#pcbb,propid(y))" />
+			<bb_move pc="#pcbb" x="-75000" y="#y" delta="500" />
+		    </if>
 		    <!-- The timer in this entity will catch the exit_event and then
 		         handle this -->
 		    <var name="exit_event" value="@event" />
@@ -168,6 +198,13 @@
 			<var name="exit_event_counter" value="?exit_event_counter-1" />
 		    	<if eval="?exit_event_counter<=0">
 		            <action propclass="pc(pctimer)" id="actid(Clear)" />
+			    <if eval="strsub(?exit_event,0,5)=='MENU_'">
+			    	<lvar name="menu" value="strsub(?exit_event,5,1000)" />
+				<expr eval="destroymenu()" />
+				<destroyentity name="ent()" />
+				<createentity name="#menu" layer="blxml" behaviour="#menu" />
+				<stop />
+			    </if>
 		            <call entity="ent_gamemanager" event="?exit_event" />
 			    <stop />
 		        </if>
@@ -186,6 +223,76 @@
 		            <var name="curmenu" value="''" />
 			</if>
 		    </if>
+		</event>
+	    </script>
+
+	    <script name="start_menu">
+		<superscript name="menu_container" />
+	        <event name="init">
+		    <super />
+		    <expr eval="createitem(text='PLAYER',event=MENU_player_menu)" />
+		    <expr eval="createitem(text='NEW GAME',event=MENU_newgame_menu)" />
+		    <expr eval="createitem(text='LOAD GAME',event=MENU_loadgame_menu)" />
+		    <expr eval="createitem(text='SETTINGS',event=MENU_settings_menu)" />
+		    <expr eval="createitem(text='CREDITS',event=MENU_credits_menu)" />
+		    <expr eval="createitem(text='EXIT',event=cc_exit)" />
+		    <createentity name="outside" layer="blxml" behaviour="menu_outside" />
+		</event>
+
+		<event name="destroymenu">
+		    <super />
+		    <destroyentity name="outside" />
+		</event>
+	    </script>
+
+	    <script name="player_menu">
+		<superscript name="menu_container" />
+	        <event name="init">
+		    <super />
+		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		</event>
+	    </script>
+
+	    <script name="newgame_menu">
+		<superscript name="menu_container" />
+	        <event name="init">
+		    <super />
+		    <expr eval="createitem(text='START',event=cc_startgame)" />
+		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		</event>
+	    </script>
+
+	    <script name="loadgame_menu">
+		<superscript name="menu_container" />
+	        <event name="init">
+		    <super />
+		    <expr eval="createitem(text='LOAD',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='DELETE',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		</event>
+	    </script>
+
+	    <script name="settings_menu">
+		<superscript name="menu_container" />
+	        <event name="init">
+		    <super />
+		    <expr eval="createitem(text='SYSTEM',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='CONTROLS',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='DISPLAY',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='SOUND',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		</event>
+	    </script>
+
+	    <script name="credits_menu">
+		<superscript name="menu_container" />
+	        <event name="init">
+		    <super />
+		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		</event>
+
+		<event name="destroymenu">
+		    <super />
 		</event>
 	    </script>
 
