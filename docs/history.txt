@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+6-Dec-2005
+	- Jorrit did more work on the CC menu. The font is now scaled
+	  according to screen size.
 2-Dec-2005
 	- Jorrit did some more work on the menu system. Not finished yet.
 	  Important! Crystal Core now depends on the presence of the

@@ -1,13 +1,5 @@
 <world>
     <textures>
-        <texture name="doorgreen">
-	    <file>/cellib/images/doorgreen.png</file>
-	    <keepimage />
-        </texture>
-        <texture name="doorred">
-	    <file>/lib/stdtex/fp2.png</file>
-	    <keepimage />
-        </texture>
         <texture name="menu_outside">
 	    <file>/cc/menu_textures/outside.png</file>
 	    <keepimage />
@@ -30,8 +22,6 @@
         </texture>
     </textures>
     <materials>
-        <material name="doorred"> <texture>doorred</texture> </material>
-        <material name="doorgreen"> <texture>doorgreen</texture> </material>
         <material name="menu_outside"> <texture>menu_outside</texture> </material>
         <material name="menu_bg"> <texture>menu_bg</texture> </material>
         <material name="menu_container"> <texture>menu_container</texture> </material>
@@ -50,8 +40,6 @@
 		    <createentity name="background" layer="blxml" behaviour="menu_bg" />
 		    <createentity name="outside" layer="blxml" behaviour="menu_outside" />
 		    <createentity name="menu_container" layer="blxml" behaviour="menu_container" />
-		    <createentity name="start_button" layer="blxml" behaviour="start_button" />
-		    <createentity name="exit_button" layer="blxml" behaviour="exit_button" />
 		    <createentity name="menu_item_start" layer="blxml" behaviour="menu_item_start" />
 		    <createentity name="menu_item_exit" layer="blxml" behaviour="menu_item_exit" />
 		</event>
@@ -68,8 +56,6 @@
 	            <property id="propid(restack)" value="false" />
 	            <property id="propid(width)" value="67000" />
 	            <property id="propid(height)" value="20000" />
-	            <property id="propid(text_font_size)" value="20.0" />
-	            <property id="propid(text_font)" value="'/cc/fonts/Seized Future.ttf'" />
 		    <inventory propclass="pc(menu_container,pcinventory)" />
 		    <inventory_add child="ent()" />
 		</event>
@@ -78,6 +64,7 @@
 		    <bb_move x="0" y="@y" delta="500" />
 		    <default propclass="pc(pcbillboard)" />
 		    <property id="propid(text)" value="@text" />
+		    <property id="propid(text_offset)" value="[5000,3700]" />
 		</event>
 	        <event name="pcbillboard_move">
 		    <expr eval="menu_container::selectmenu(item=ent())" />
@@ -219,6 +206,26 @@
 	    </script>
 
 	    <script name="menu_bg">
+		<event name="calc_font_size">
+		    <lvar name="sw" value="scr_width()" />
+		    <if eval="#sw<=640">
+		    	<return value="12.0" />
+		    </if>
+		    <if eval="#sw<=800">
+		    	<return value="15.0" />
+		    </if>
+		    <if eval="#sw<=1024">
+		    	<return value="20.0" />
+		    </if>
+		    <if eval="#sw<=1280">
+		    	<return value="25.0" />
+		    </if>
+		    <if eval="#sw<=1600">
+		    	<return value="30.0" />
+		    </if>
+		    <return value="35.0" />
+		</event>
+
 	        <event name="init">
 	            <createpropclass name="pcbillboard" />
 		    <default propclass="pc(pcbillboard)" />
@@ -231,48 +238,12 @@
 	            <property id="propid(height)" value="307200" />
 	            <property id="propid(x)" value="0" />
 	            <property id="propid(y)" value="0" />
+	            <property id="propid(text_default_font_size)"
+		    	value="calc_font_size()" />
+	            <property id="propid(text_default_font)" value="'/cc/fonts/Seized Future.ttf'" />
 		</event>
 	    </script>
 
-	    <script name="start_button">
-	        <event name="init">
-	            <createpropclass name="pcbillboard" />
-		    <default propclass="pc(pcbillboard)" />
-		    <property id="propid(name)" value="menu" />
-	            <property id="propid(materialname)" value="doorgreen" />
-	            <property id="propid(movable)" value="false" />
-	            <property id="propid(clickable)" value="true" />
-	            <property id="propid(restack)" value="true" />
-	            <property id="propid(width)" value="16000" />
-	            <property id="propid(height)" value="16000" />
-	            <property id="propid(x)" value="2000" />
-	            <property id="propid(y)" value="2000" />
-		</event>
-	        <event name="pcbillboard_select">
-		    <print value="start" />
-		    <call entity="ent_gamemanager" event="cc_startgame" />
-		</event>
-	    </script>
-
-	    <script name="exit_button">
-	        <event name="init">
-	            <createpropclass name="pcbillboard" />
-		    <default propclass="pc(pcbillboard)" />
-		    <property id="propid(name)" value="menu" />
-	            <property id="propid(materialname)" value="doorred" />
-	            <property id="propid(movable)" value="false" />
-	            <property id="propid(clickable)" value="true" />
-	            <property id="propid(restack)" value="true" />
-	            <property id="propid(width)" value="16000" />
-	            <property id="propid(height)" value="16000" />
-	            <property id="propid(x)" value="34000+2000" />
-	            <property id="propid(y)" value="2000" />
-		</event>
-	        <event name="pcbillboard_select">
-		    <print value="exit" />
-		    <call entity="ent_gamemanager" event="cc_exit" />
-		</event>
-	    </script>
 	</addon>
     	<addon plugin="cel.addons.celentity" entityname="menu" >
 	    <behaviour layer="blxml" name="menu" />
