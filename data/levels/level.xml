@@ -4,6 +4,12 @@
     <mount vfs="/cc/ground_terr" real="$*data$/levels$/cc_ground_terr.zip" />
     <mount vfs="/cc/lab" real="$*data$/levels$/cc_lab.zip" />
     <mount vfs="/cc/textures" real="$*data$/levels$/textures.zip" />
+    <region name="test">
+    	<map
+		name="test"
+		path="/cc/testlevel"
+		file="world" />
+    </region>
     <region name="comcenter_in">
     	<map
 		name="entities_comcenter_in"
@@ -45,9 +51,17 @@
     <zone name="zone_comcenter">
     	<region>comcenter_in</region>
     </zone>
+    <zone name="zone_test">
+    	<region>test</region>
+    </zone>
     <start>
+    	<region>test</region>
+	<name>Camera</name>
+    </start>
+    <!--<start>
     	<region>comcenter_in</region>
 	<name>Camera</name>
     </start>
+    -->
 </level>
 
