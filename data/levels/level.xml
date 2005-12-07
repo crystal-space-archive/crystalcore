@@ -38,10 +38,12 @@
 		path="/cc/lab"
 		file="world" />
     </region>
-    <zone name="zone_all">
-    	<region>comcenter_in</region>
+    <zone name="zone_out">
     	<region>ground</region>
     	<region>lab</region>
+    </zone>
+    <zone name="zone_comcenter">
+    	<region>comcenter_in</region>
     </zone>
     <start>
     	<region>comcenter_in</region>

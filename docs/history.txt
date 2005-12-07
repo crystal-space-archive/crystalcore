@@ -3,6 +3,13 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+7-Dec-2005
+	- Jorrit split the comcenter in its own region go make startup
+	  faster.
+	- Jorrit made the teleport behaviour more robust so that it
+	  can work even if teleporting would cause the current entity
+	  to be deleted. Only delays the crash though. Still a problem
+	  further along the line.
 6-Dec-2005
 	- Jorrit did more work on the CC menu. The font is now scaled
 	  according to screen size.

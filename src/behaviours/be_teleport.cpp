@@ -69,6 +69,11 @@ bool ccBehaviourTeleport::SendMessage (csStringID msg_id,
     csRef<iPcZoneManager> pczonemanager = CEL_QUERY_PROPCLASS_ENT (
     	bl->GetApplication ()->GetLevelEntity (),
     	iPcZoneManager);
+
+    // To prevent a crash we temporarily increase the reference to this behaviour
+    // so that when the current region is unloaded we don't have a problem.
+    csRef<ccBehaviourTeleport> ref_this = this;
+
     csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (player, iPcMesh);
     if (pczonemanager->PointMesh (player->GetName (), destregion, 0)
     	!= CEL_ZONEERROR_OK)

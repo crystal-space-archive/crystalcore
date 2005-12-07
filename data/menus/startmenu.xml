@@ -205,6 +205,8 @@
 				<createentity name="#menu" layer="blxml" behaviour="#menu" />
 				<stop />
 			    </if>
+			    <expr eval="destroymenu()" />
+			    <destroyentity name="ent()" />
 		            <call entity="ent_gamemanager" event="?exit_event" />
 			    <stop />
 		        </if>
