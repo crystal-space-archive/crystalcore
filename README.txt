@@ -85,6 +85,13 @@ The following files must be downloaded and placed in the appropriate folder:
            models.zip -> crystalcore/data
     game_textures.zip -> crystalcore/data
 
+In addition to that you must also check out the SVN repository from
+https://www.crystalspace3d.org/svn/cc and then point the environment
+variable CCDATA to the cc/trunk/art directory. Use this command
+to check out the SVN repository:
+
+    svn co https://www.crystalspace3d.org/svn/cc
+
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 4. Contact
