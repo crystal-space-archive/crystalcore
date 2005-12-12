@@ -485,10 +485,12 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
 	CS_REQUEST_END))
     return ReportError ("Can't initialize plugins!");
 
+  csBaseEventHandler::Initialize(GetObjectRegistry());
+
   // Now we need to setup an event handler for our application.
   // Crystal Space is fully event-driven. Everything (except for this
   // initialization) happens in an event.
-  if (!RegisterQueue (object_reg))
+  if (!RegisterQueue (object_reg, csevAllEvents (object_reg)))
     return ReportError ("Can't setup event handler!");
 
   return true;
@@ -497,7 +499,7 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
 void CrystalCore::Exit ()
 {
   csRef<iEventQueue> q = CS_QUERY_REGISTRY (object_reg, iEventQueue);
-  q->GetEventOutlet ()->Broadcast (cscmdQuit);
+  q->GetEventOutlet ()->Broadcast (csevQuit (object_reg));
 }
 
 void CrystalCore::OnExit ()

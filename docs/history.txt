@@ -3,6 +3,8 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+12-Dec-2005
+	- Jorrit fixed Crystal Core for latest CS changes.
 7-Dec-2005
 	- Jorrit split the comcenter in its own region go make startup
 	  faster.

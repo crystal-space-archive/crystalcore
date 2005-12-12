@@ -144,7 +144,7 @@ bool ccBehaviourLaserBeam::InitEffect (iPcMesh* sourcemesh)
     return false;
 
   ccBehaviourLaserBeam::sourcemesh = sourcemesh;
-  pctimer->WakeUpFrame ();
+  pctimer->WakeUpFrame (CEL_EVENT_PRE);
   RestartLaser ();
 
   firing = true;

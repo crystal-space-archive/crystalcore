@@ -90,6 +90,7 @@ bool ccBehaviourComScreenControl::InitEntity (iSector* sector,
   // textures is common enough.
   csRef<iLoader> loader = CS_QUERY_REGISTRY (object_reg, iLoader);
   csRef<iThingState> thingstate;
+  csRef<iThingFactoryState> fstate;
   iMaterialWrapper* material;
   iMaterialWrapper* material_static = engine->FindMaterial ("anim_scr_static");
   if (!material_static)
@@ -105,23 +106,33 @@ bool ccBehaviourComScreenControl::InitEntity (iSector* sector,
     return bl->GetApplication ()->ReportError ("Can't find scr_sending.mng!");
 
   thingstate = SCF_QUERY_INTERFACE (screen1->GetMeshObject (), iThingState);
-  material = thingstate->GetFactory ()->GetPolygonMaterial (0);
+  fstate = SCF_QUERY_INTERFACE (screen1->GetMeshObject ()->GetFactory (),
+  	iThingFactoryState);
+  material = fstate->GetPolygonMaterial (0);
   thingstate->ReplaceMaterial (material, material_static);
 
   thingstate = SCF_QUERY_INTERFACE (screen2->GetMeshObject (), iThingState);
-  material = thingstate->GetFactory ()->GetPolygonMaterial (0);
+  fstate = SCF_QUERY_INTERFACE (screen2->GetMeshObject ()->GetFactory (),
+  	iThingFactoryState);
+  material = fstate->GetPolygonMaterial (0);
   thingstate->ReplaceMaterial (material, material_bootup);
 
   thingstate = SCF_QUERY_INTERFACE (screen3->GetMeshObject (), iThingState);
-  material = thingstate->GetFactory ()->GetPolygonMaterial (0);
+  fstate = SCF_QUERY_INTERFACE (screen3->GetMeshObject ()->GetFactory (),
+  	iThingFactoryState);
+  material = fstate->GetPolygonMaterial (0);
   thingstate->ReplaceMaterial (material, material_graph);
 
   thingstate = SCF_QUERY_INTERFACE (screen4->GetMeshObject (), iThingState);
-  material = thingstate->GetFactory ()->GetPolygonMaterial (0);
+  fstate = SCF_QUERY_INTERFACE (screen4->GetMeshObject ()->GetFactory (),
+  	iThingFactoryState);
+  material = fstate->GetPolygonMaterial (0);
   thingstate->ReplaceMaterial (material, material_static);
 
   thingstate = SCF_QUERY_INTERFACE (screen5->GetMeshObject (), iThingState);
-  material = thingstate->GetFactory ()->GetPolygonMaterial (0);
+  fstate = SCF_QUERY_INTERFACE (screen5->GetMeshObject ()->GetFactory (),
+  	iThingFactoryState);
+  material = fstate->GetPolygonMaterial (0);
   thingstate->ReplaceMaterial (material, material_sending);
 
   return true;
