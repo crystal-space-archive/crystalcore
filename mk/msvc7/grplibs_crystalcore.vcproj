@@ -12,19 +12,14 @@
 	<Configurations>
 		<Configuration
 			Name="Release|Win32"
-			OutputDirectory="..\..\out\release\build\grplibs_crystalcore\"
-			IntermediateDirectory="..\..\out\release\build\grplibs_crystalcore\"
+			OutputDirectory="..\..\out\release7\build\grplibs_crystalcore\"
+			IntermediateDirectory="..\..\out\release7\build\grplibs_crystalcore\"
 			ConfigurationType="4"
 			UseOfMFC="0"
 			ATLMinimizesCRunTimeLibraryUsage="FALSE">
 			<Tool
 				Name="VCCLCompilerTool"
-				Optimization="4"
-				GlobalOptimizations="TRUE"
-				InlineFunctionExpansion="2"
-				EnableIntrinsicFunctions="TRUE"
-				FavorSizeOrSpeed="1"
-				OmitFramePointers="TRUE"
+				Optimization="3"
 				StringPooling="TRUE"
 				EnableFunctionLevelLinking="TRUE"
 				RuntimeLibrary="2"
@@ -34,13 +29,14 @@
 				OptimizeForProcessor="1"
 				AdditionalOptions=" "
 				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours"
-				PrecompiledHeaderFile="..\..\out\release\build\grplibs_crystalcore\grplibs_crystalcore.pch"
-				AssemblerListingLocation="..\..\out\release\build\grplibs_crystalcore\"
-				ObjectFile="..\..\out\release\build\grplibs_crystalcore\"
-				ProgramDataBaseFileName="..\..\out\release\build\grplibs_crystalcore\grplibs_crystalcore.pdb"
+				PrecompiledHeaderFile="..\..\out\release7\build\grplibs_crystalcore\grplibs_crystalcore.pch"
+				AssemblerListingLocation="..\..\out\release7\build\grplibs_crystalcore\"
+				ObjectFile="..\..\out\release7\build\grplibs_crystalcore\"
+				ProgramDataBaseFileName="..\..\out\release7\build\grplibs_crystalcore\libs_crystalcore.pdb"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"
-				Detect64BitPortabilityProblems=""
+				Detect64BitPortabilityProblems="TRUE"
+				TreatWChar_tAsBuiltInType="false"
 				CompileAs="0"/>
 			<Tool
 				Name="VCCustomBuildTool"/>
@@ -50,18 +46,17 @@
 				OptimizeReferences="2"
 				EnableCOMDATFolding="2"
 				GenerateDebugInformation="TRUE"
+				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMT,LIBCMTD"
 				AdditionalOptions=" "
 				AdditionalDependencies=""
 				IgnoreImportLibrary="TRUE"
 				SuppressStartupBanner="TRUE"
 				AdditionalLibraryDirectories=""
-				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMT,LIBCMTD"
-				ProgramDatabaseFile="..\..\out\release\build\grplibs_crystalcore\grplibs_crystalcore.pdb"
-				GenerateManifest="FALSE"
+				ProgramDatabaseFile="..\..\out\release7\build\grplibs_crystalcore\libs_crystalcore.pdb"
 				TargetMachine="1"/>
 			<Tool
 				Name="VCLibrarianTool"
-				OutputFile="..\..\out\release\libs\grplibs_crystalcore.lib"
+				OutputFile="..\..\out\release7\libs\grplibs_crystalcore.lib"
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCMIDLTool"
@@ -69,7 +64,7 @@
 				MkTypLibCompatible="TRUE"
 				SuppressStartupBanner="TRUE"
 				TargetEnvironment="1"
-				TypeLibraryName="..\..\out\release\build\grplibs_crystalcore\grplibs_crystalcore.tlb"/>
+				TypeLibraryName="..\..\out\release7\build\grplibs_crystalcore\grplibs_crystalcore.tlb"/>
 			<Tool
 				Name="VCPostBuildEventTool"
 				/>
@@ -79,7 +74,7 @@
 				Name="VCPreLinkEventTool"/>
 			<Tool
 				Name="VCResourceCompilerTool"
-				PreprocessorDefinitions="NDEBUG"
+				PreprocessorDefinitions="NDEBUG;CS_PROJECTGEN_VERSION=7"
 				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours"
 				Culture="1033"/>
 			<Tool
@@ -89,8 +84,8 @@
 		</Configuration>
 		<Configuration
 			Name="Debug|Win32"
-			OutputDirectory="..\..\out\debug\build\grplibs_crystalcore\"
-			IntermediateDirectory="..\..\out\debug\build\grplibs_crystalcore\"
+			OutputDirectory="..\..\out\debug7\build\grplibs_crystalcore\"
+			IntermediateDirectory="..\..\out\debug7\build\grplibs_crystalcore\"
 			ConfigurationType="4"
 			UseOfMFC="0"
 			ATLMinimizesCRunTimeLibraryUsage="FALSE">
@@ -98,7 +93,6 @@
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				MinimalRebuild="TRUE"
-				BrowseInformation="1"
 				DebugInformationFormat="4"
 				RuntimeTypeInfo="TRUE"
 				RuntimeLibrary="3"
@@ -106,13 +100,14 @@
 				OptimizeForProcessor="1"
 				AdditionalOptions=" "
 				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours"
-				PrecompiledHeaderFile="..\..\out\debug\build\grplibs_crystalcore\grplibs_crystalcore.pch"
-				AssemblerListingLocation="..\..\out\debug\build\grplibs_crystalcore\"
-				ObjectFile="..\..\out\debug\build\grplibs_crystalcore\"
-				ProgramDataBaseFileName="..\..\out\debug\build\grplibs_crystalcore\grplibs_crystalcore.pdb"
+				PrecompiledHeaderFile="..\..\out\debug7\build\grplibs_crystalcore\grplibs_crystalcore.pch"
+				AssemblerListingLocation="..\..\out\debug7\build\grplibs_crystalcore\"
+				ObjectFile="..\..\out\debug7\build\grplibs_crystalcore\"
+				ProgramDataBaseFileName="..\..\out\debug7\build\grplibs_crystalcore\libs_crystalcore.pdb"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"
-				Detect64BitPortabilityProblems=""
+				Detect64BitPortabilityProblems="TRUE"
+				TreatWChar_tAsBuiltInType="false"
 				CompileAs="0"/>
 			<Tool
 				Name="VCCustomBuildTool"/>
@@ -120,18 +115,17 @@
 				Name="VCLinkerTool"
 				LinkIncremental="2"
 				GenerateDebugInformation="TRUE"
+				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMT,LIBCMTD,MSVCRT"
 				AdditionalOptions=" "
 				AdditionalDependencies=""
 				IgnoreImportLibrary="TRUE"
 				SuppressStartupBanner="TRUE"
 				AdditionalLibraryDirectories=""
-				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMT,LIBCMTD"
-				ProgramDatabaseFile="..\..\out\debug\build\grplibs_crystalcore\grplibs_crystalcore.pdb"
-				GenerateManifest="FALSE"
+				ProgramDatabaseFile="..\..\out\debug7\build\grplibs_crystalcore\libs_crystalcore.pdb"
 				TargetMachine="1"/>
 			<Tool
 				Name="VCLibrarianTool"
-				OutputFile="..\..\out\debug\libs\grplibs_crystalcore.lib"
+				OutputFile="..\..\out\debug7\libs\grplibs_crystalcore.lib"
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCMIDLTool"
@@ -139,7 +133,7 @@
 				MkTypLibCompatible="TRUE"
 				SuppressStartupBanner="TRUE"
 				TargetEnvironment="1"
-				TypeLibraryName="..\..\out\debug\build\grplibs_crystalcore\grplibs_crystalcore.tlb"/>
+				TypeLibraryName="..\..\out\debug7\build\grplibs_crystalcore\grplibs_crystalcore.tlb"/>
 			<Tool
 				Name="VCPostBuildEventTool"
 				/>
@@ -149,7 +143,7 @@
 				Name="VCPreLinkEventTool"/>
 			<Tool
 				Name="VCResourceCompilerTool"
-				PreprocessorDefinitions="_DEBUG;CS_DEBUG"
+				PreprocessorDefinitions="_DEBUG;CS_DEBUG;CS_PROJECTGEN_VERSION=7"
 				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours"
 				Culture="1033"/>
 			<Tool

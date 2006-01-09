@@ -33,8 +33,9 @@ Help maintainerclean :
     "Remove built targets, configuration, and generated files." ;
 
 # Enable msvcgen.
-MsvcGenSubDir TOP mk msvc : 6 ;
-MsvcGenSubDir TOP mk msvc : 7 ;
+MsvcGenSubDir TOP mk msvc7 : 7 ;
+MsvcGenSubDir TOP mk msvc71 : 71 ;
+MsvcGenSubDir TOP mk msvc8 : 8 ;
 MsvcGenTemplateDir TOP mk msvcgen ;
 MsvcGenWorkspace crystalcore ;
 
@@ -50,17 +51,17 @@ MsvcGenConfig CRYSTAL.INCDIRS :
   [ ConcatDirs "$(hash)(CRYSTAL)" include ]
   [ ConcatDirs "$(hash)(CRYSTAL)" include crystalspace ] ;
 MsvcGenConfig CRYSTAL.LIBDIRS :
-  [ ConcatDirs .. .. .. CS out release libs ]
-  [ ConcatDirs .. .. .. CS libs csutil win32 ]
-  [ ConcatDirs "$(hash)(CRYSTAL)" out release libs ]
+  [ ConcatDirs .. .. .. CS out release$(MSVC_VERSION) libs ]
+  [ ConcatDirs .. .. .. CS libs csutil win32 libs ]
+  [ ConcatDirs "$(hash)(CRYSTAL)" out release$(MSVC_VERSION) libs ]
   [ ConcatDirs "$(hash)(CRYSTAL)" libs ]
-  [ ConcatDirs "$(hash)(CRYSTAL)" libs csutil win32 ] ;
+  [ ConcatDirs "$(hash)(CRYSTAL)" libs csutil win32 libs ] ;
 MsvcGenConfig CRYSTAL.LIBDIRS.DEBUG :
-  [ ConcatDirs .. .. .. CS out debug libs ]
-  [ ConcatDirs .. .. .. CS libs csutil win32 ]
-  [ ConcatDirs "$(hash)(CRYSTAL)" out debug libs ]
+  [ ConcatDirs .. .. .. CS out debug$(MSVC_VERSION) libs ]
+  [ ConcatDirs .. .. .. CS libs csutil win32 libs ]
+  [ ConcatDirs "$(hash)(CRYSTAL)" out debug$(MSVC_VERSION) libs ]
   [ ConcatDirs "$(hash)(CRYSTAL)" libs ]
-  [ ConcatDirs "$(hash)(CRYSTAL)" libs csutil win32 ] ;
+  [ ConcatDirs "$(hash)(CRYSTAL)" libs csutil win32 libs ] ;
 
 MsvcGenConfig CEL.AVAILABLE : yes ;
 MsvcGenConfig CEL.DEFINES : USE_CEL ;
@@ -73,12 +74,12 @@ MsvcGenConfig CEL.INCDIRS :
   [ ConcatDirs "$(hash)(CEL)" include ]
   [ ConcatDirs "$(hash)(CEL)" include cel ] ;
 MsvcGenConfig CEL.LIBDIRS :
-  [ ConcatDirs .. .. .. cel out release libs ]
-  [ ConcatDirs "$(hash)(CEL)" out release libs ]
+  [ ConcatDirs .. .. .. cel out release$(MSVC_VERSION) libs ]
+  [ ConcatDirs "$(hash)(CEL)" out release$(MSVC_VERSION) libs ]
   [ ConcatDirs "$(hash)(CEL)" libs ] ;
 MsvcGenConfig CEL.LIBDIRS.DEBUG :
-  [ ConcatDirs .. .. .. cel out debug libs ]
-  [ ConcatDirs "$(hash)(CEL)" out debug libs ]
+  [ ConcatDirs .. .. .. cel out debug$(MSVC_VERSION) libs ]
+  [ ConcatDirs "$(hash)(CEL)" out debug$(MSVC_VERSION) libs ]
   [ ConcatDirs "$(hash)(CEL)" libs ] ;
 
 # Include child Jamfiles.

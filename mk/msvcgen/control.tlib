@@ -29,7 +29,7 @@
 #        Provides a human-readable name for the group within the project file.
 #    types
 #        Regular expression controlling which files will be used to populate
-#        the group.  Filenames matching `types' will be including in the group.
+#        the group.  Filenames matching `types' will be included in the group.
 #------------------------------------------------------------------------------
 groups = [
   {
@@ -49,7 +49,7 @@ groups = [
 #------------------------------------------------------------------------------
 # Each project file can support multiple build configurations, such as Release
 # and Debug.  The builds[] array of hashes defines the build modes which will
-# appear in the project file.  Each hash provide fine-grained control of
+# appear in the project file.  Each hash provides fine-grained control of
 # settings specific to a particular build modes.  Other than `tag', `name', and
 # `priority', the hash keys are fairly arbitrary.  The remaining keys are
 # accessed by the compose() macro (macros.tlib) based upon an essentially
@@ -146,12 +146,10 @@ projtypes = {
   appcon =>
   {
     defines = ['_CONSOLE']
-    libs = ['advapi32.lib', 'user32.lib', 'gdi32.lib', 'shell32.lib']
   },
   appgui =>
   {
     defines = ['_WINDOWS']
-    libs = ['advapi32.lib', 'user32.lib', 'gdi32.lib', 'shell32.lib']
   },
   group =>
   {
@@ -163,8 +161,7 @@ projtypes = {
   plugin =>
   {
     defines = ['_WINDOWS'],
-    libs = ['delayimp.lib', 'advapi32.lib', 'user32.lib', 'gdi32.lib', 
-      'shell32.lib']
+    libs = ['delayimp.lib']
   }
 };
 

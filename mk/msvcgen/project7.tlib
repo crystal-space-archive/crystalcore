@@ -34,7 +34,7 @@ END -%]
 <?xml version="1.0" encoding = "Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="7.00"
+	Version="[% my.doc.formatversion.0 %]"
 	Name="[% my.doc.project.0 %]"
 	SccProjectName=""
 	SccLocalPath="">
@@ -62,10 +62,11 @@ END -%]
 				PrecompiledHeaderFile="[% workbuild([my.doc.project.0,'.pch']) %]"
 				AssemblerListingLocation="[% workbuild([]) %]"
 				ObjectFile="[% workbuild([]) %]"
-				ProgramDataBaseFileName="[% workbuild([my.doc.project.0,'.pdb']) %]"
+				ProgramDataBaseFileName="[% workbuild([my.doc.rawtarget.0,'.pdb']) %]"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"
-				Detect64BitPortabilityProblems=""
+				Detect64BitPortabilityProblems="TRUE"
+				TreatWChar_tAsBuiltInType="false"
 				CompileAs="0"/>
 			<Tool
 				Name="VCCustomBuildTool"/>
@@ -77,9 +78,7 @@ END -%]
 				IgnoreImportLibrary="TRUE"
 				SuppressStartupBanner="TRUE"
 				AdditionalLibraryDirectories="[% composedirs('libdirs', []) %]"
-				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMT,LIBCMTD"
-				ProgramDatabaseFile="[% workbuild([my.doc.project.0,'.pdb']) %]"
-				GenerateManifest="FALSE"
+				ProgramDatabaseFile="[% workbuild([my.doc.rawtarget.0,'.pdb']) %]"
 				TargetMachine="1"/>
 			<Tool
 				Name="VCLibrarianTool"
@@ -102,7 +101,7 @@ END -%]
 				Name="VCPreLinkEventTool"/>
 			<Tool
 				Name="VCResourceCompilerTool"
-				PreprocessorDefinitions="[% composedefs([]) %]"
+				PreprocessorDefinitions="[% composedefs([glue (['CS_PROJECTGEN_VERSION', my.doc.msvcversion.0], '=')]) %]"
 				AdditionalIncludeDirectories="[% composedirs('incdirs', ['.']) %]"
 				Culture="1033"/>
 			<Tool
@@ -122,6 +121,18 @@ END -%]
 			[%- FOREACH file IN items %]
 			<File
 				RelativePath="[% path([my.doc.sourceroot.0, file]) %]">
+				[%- IF my.doc.static %]
+				[%- UNLESS file.match('\\.(h|hpp|rc)$') %]
+				[%- FOREACH build IN builds %]
+				<FileConfiguration
+					Name="[% build.name %]|Win32">
+					<Tool
+						Name="VCCLCompilerTool"
+						ObjectFile="[% workbuild([file.replace('/', '_'), '.obj']) %]"/>
+				</FileConfiguration>
+				[%- END %]
+				[%- END %]
+				[%- END %]
 			</File>
 			[%- END %]
 		</Filter>

@@ -1,0 +1,47 @@
+Microsoft Visual Studio Solution File, Format Version 9.00
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "appcrystalcore", "appcrystalcore.vcproj", "{361440A0-758C-461D-8E2E-0C2D6C2827B8}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "grpall_crystalcore", "grpall_crystalcore.vcproj", "{6271C870-6C9D-A651-BE5E-47C9460A5F5B}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "grpapps_crystalcore", "grpapps_crystalcore.vcproj", "{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "grplibs_crystalcore", "grplibs_crystalcore.vcproj", "{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "grpplugins_crystalcore", "grpplugins_crystalcore.vcproj", "{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}"
+EndProject
+Global
+	GlobalSection(SolutionConfiguration) = preSolution
+		ConfigName.0 = Release
+		ConfigName.1 = Debug
+	EndGlobalSection
+	GlobalSection(ProjectDependencies) = postSolution
+		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.0 = {361440A0-758C-461D-8E2E-0C2D6C2827B8}
+		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.0 = {361440A0-758C-461D-8E2E-0C2D6C2827B8}
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Release.ActiveCfg = Release|Win32
+		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Release.Build.0 = Release|Win32
+		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Debug.ActiveCfg = Debug|Win32
+		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Debug.Build.0 = Debug|Win32
+		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Release.ActiveCfg = Release|Win32
+		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Release.Build.0 = Release|Win32
+		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Debug.ActiveCfg = Debug|Win32
+		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Debug.Build.0 = Debug|Win32
+		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.Release.ActiveCfg = Release|Win32
+		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.Release.Build.0 = Release|Win32
+		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.Debug.ActiveCfg = Debug|Win32
+		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.Debug.Build.0 = Debug|Win32
+		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.Release.ActiveCfg = Release|Win32
+		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.Release.Build.0 = Release|Win32
+		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.Debug.ActiveCfg = Debug|Win32
+		{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}.Debug.Build.0 = Debug|Win32
+		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.Release.ActiveCfg = Release|Win32
+		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.Release.Build.0 = Release|Win32
+		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.Debug.ActiveCfg = Debug|Win32
+		{FC88C6AA-0EA3-5371-D935-F545ADE4B19C}.Debug.Build.0 = Debug|Win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal

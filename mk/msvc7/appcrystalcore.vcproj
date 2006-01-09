@@ -12,8 +12,8 @@
 	<Configurations>
 		<Configuration
 			Name="Release|Win32"
-			OutputDirectory="..\..\out\release\build\appcrystalcore\"
-			IntermediateDirectory="..\..\out\release\build\appcrystalcore\"
+			OutputDirectory="..\..\out\release7\build\appcrystalcore\"
+			IntermediateDirectory="..\..\out\release7\build\appcrystalcore\"
 			ConfigurationType="1"
 			CharacterSet="2"
 			WholeProgramOptimization="TRUE"
@@ -21,12 +21,7 @@
 			ATLMinimizesCRunTimeLibraryUsage="FALSE">
 			<Tool
 				Name="VCCLCompilerTool"
-				Optimization="4"
-				GlobalOptimizations="TRUE"
-				InlineFunctionExpansion="2"
-				EnableIntrinsicFunctions="TRUE"
-				FavorSizeOrSpeed="1"
-				OmitFramePointers="TRUE"
+				Optimization="3"
 				StringPooling="TRUE"
 				EnableFunctionLevelLinking="TRUE"
 				RuntimeLibrary="2"
@@ -36,13 +31,14 @@
 				OptimizeForProcessor="1"
 				AdditionalOptions=" "
 				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel"
-				PrecompiledHeaderFile="..\..\out\release\build\appcrystalcore\appcrystalcore.pch"
-				AssemblerListingLocation="..\..\out\release\build\appcrystalcore\"
-				ObjectFile="..\..\out\release\build\appcrystalcore\"
-				ProgramDataBaseFileName="..\..\out\release\build\appcrystalcore\appcrystalcore.pdb"
+				PrecompiledHeaderFile="..\..\out\release7\build\appcrystalcore\appcrystalcore.pch"
+				AssemblerListingLocation="..\..\out\release7\build\appcrystalcore\"
+				ObjectFile="..\..\out\release7\build\appcrystalcore\"
+				ProgramDataBaseFileName="..\..\out\release7\build\appcrystalcore\crystalcore.pdb"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"
-				Detect64BitPortabilityProblems=""
+				Detect64BitPortabilityProblems="TRUE"
+				TreatWChar_tAsBuiltInType="false"
 				CompileAs="0"/>
 			<Tool
 				Name="VCCustomBuildTool"/>
@@ -52,16 +48,15 @@
 				OptimizeReferences="2"
 				EnableCOMDATFolding="2"
 				GenerateDebugInformation="TRUE"
+				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMT,LIBCMTD"
 				OutputFile="..\..\crystalcore.exe"
 				SubSystem="2"
 				AdditionalOptions=" "
-				AdditionalDependencies="advapi32.lib user32.lib gdi32.lib shell32.lib libcrystalspace.lib libceltool.lib"
+				AdditionalDependencies="libcrystalspace.lib libceltool.lib"
 				IgnoreImportLibrary="TRUE"
 				SuppressStartupBanner="TRUE"
-				AdditionalLibraryDirectories="..\..\..\CS\out\release\libs;..\..\..\CS\libs\csutil\win32;$(CRYSTAL)\out\release\libs;$(CRYSTAL)\libs;$(CRYSTAL)\libs\csutil\win32;..\..\..\cel\out\release\libs;$(CEL)\out\release\libs;$(CEL)\libs"
-				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMT,LIBCMTD"
-				ProgramDatabaseFile="..\..\out\release\build\appcrystalcore\appcrystalcore.pdb"
-				GenerateManifest="FALSE"
+				AdditionalLibraryDirectories="..\..\..\CS\out\release7\libs;..\..\..\CS\libs\csutil\win32\libs;$(CRYSTAL)\out\release7\libs;$(CRYSTAL)\libs;$(CRYSTAL)\libs\csutil\win32\libs;..\..\..\cel\out\release7\libs;$(CEL)\out\release7\libs;$(CEL)\libs"
+				ProgramDatabaseFile="..\..\out\release7\build\appcrystalcore\crystalcore.pdb"
 				TargetMachine="1"/>
 			<Tool
 				Name="VCLibrarianTool"
@@ -72,7 +67,7 @@
 				MkTypLibCompatible="TRUE"
 				SuppressStartupBanner="TRUE"
 				TargetEnvironment="1"
-				TypeLibraryName="..\..\out\release\build\appcrystalcore\appcrystalcore.tlb"/>
+				TypeLibraryName="..\..\out\release7\build\appcrystalcore\appcrystalcore.tlb"/>
 			<Tool
 				Name="VCPostBuildEventTool"
 				/>
@@ -82,7 +77,7 @@
 				Name="VCPreLinkEventTool"/>
 			<Tool
 				Name="VCResourceCompilerTool"
-				PreprocessorDefinitions="NDEBUG;_WINDOWS;USE_CEL"
+				PreprocessorDefinitions="NDEBUG;_WINDOWS;USE_CEL;CS_PROJECTGEN_VERSION=7"
 				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel"
 				Culture="1033"/>
 			<Tool
@@ -92,8 +87,8 @@
 		</Configuration>
 		<Configuration
 			Name="Debug|Win32"
-			OutputDirectory="..\..\out\debug\build\appcrystalcore\"
-			IntermediateDirectory="..\..\out\debug\build\appcrystalcore\"
+			OutputDirectory="..\..\out\debug7\build\appcrystalcore\"
+			IntermediateDirectory="..\..\out\debug7\build\appcrystalcore\"
 			ConfigurationType="1"
 			CharacterSet="2"
 			UseOfMFC="0"
@@ -102,7 +97,6 @@
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				MinimalRebuild="TRUE"
-				BrowseInformation="1"
 				DebugInformationFormat="4"
 				RuntimeTypeInfo="TRUE"
 				RuntimeLibrary="3"
@@ -110,13 +104,14 @@
 				OptimizeForProcessor="1"
 				AdditionalOptions=" "
 				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel"
-				PrecompiledHeaderFile="..\..\out\debug\build\appcrystalcore\appcrystalcore.pch"
-				AssemblerListingLocation="..\..\out\debug\build\appcrystalcore\"
-				ObjectFile="..\..\out\debug\build\appcrystalcore\"
-				ProgramDataBaseFileName="..\..\out\debug\build\appcrystalcore\appcrystalcore.pdb"
+				PrecompiledHeaderFile="..\..\out\debug7\build\appcrystalcore\appcrystalcore.pch"
+				AssemblerListingLocation="..\..\out\debug7\build\appcrystalcore\"
+				ObjectFile="..\..\out\debug7\build\appcrystalcore\"
+				ProgramDataBaseFileName="..\..\out\debug7\build\appcrystalcore\crystalcore.pdb"
 				WarningLevel="3"
 				SuppressStartupBanner="TRUE"
-				Detect64BitPortabilityProblems=""
+				Detect64BitPortabilityProblems="TRUE"
+				TreatWChar_tAsBuiltInType="false"
 				CompileAs="0"/>
 			<Tool
 				Name="VCCustomBuildTool"/>
@@ -124,16 +119,15 @@
 				Name="VCLinkerTool"
 				LinkIncremental="2"
 				GenerateDebugInformation="TRUE"
+				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMT,LIBCMTD,MSVCRT"
 				OutputFile="..\..\crystalcore.exe"
 				SubSystem="1"
 				AdditionalOptions=" "
-				AdditionalDependencies="advapi32.lib user32.lib gdi32.lib shell32.lib libcrystalspace_d.lib libceltool_d.lib"
+				AdditionalDependencies="libcrystalspace_d.lib libceltool_d.lib"
 				IgnoreImportLibrary="TRUE"
 				SuppressStartupBanner="TRUE"
-				AdditionalLibraryDirectories="..\..\..\CS\out\debug\libs;..\..\..\CS\libs\csutil\win32;$(CRYSTAL)\out\debug\libs;$(CRYSTAL)\libs;$(CRYSTAL)\libs\csutil\win32;..\..\..\cel\out\debug\libs;$(CEL)\out\debug\libs;$(CEL)\libs"
-				IgnoreDefaultLibraryNames="LIBC,LIBCD,LIBCMT,LIBCMTD"
-				ProgramDatabaseFile="..\..\out\debug\build\appcrystalcore\appcrystalcore.pdb"
-				GenerateManifest="FALSE"
+				AdditionalLibraryDirectories="..\..\..\CS\out\debug7\libs;..\..\..\CS\libs\csutil\win32\libs;$(CRYSTAL)\out\debug7\libs;$(CRYSTAL)\libs;$(CRYSTAL)\libs\csutil\win32\libs;..\..\..\cel\out\debug7\libs;$(CEL)\out\debug7\libs;$(CEL)\libs"
+				ProgramDatabaseFile="..\..\out\debug7\build\appcrystalcore\crystalcore.pdb"
 				TargetMachine="1"/>
 			<Tool
 				Name="VCLibrarianTool"
@@ -144,7 +138,7 @@
 				MkTypLibCompatible="TRUE"
 				SuppressStartupBanner="TRUE"
 				TargetEnvironment="1"
-				TypeLibraryName="..\..\out\debug\build\appcrystalcore\appcrystalcore.tlb"/>
+				TypeLibraryName="..\..\out\debug7\build\appcrystalcore\appcrystalcore.tlb"/>
 			<Tool
 				Name="VCPostBuildEventTool"
 				/>
@@ -154,7 +148,7 @@
 				Name="VCPreLinkEventTool"/>
 			<Tool
 				Name="VCResourceCompilerTool"
-				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;USE_CEL"
+				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;USE_CEL;CS_PROJECTGEN_VERSION=7"
 				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel"
 				Culture="1033"/>
 			<Tool
@@ -183,6 +177,9 @@
 				RelativePath="..\..\src\behaviours\be_creature.cpp">
 			</File>
 			<File
+				RelativePath="..\..\src\behaviours\be_gamemgr.cpp">
+			</File>
+			<File
 				RelativePath="..\..\src\behaviours\be_laserbeam.cpp">
 			</File>
 			<File
@@ -203,6 +200,15 @@
 			<File
 				RelativePath="..\..\src\main.cpp">
 			</File>
+			<File
+				RelativePath="..\..\src\screens\gamescreen.cpp">
+			</File>
+			<File
+				RelativePath="..\..\src\screens\screen.cpp">
+			</File>
+			<File
+				RelativePath="..\..\src\screens\startscreen.cpp">
+			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
@@ -221,6 +227,9 @@
 			</File>
 			<File
 				RelativePath="..\..\src\behaviours\be_creature.h">
+			</File>
+			<File
+				RelativePath="..\..\src\behaviours\be_gamemgr.h">
 			</File>
 			<File
 				RelativePath="..\..\src\behaviours\be_laserbeam.h">
@@ -243,12 +252,21 @@
 			<File
 				RelativePath="..\..\src\levelloader.h">
 			</File>
+			<File
+				RelativePath="..\..\src\screens\gamescreen.h">
+			</File>
+			<File
+				RelativePath="..\..\src\screens\screen.h">
+			</File>
+			<File
+				RelativePath="..\..\src\screens\startscreen.h">
+			</File>
 		</Filter>
 		<Filter
 			Name="Resource Files"
 			Filter="">
 			<File
-				RelativePath="..\..\mk\msvc\appcrystalcore.rc">
+				RelativePath="..\..\mk\msvc7\appcrystalcore.rc">
 			</File>
 		</Filter>
 	</Files>
