@@ -33,6 +33,7 @@ Help maintainerclean :
     "Remove built targets, configuration, and generated files." ;
 
 # Enable msvcgen.
+MsvcGenSubDir TOP mk msvc : common ;
 MsvcGenSubDir TOP mk msvc7 : 7 ;
 MsvcGenSubDir TOP mk msvc71 : 71 ;
 MsvcGenSubDir TOP mk msvc8 : 8 ;
@@ -62,6 +63,7 @@ MsvcGenConfig CRYSTAL.LIBDIRS.DEBUG :
   [ ConcatDirs "$(hash)(CRYSTAL)" out debug$(MSVC_VERSION) libs ]
   [ ConcatDirs "$(hash)(CRYSTAL)" libs ]
   [ ConcatDirs "$(hash)(CRYSTAL)" libs csutil win32 libs ] ;
+MsvcGenConfig CRYSTAL.STATICDEPS : $(TOP)/crystalspace_staticplugins_msvc.jam ;
 
 MsvcGenConfig CEL.AVAILABLE : yes ;
 MsvcGenConfig CEL.DEFINES : USE_CEL ;
@@ -81,6 +83,8 @@ MsvcGenConfig CEL.LIBDIRS.DEBUG :
   [ ConcatDirs .. .. .. cel out debug$(MSVC_VERSION) libs ]
   [ ConcatDirs "$(hash)(CEL)" out debug$(MSVC_VERSION) libs ]
   [ ConcatDirs "$(hash)(CEL)" libs ] ;
+MsvcGenConfig CEL.STATICDEPS : $(TOP)/cel_staticplugins_msvc.jam ;
+MsvcGenConfig HAVE_STATIC_PLUGINS : yes ;
 
 # Include child Jamfiles.
 SubInclude TOP src ;

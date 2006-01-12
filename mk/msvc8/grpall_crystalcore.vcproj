@@ -3,6 +3,7 @@
 	ProjectType="Visual C++"
 	Version="8.00"
 	Name="grpall_crystalcore"
+	ProjectGUID="{6271C870-6C9D-A651-BE5E-47C9460A5F5B}"
 	SccProjectName=""
 	SccLocalPath="">
 	<Platforms>

@@ -1,6 +1,8 @@
 Microsoft Visual Studio Solution File, Format Version 7.00
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "appcrystalcore", "appcrystalcore.vcproj", "{361440A0-758C-461D-8E2E-0C2D6C2827B8}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "appcrystalcore_static", "appcrystalcore_static.vcproj", "{F800CC4A-9565-49A3-30F2-462B1E1B27C6}"
+EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "grpall_crystalcore", "grpall_crystalcore.vcproj", "{6271C870-6C9D-A651-BE5E-47C9460A5F5B}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "grpapps_crystalcore", "grpapps_crystalcore.vcproj", "{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}"
@@ -16,13 +18,19 @@ Global
 	EndGlobalSection
 	GlobalSection(ProjectDependencies) = postSolution
 		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.0 = {361440A0-758C-461D-8E2E-0C2D6C2827B8}
+		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.1 = {F800CC4A-9565-49A3-30F2-462B1E1B27C6}
 		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.0 = {361440A0-758C-461D-8E2E-0C2D6C2827B8}
+		{4873C183-B2C3-9EBD-09D9-6F2F44DCFA48}.1 = {F800CC4A-9565-49A3-30F2-462B1E1B27C6}
 	EndGlobalSection
 	GlobalSection(ProjectConfiguration) = postSolution
 		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Release.ActiveCfg = Release|Win32
 		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Release.Build.0 = Release|Win32
 		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Debug.ActiveCfg = Debug|Win32
 		{361440A0-758C-461D-8E2E-0C2D6C2827B8}.Debug.Build.0 = Debug|Win32
+		{F800CC4A-9565-49A3-30F2-462B1E1B27C6}.Release.ActiveCfg = Release|Win32
+		{F800CC4A-9565-49A3-30F2-462B1E1B27C6}.Release.Build.0 = Release|Win32
+		{F800CC4A-9565-49A3-30F2-462B1E1B27C6}.Debug.ActiveCfg = Debug|Win32
+		{F800CC4A-9565-49A3-30F2-462B1E1B27C6}.Debug.Build.0 = Debug|Win32
 		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Release.ActiveCfg = Release|Win32
 		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Release.Build.0 = Release|Win32
 		{6271C870-6C9D-A651-BE5E-47C9460A5F5B}.Debug.ActiveCfg = Debug|Win32

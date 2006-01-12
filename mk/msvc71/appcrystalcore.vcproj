@@ -3,6 +3,7 @@
 	ProjectType="Visual C++"
 	Version="7.10"
 	Name="appcrystalcore"
+	ProjectGUID="{361440A0-758C-461D-8E2E-0C2D6C2827B8}"
 	SccProjectName=""
 	SccLocalPath="">
 	<Platforms>
@@ -266,7 +267,7 @@
 			Name="Resource Files"
 			Filter="">
 			<File
-				RelativePath="..\..\mk\msvc71\appcrystalcore.rc">
+				RelativePath="..\..\mk\msvc\appcrystalcore.rc">
 			</File>
 		</Filter>
 	</Files>

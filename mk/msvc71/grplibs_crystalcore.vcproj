@@ -3,6 +3,7 @@
 	ProjectType="Visual C++"
 	Version="7.10"
 	Name="grplibs_crystalcore"
+	ProjectGUID="{B6D4BF8F-6A18-9A81-B1DF-B69FEDDC529A}"
 	SccProjectName=""
 	SccLocalPath="">
 	<Platforms>
