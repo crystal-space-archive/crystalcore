@@ -14,7 +14,7 @@ if $(HAVE_STATIC_PLUGINS) = "yes"
 	[ Wildcard [ ConcatDirs behaviours ] : *.cpp *.h ]
 	[ Wildcard [ ConcatDirs screens ] : *.cpp *.h ] ;
   CFlags crystalcore_static : [ FDefines CS_STATIC_LINKED ] ;
-  LFlags crystalcore_static : -lcel_staticplugins -lcrystalspace_staticplugins ;
+  MsvcDefine crystalcore_static : CS_STATIC_LINKED ;
   LinkStaticPlugins crystalcore_static :
     addon_celentity
     addon_questdef
