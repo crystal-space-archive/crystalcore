@@ -36,6 +36,7 @@ private:
   // Here we remember all id's that we need for handling messages
   // in this behaviour.
   csStringID id_cc_startgame;
+  csStringID id_cc_exitgame;
   csStringID id_cc_exit;
 
 public:

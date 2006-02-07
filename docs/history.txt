@@ -5,6 +5,13 @@ The history order is reversed so that new features are at the top.
 
 7-Feb-2006
 	- Jorrit fixed CC for the removal of CS sound.
+	- Jorrit added a cc_exitgame event for the game manager. This
+	  will be used by the in game menu system to go back to the
+	  menu.
+	- Jorrit added the in game menu system file in gamemenu.xml.
+	  Currently this only contains an entity that listens to the
+	  escape key to go back to the start menu. And currently that
+	  one still crashes.
 11-Jan-2006
         - res updated mk/autoconf and mk/jam from the CS master copies.
         - res improved static linking with VC.

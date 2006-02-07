@@ -49,6 +49,13 @@ bool ccGameScreen::Activate ()
   	cc->GetAppCfg ()->GetStr ("CrystalCore.Player.Name"),
 	cc->GetAppCfg ()->GetStr ("CrystalCore.Player.Config")))
     return cc->ReportError ("Could not create our hero!");
+
+  const char* menu_level = cc->GetAppCfg ()->GetStr ("CrystalCore.GameMenuLevel");
+  const char* menu_levelfile = cc->GetAppCfg ()->GetStr (
+      "CrystalCore.GameMenuLevelFile");
+  if (!cc->StartLevel (menu_level, menu_levelfile, "cc_level", CEL_ZONE_LOADALL))
+    return cc->ReportError ("Could not open level '%s'!", menu_level);
+
   return true;
 }
 

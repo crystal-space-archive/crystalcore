@@ -425,6 +425,7 @@ bool CrystalCore::OnKeyboard (iEvent &ev)
   {
     // The user pressed a key (as opposed to releasing it).
     utf32_char code = csKeyEventHelper::GetCookedCode (&ev);
+#if 0
     if (code == CSKEY_ESC)
     {
       // The user pressed escape. For now we will simply exit the
@@ -434,6 +435,7 @@ bool CrystalCore::OnKeyboard (iEvent &ev)
       // the object registry and then post the event.
       Exit ();
     }
+#endif
   }
   return false;
 }

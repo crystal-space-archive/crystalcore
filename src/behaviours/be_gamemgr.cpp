@@ -40,6 +40,7 @@ ccBehaviourGameManager::ccBehaviourGameManager (
 	ccBehaviourBase (bl, entity)
 {
   id_cc_startgame = pl->FetchStringID ("cc_startgame");
+  id_cc_exitgame = pl->FetchStringID ("cc_exitgame");
   id_cc_exit = pl->FetchStringID ("cc_exit");
 }
 
@@ -55,6 +56,11 @@ bool ccBehaviourGameManager::SendMessage (csStringID msg_id,
   if (msg_id == id_cc_startgame)
   {
     app->GetScreenManager ()->ActivateScreen ("ccGameScreen");
+    return true;
+  }
+  else if (msg_id == id_cc_exitgame)
+  {
+    app->GetScreenManager ()->ActivateScreen ("ccStartScreen");
     return true;
   }
   else if (msg_id == id_cc_exit)

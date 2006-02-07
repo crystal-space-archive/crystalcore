@@ -1,0 +1,25 @@
+<world>
+    	<addon plugin="cel.addons.xmlscripts">
+	    <pcfactory>cel.pcfactory.pccommandinput</pcfactory>
+	    <layer>blxml</layer>
+
+	    <script name="exit_watcher">
+	        <event name="init">
+	            <createpropclass name="pccommandinput" />
+		    <default propclass="pc(pccommandinput)" />
+		    <action id="actid(Bind)">
+		        <par id="parid(trigger)" value="esc" />
+		        <par id="parid(command)" value="escape" />
+		    </action>
+		</event>
+
+	        <event name="pccommandinput_escape1">
+		    <print value="escape" />
+		    <call entity="ent_gamemanager" event="cc_exitgame" />
+		</event>
+	    </script>
+	</addon>
+    	<addon plugin="cel.addons.celentity" entityname="exit_watcher" >
+	    <behaviour layer="blxml" name="exit_watcher" />
+	</addon>
+</world>
