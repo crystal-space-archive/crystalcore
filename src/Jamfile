@@ -12,7 +12,8 @@ if $(HAVE_STATIC_PLUGINS) = "yes"
   
   Application crystalcore_static : [ Wildcard *.cpp *.h ]
 	[ Wildcard [ ConcatDirs behaviours ] : *.cpp *.h ]
-	[ Wildcard [ ConcatDirs screens ] : *.cpp *.h ] ;
+	[ Wildcard [ ConcatDirs screens ] : *.cpp *.h ] :
+    independent ;
   CFlags crystalcore_static : [ FDefines CS_STATIC_LINKED ] ;
   MsvcDefine crystalcore_static : CS_STATIC_LINKED ;
   LinkStaticPlugins crystalcore_static :
@@ -39,8 +40,6 @@ if $(HAVE_STATIC_PLUGINS) = "yes"
   : CEL
   ;
   LinkStaticPlugins crystalcore_static : 
-    ball
-    ballldr
     bezier
     bezierldr
     bruteblock
@@ -79,7 +78,6 @@ if $(HAVE_STATIC_PLUGINS) = "yes"
     gmeshskelanim
     haze
     hazeldr
-    ieplex
     imgplex
     nullmesh
     protomesh

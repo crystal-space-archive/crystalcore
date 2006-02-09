@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+9-Feb-2006
+	- Vincent fixed static build for ball and ieplex removal, also made
+	  it independent from default target.
 7-Feb-2006
 	- Jorrit fixed CC for the removal of CS sound.
 	- Jorrit added a cc_exitgame event for the game manager. This
