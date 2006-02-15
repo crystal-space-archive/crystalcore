@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+15-Feb-2006
+	- Jorrit fixed a small crash bug in CC with the 't' (teleport)
+	  key in case there are no start locations.
 9-Feb-2006
 	- Vincent fixed static build for ball and ieplex removal, also made
 	  it independent from default target.

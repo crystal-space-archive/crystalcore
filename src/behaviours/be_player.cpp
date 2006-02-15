@@ -256,6 +256,8 @@ void ccBehaviourPlayer::Teleport ()
   pczonemanager->GetLastStartLocation (&last_regionname, &last_startname);
   pczonemanager->FindStartLocations (&regionnames, &startnames);
 
+  if (regionnames.Length () == 0) return;
+
   size_t i;
   size_t curidx = 0;
   for (i = 0 ; i < regionnames.Length () ; i++)
