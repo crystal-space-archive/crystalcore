@@ -6,6 +6,9 @@ The history order is reversed so that new features are at the top.
 15-Feb-2006
 	- Jorrit fixed a small crash bug in CC with the 't' (teleport)
 	  key in case there are no start locations.
+	- Jorrit fixed CC so that only the real level is marked as the
+	  'level' in the application. The menu level is not marked as such.
+	  This fixes the teleport key.
 9-Feb-2006
 	- Vincent fixed static build for ball and ieplex removal, also made
 	  it independent from default target.

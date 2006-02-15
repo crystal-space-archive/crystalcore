@@ -268,10 +268,12 @@ public:
    * \param levelfile is the name level file in that dir.
    * \param behaviour is the name of the behaviour to use for the
    *        level entity.
+   * \param main_level if true this is the main level.
    * \param the loading mode for the zone manager (CEL_ZONE_xxx).
    */
   bool StartLevel (const char* leveldir, const char* levelfile,
-      const char* behaviour, int loadingmode = CEL_ZONE_NORMAL);
+      const char* behaviour, bool main_level,
+      int loadingmode = CEL_ZONE_NORMAL);
 
   /**
    * Create the player entity.

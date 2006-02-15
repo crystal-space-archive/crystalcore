@@ -105,7 +105,7 @@ bool CrystalCore::CreateGameManager ()
 }
 
 bool CrystalCore::StartLevel (const char* leveldir, const char* levelfile,
-    const char* behaviour, int loadingmode)
+    const char* behaviour, bool main_level, int loadingmode)
 {
   // Make 'leveldir' current vfs directory.
   if (!vfs->ChDirAuto (leveldir, 0, 0, levelfile))
@@ -114,13 +114,16 @@ bool CrystalCore::StartLevel (const char* leveldir, const char* levelfile,
   // To start a level we basically create the level entity,
   // assign it the cc_level behaviour and then setup the pczonemanager
   // property class which will load the actual levels.
-  level = pl->CreateEntity ("ent_level", bl, behaviour,
+  csRef<iCelEntity> lev;
+  lev = pl->CreateEntity ("ent_level", bl, behaviour,
   	"pczonemanager",	// Keep level data in this property class.
 	(const char*)0);
-  if (!level) return false;
+  if (!lev) return false;
+
+  if (main_level) level = lev;
 
   // Now get the iPcZoneManager interface so we can setup the level.
-  csRef<iPcZoneManager> zonemgr = CEL_QUERY_PROPCLASS_ENT (level,
+  csRef<iPcZoneManager> zonemgr = CEL_QUERY_PROPCLASS_ENT (lev,
   	iPcZoneManager);
   
   zonemgr->SetLoadingMode (loadingmode);
