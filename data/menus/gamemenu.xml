@@ -1,4 +1,14 @@
 <world>
+    <textures>
+        <texture name="ammo_back">
+	    <file>/cc/hud_textures/ammo_back.png</file>
+	    <keepimage />
+        </texture>
+    </textures>
+    <materials>
+        <material name="ammo_back"> <texture>ammo_back</texture> </material>
+    </materials>
+
     	<addon plugin="cel.addons.xmlscripts">
 	    <pcfactory>cel.pcfactory.pccommandinput</pcfactory>
 	    <layer>blxml</layer>
@@ -18,8 +28,56 @@
 		    <call entity="ent_gamemanager" event="cc_exitgame" />
 		</event>
 	    </script>
+
+	    <script name="hud_system">
+	        <event name="init">
+		    <createentity name="hud_health" layer="blxml" behaviour="hud_health" />
+		</event>
+	    </script>
+
+	    <script name="hud_health">
+		<event name="calc_font_size">
+		    <lvar name="sw" value="scr_width()" />
+		    <if eval="#sw<=640">
+		    	<return value="12.0" />
+		    </if>
+		    <if eval="#sw<=800">
+		    	<return value="15.0" />
+		    </if>
+		    <if eval="#sw<=1024">
+		    	<return value="20.0" />
+		    </if>
+		    <if eval="#sw<=1280">
+		    	<return value="25.0" />
+		    </if>
+		    <if eval="#sw<=1600">
+		    	<return value="30.0" />
+		    </if>
+		    <return value="35.0" />
+		</event>
+
+	        <event name="init">
+	            <createpropclass name="pcbillboard" />
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(name)" value="hud_health" />
+	            <property id="propid(materialname)" value="ammo_back" />
+	            <property id="propid(movable)" value="false" />
+	            <property id="propid(clickable)" value="false" />
+	            <property id="propid(restack)" value="false" />
+	            <property id="propid(width)" value="4000" />
+	            <property id="propid(height)" value="4000" />
+	            <property id="propid(x)" value="1000" />
+	            <property id="propid(y)" value="100" />
+	            <property id="propid(text_default_font_size)"
+		    	value="calc_font_size()" />
+	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
+		</event>
+	    </script>
 	</addon>
     	<addon plugin="cel.addons.celentity" entityname="exit_watcher" >
 	    <behaviour layer="blxml" name="exit_watcher" />
+	</addon>
+    	<addon plugin="cel.addons.celentity" entityname="hud_system" >
+	    <behaviour layer="blxml" name="hud_system" />
 	</addon>
 </world>
