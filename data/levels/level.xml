@@ -10,6 +10,12 @@
 		path="/cc/testlevel"
 		file="world" />
     </region>
+    <region name="terrainf">
+    	<map
+		name="terrainf"
+		path="/lev/terrainf"
+		file="world" />
+    </region>
     <region name="comcenter_in">
     	<map
 		name="entities_comcenter_in"
@@ -53,6 +59,9 @@
     </zone>
     <zone name="zone_test">
     	<region>test</region>
+    </zone>
+    <zone name="zone_terrainf">
+    	<region>terrainf</region>
     </zone>
     <start>
     	<region>test</region>

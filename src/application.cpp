@@ -1,5 +1,5 @@
 /*
-    Copyright (C) 2004 by Jorrit Tyberghein
+    Copyright (C) 2004-2006 by Jorrit Tyberghein
     
     This file is part of Crystal Core.
 
