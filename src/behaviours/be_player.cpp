@@ -245,9 +245,10 @@ void ccBehaviourPlayer::Teleport ()
   // not yet in memory. We need a better teleport function in the future
   // that doesn't have this limitation.
 
+  iCelEntity* level = pl->FindEntity ("ent_level");
+
   csRef<iPcZoneManager> pczonemanager = CEL_QUERY_PROPCLASS_ENT (
-    	bl->GetApplication ()->GetLevelEntity (),
-    	iPcZoneManager);
+    	level, iPcZoneManager);
 
   scfStringArray regionnames;
   scfStringArray startnames;

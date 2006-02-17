@@ -33,7 +33,8 @@ bool ccStartScreen::Activate ()
   const char* level = cc->GetAppCfg ()->GetStr ("CrystalCore.StartMenuLevel");
   const char* levelfile = cc->GetAppCfg ()->GetStr (
       "CrystalCore.StartMenuLevelFile");
-  if (!cc->StartLevel (level, levelfile, "cc_level", true, CEL_ZONE_LOADALL))
+  if (!cc->AddLevel (level, levelfile, "menu_level", "cc_level",
+  	CEL_ZONE_LOADALL))
     return cc->ReportError ("Could not open level '%s'!", level);
 
   return true;
@@ -41,6 +42,6 @@ bool ccStartScreen::Activate ()
 
 void ccStartScreen::Deactivate ()
 {
-  cc->StopLevel ();
+  cc->StopLevels ();
 }
 

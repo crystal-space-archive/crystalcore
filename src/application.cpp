@@ -104,8 +104,8 @@ bool CrystalCore::CreateGameManager ()
   return true;
 }
 
-bool CrystalCore::StartLevel (const char* leveldir, const char* levelfile,
-    const char* behaviour, bool main_level, int loadingmode)
+bool CrystalCore::AddLevel (const char* leveldir, const char* levelfile,
+    const char* entityname, const char* behaviour, int loadingmode)
 {
   // Make 'leveldir' current vfs directory.
   if (!vfs->ChDirAuto (leveldir, 0, 0, levelfile))
@@ -115,12 +115,12 @@ bool CrystalCore::StartLevel (const char* leveldir, const char* levelfile,
   // assign it the cc_level behaviour and then setup the pczonemanager
   // property class which will load the actual levels.
   csRef<iCelEntity> lev;
-  lev = pl->CreateEntity ("ent_level", bl, behaviour,
+  lev = pl->CreateEntity (entityname, bl, behaviour,
   	"pczonemanager",	// Keep level data in this property class.
 	(const char*)0);
   if (!lev) return false;
 
-  if (main_level) level = lev;
+  levels.Push (lev);
 
   // Now get the iPcZoneManager interface so we can setup the level.
   csRef<iPcZoneManager> zonemgr = CEL_QUERY_PROPCLASS_ENT (lev,
@@ -135,7 +135,8 @@ bool CrystalCore::StartLevel (const char* leveldir, const char* levelfile,
   return true;
 }
 
-bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
+bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
+	const char* level_entityname)
 {
   // First we add our configuration file to the system.
   // After doing this we can get the values from that file.
@@ -164,6 +165,13 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   	player, iPcDefaultCamera);
   // Get the zone manager from the level entity which should have been created
   // by now.
+  iCelEntity* level = pl->FindEntity (level_entityname);
+  if (level == 0)
+  {
+    return ReportError (
+    	"Can't find level '%s' for creating the player!", level_entityname);
+  }
+
   csRef<iPcZoneManager> pczonemgr = CEL_QUERY_PROPCLASS_ENT (level,
   	iPcZoneManager);
   pccamera->SetZoneManager (pczonemgr, true, levelloader->GetStartRegion (),
@@ -296,18 +304,20 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname)
   return true;
 }
 
-void CrystalCore::StopLevel ()
+void CrystalCore::StopLevels ()
 {
   if (player)
   {
     pl->RemoveEntity (player);
     player = 0;
   }
-  if (level)
+  size_t i = levels.Length ();
+  while (i > 0)
   {
-    pl->RemoveEntity (level);
-    level = 0;
+    i--;
+    pl->RemoveEntity (levels[i]);
   }
+  levels.Empty ();
 }
 
 bool CrystalCore::CreateEntityFromMap (const char* entityname, iSector* sector,
@@ -427,8 +437,8 @@ bool CrystalCore::OnKeyboard (iEvent &ev)
   if (csKeyEventHelper::GetEventType (&ev) == csKeyEventTypeDown)
   {
     // The user pressed a key (as opposed to releasing it).
-    utf32_char code = csKeyEventHelper::GetCookedCode (&ev);
 #if 0
+    utf32_char code = csKeyEventHelper::GetCookedCode (&ev);
     if (code == CSKEY_ESC)
     {
       // The user pressed escape. For now we will simply exit the

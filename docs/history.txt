@@ -7,6 +7,9 @@ The history order is reversed so that new features are at the top.
 	- Jorrit removed the console from crystalcore.cfg. This avoids
 	  the ugly messages on startup and level load.
 	- Jorrit started working on the ingame hud.
+	- Jorrit improved level handling in CC. This fixes a crash when
+	  returning from game to main menu because the hud level wasn't
+	  cleaned up properly.
 15-Feb-2006
 	- Jorrit fixed a small crash bug in CC with the 't' (teleport)
 	  key in case there are no start locations.

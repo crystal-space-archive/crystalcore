@@ -26,6 +26,7 @@
 #include "csutil/weakref.h"
 #include "csutil/csbaseeventh.h"
 #include "csutil/csstring.h"
+#include "csutil/refarr.h"
 #include "cstool/csapplicationframework.h"
 
 #include "ivideo/graph3d.h"
@@ -115,9 +116,13 @@ private:
   csRef<iCelEntity> gamemanager;
 
   /**
-   * The reference to our level entity. This is created by StartLevel().
+   * An array of references to all levels we loaded. When the game
+   * is active this will typically at least contain two levels: one for
+   * the game and one for the hud system. In case of the start menu
+   * only the menu level will be active. Use AddLevel() and StopLevels()
+   * to control this.
    */
-  csRef<iCelEntity> level;
+  csRefArray<iCelEntity> levels;
 
   /**
    * Our Crystal Core specific level loader class.
@@ -215,11 +220,6 @@ public:
   iConfigManager* GetAppCfg () const { return app_cfg; }
 
   /**
-   * Get the level entity.
-   */
-  iCelEntity* GetLevelEntity () const { return level; }
-
-  /**
    * Get the screen manager.
    */
   ccScreenManager* GetScreenManager () { return screenmanager; }
@@ -253,7 +253,7 @@ public:
   virtual bool Application ();
 
   /**
-   * Start a level on the given vfs path. This function will load the
+   * Add a level on the given vfs path. This function will load the
    * given level file it can find in the given directory. This level
    * descriptor file will describe the zones, regions, and maps that
    * are needed to fire a level.
@@ -266,13 +266,13 @@ public:
    * These are placed in a sector.
    * \param leveldir is the VFS path of the level.
    * \param levelfile is the name level file in that dir.
+   * \param entityname name of the entity for this level.
    * \param behaviour is the name of the behaviour to use for the
    *        level entity.
-   * \param main_level if true this is the main level.
    * \param the loading mode for the zone manager (CEL_ZONE_xxx).
    */
-  bool StartLevel (const char* leveldir, const char* levelfile,
-      const char* behaviour, bool main_level,
+  bool AddLevel (const char* leveldir, const char* levelfile,
+      const char* entityname, const char* behaviour,
       int loadingmode = CEL_ZONE_NORMAL);
 
   /**
@@ -280,12 +280,13 @@ public:
    * The 'configname' is the name of the configuration file used to
    * setup this player.
    */
-  bool CreatePlayer (const char* playername, const char* configname);
+  bool CreatePlayer (const char* playername, const char* configname,
+  	const char* level_entityname);
 
   /**
-   * Stop a game: remove the player and level.
+   * Stop a game: remove the player and all levels.
    */
-  void StopLevel ();
+  void StopLevels ();
 
   /**
    * Create the game manager entity.

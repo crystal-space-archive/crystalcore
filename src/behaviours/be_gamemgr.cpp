@@ -55,11 +55,15 @@ bool ccBehaviourGameManager::SendMessage (csStringID msg_id,
 
   if (msg_id == id_cc_startgame)
   {
+    printf ("################ Activating Game Screen #################\n");
+    fflush (stdout);
     app->GetScreenManager ()->ActivateScreen ("ccGameScreen");
     return true;
   }
   else if (msg_id == id_cc_exitgame)
   {
+    printf ("################ Activating Start Screen #################\n");
+    fflush (stdout);
     app->GetScreenManager ()->ActivateScreen ("ccStartScreen");
     return true;
   }

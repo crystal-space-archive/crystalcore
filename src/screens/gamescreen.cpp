@@ -41,21 +41,22 @@ bool ccGameScreen::Activate ()
   const char* level;
   if (!(level = cmdline->GetName ()))
     level = cc->GetAppCfg ()->GetStr ("CrystalCore.DefaultLevel");
-  if (!cc->StartLevel (level, "level.xml", "cc_level", true))
+  if (!cc->AddLevel (level, "level.xml", "ent_level", "cc_level"))
     return cc->ReportError ("Could not open level '%s'!", level);
 
   // Create our player.
   if (!cc->CreatePlayer (
   	cc->GetAppCfg ()->GetStr ("CrystalCore.Player.Name"),
-	cc->GetAppCfg ()->GetStr ("CrystalCore.Player.Config")))
+	cc->GetAppCfg ()->GetStr ("CrystalCore.Player.Config"),
+	"ent_level"))
     return cc->ReportError ("Could not create our hero!");
 
   const char* menu_level = cc->GetAppCfg ()->GetStr (
       "CrystalCore.GameMenuLevel");
   const char* menu_levelfile = cc->GetAppCfg ()->GetStr (
       "CrystalCore.GameMenuLevelFile");
-  if (!cc->StartLevel (menu_level, menu_levelfile, "cc_level",
-	false, CEL_ZONE_LOADALL))
+  if (!cc->AddLevel (menu_level, menu_levelfile, "hud_level", "cc_level",
+	CEL_ZONE_LOADALL))
     return cc->ReportError ("Could not open level '%s'!", menu_level);
 
   return true;
@@ -63,6 +64,6 @@ bool ccGameScreen::Activate ()
 
 void ccGameScreen::Deactivate ()
 {
-  cc->StopLevel ();
+  cc->StopLevels ();
 }
 
