@@ -347,6 +347,7 @@
 	            <property id="propid(height)" value="307200" />
 	            <property id="propid(x)" value="0" />
 	            <property id="propid(y)" value="0" />
+	            <property id="propid(text_default_fg_color)" value="rgb(1,1,1)" />
 	            <property id="propid(text_default_font_size)"
 		    	value="calc_font_size()" />
 	            <property id="propid(text_default_font)" value="'/cc/fonts/Seized Future.ttf'" />

@@ -37,6 +37,7 @@
 #include "propclass/defcam.h"
 #include "propclass/zone.h"
 #include "propclass/mesh.h"
+#include "propclass/prop.h"
 
 // CC Includes
 #include "application.h"
@@ -78,6 +79,8 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   id_pccommandinput_clip_4 = pl->FetchStringID ("pccommandinput_clip_41");
 
   id_pccommandinput_teleport1 = pl->FetchStringID ("pccommandinput_teleport1");
+
+  id_cc_damage = pl->FetchStringID ("cc_damage");
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
@@ -89,7 +92,6 @@ iPcActorMove* ccBehaviourPlayer::GetActorMove ()
   if (!pcactormove)
   {
     pcactormove = CEL_QUERY_PROPCLASS_ENT (entity, iPcActorMove);
-    CS_ASSERT (pcactormove != 0);
   }
   return pcactormove;
 }
@@ -99,7 +101,6 @@ iPcDefaultCamera* ccBehaviourPlayer::GetCamera ()
   if (!pccamera)
   {
     pccamera = CEL_QUERY_PROPCLASS_ENT (entity, iPcDefaultCamera);
-    CS_ASSERT (pccamera != 0);
   }
   return pccamera;
 }
@@ -197,10 +198,25 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   }
   else if (msg_id == id_pccommandinput_teleport1)
     Teleport ();
+  else if (msg_id == id_cc_damage)
+    Damage (1);
   else
     return false;
 
   return true;
+}
+
+void ccBehaviourPlayer::Damage (int amount)
+{
+  csRef<iPcProperties> pcprop = CEL_QUERY_PROPCLASS_ENT (entity, iPcProperties);
+  size_t idx = pcprop->GetPropertyIndex ("health");
+  if (idx != csArrayItemNotFound)
+  {
+    long health = pcprop->GetPropertyLong (idx);
+    health -= amount;
+    // @@@ Check on death!
+    pcprop->SetPropertyIndex (idx, health);
+  }
 }
 
 void ccBehaviourPlayer::StartFiringWeapon ()

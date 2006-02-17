@@ -10,6 +10,10 @@ The history order is reversed so that new features are at the top.
 	- Jorrit improved level handling in CC. This fixes a crash when
 	  returning from game to main menu because the hud level wasn't
 	  cleaned up properly.
+	- Jorrit added a fully functional HUD element for health. The
+	  player now has a 'health' property and the HUD element will
+	  listen to that and show it. In addition I added a '-' key
+	  as a test so that you can damage the player.
 15-Feb-2006
 	- Jorrit fixed a small crash bug in CC with the 't' (teleport)
 	  key in case there are no start locations.

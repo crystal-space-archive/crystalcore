@@ -62,6 +62,7 @@
 #include "propclass/linmove.h"
 #include "propclass/actormove.h"
 #include "propclass/zone.h"
+#include "propclass/prop.h"
 #include "tools/entityloader.h"
 
 // CC Includes
@@ -157,8 +158,14 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
 	"pclinearmovement",	// Movement system property class.
 	"pcactormove",		// Actor movement control.
 	"pccommandinput",	// Keyboard movement.
+	"pcproperties",		// Attributes for our player (health, ammo, ...).
   	(const char*)0);
   if (!player) return false;
+
+  // Set up player properties.
+  csRef<iPcProperties> pcprop = CEL_QUERY_PROPCLASS_ENT (player, iPcProperties);
+  pcprop->SetProperty ("health", (long)100);
+  pcprop->SetProperty ("ammo", (long)25);
 
   // Get the iPcCamera interface so that we can set the camera.
   csRef<iPcDefaultCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (
@@ -645,6 +652,8 @@ bool CrystalCore::Application ()
     return ReportError ("Error loading trigger factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.awswindow"))
     return ReportError ("Error loading awswindow factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.quest"))
+    return ReportError ("Error loading quest factory!");
 
   // Here we create an instance of our own behaviour layer and register
   // that to the physical layer.

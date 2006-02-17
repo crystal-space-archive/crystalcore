@@ -73,6 +73,8 @@ private:
 
   csStringID id_pccommandinput_teleport1;
 
+  csStringID id_cc_damage;
+
   // Weak references to various property classes (weak refs
   // to avoid circular references and thus memory leaks).
   csWeakRef<iPcActorMove> pcactormove;
@@ -95,6 +97,9 @@ private:
 
   // Teleport to another map.
   void Teleport ();
+
+  // Damage the player.
+  void Damage (int amount);
 
 public:
   // Constructor.

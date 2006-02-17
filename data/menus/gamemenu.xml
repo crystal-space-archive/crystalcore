@@ -4,10 +4,39 @@
 	    <file>/cc/hud_textures/ammo_back.png</file>
 	    <keepimage />
         </texture>
+        <texture name="health_back">
+	    <file>/cc/hud_textures/health_back.png</file>
+	    <keepimage />
+        </texture>
+        <texture name="firing_ammo">
+	    <file>/cc/hud_textures/firing-ammo.png</file>
+	    <keepimage />
+        </texture>
     </textures>
     <materials>
         <material name="ammo_back"> <texture>ammo_back</texture> </material>
+        <material name="health_back"> <texture>health_back</texture> </material>
+        <material name="firing_ammo"> <texture>firing_ammo</texture> </material>
     </materials>
+
+    	<addon plugin="cel.addons.questdef">
+	    <!-- Parameters for this quest:
+	         $entity: we are listening for property changes on that entity.
+	         $prop: we are listening for property changes on that property.
+	         $message_ent: we will send a message to this entity.
+	         $message: we will send this message to the $message_ent.
+		 -->
+	    <quest name="listenproperty">
+	    	<state name="init">
+		    <trigger type="propertychange">
+		    	<fireon entity="$entity" property="$prop" />
+			<reward type="debugprint" message="yes" />
+			<reward type="message" entity="$message_ent" id="$message" />
+		    	<reward type="newstate" state="init" />
+		    </trigger>
+		</state>
+	    </quest>
+	</addon>
 
     	<addon plugin="cel.addons.xmlscripts">
 	    <pcfactory>cel.pcfactory.pccommandinput</pcfactory>
@@ -21,21 +50,24 @@
 		        <par id="parid(trigger)" value="esc" />
 		        <par id="parid(command)" value="escape" />
 		    </action>
+		    <action id="actid(Bind)">
+		        <par id="parid(trigger)" value="minus" />
+		        <par id="parid(command)" value="damage" />
+		    </action>
 		</event>
 
 	        <event name="pccommandinput_escape1">
 		    <print value="escape" />
 		    <call entity="ent_gamemanager" event="cc_exitgame" />
 		</event>
-	    </script>
-
-	    <script name="hud_system">
-	        <event name="init">
-		    <createentity name="hud_health" layer="blxml" behaviour="hud_health" />
+		<!-- @@@ For damage testing purposes -->
+	        <event name="pccommandinput_damage1">
+		    <print value="damage" />
+		    <call entity="ent_player" event="cc_damage" />
 		</event>
 	    </script>
 
-	    <script name="hud_health">
+	    <script name="hud_system">
 		<event name="calc_font_size">
 		    <lvar name="sw" value="scr_width()" />
 		    <if eval="#sw<=640">
@@ -55,23 +87,72 @@
 		    </if>
 		    <return value="35.0" />
 		</event>
+		<event name="calc_font_size_big">
+		    <lvar name="sw" value="scr_width()" />
+		    <if eval="#sw<=640">
+		    	<return value="35.0" />
+		    </if>
+		    <if eval="#sw<=800">
+		    	<return value="40.0" />
+		    </if>
+		    <if eval="#sw<=1024">
+		    	<return value="50.0" />
+		    </if>
+		    <if eval="#sw<=1280">
+		    	<return value="60.0" />
+		    </if>
+		    <if eval="#sw<=1600">
+		    	<return value="70.0" />
+		    </if>
+		    <return value="80.0" />
+		</event>
 
+	        <event name="init">
+		    <createentity name="hud_health" layer="blxml" behaviour="hud_health" />
+		</event>
+	    </script>
+
+	    <script name="hud_health">
 	        <event name="init">
 	            <createpropclass name="pcbillboard" />
 		    <default propclass="pc(pcbillboard)" />
 		    <property id="propid(name)" value="hud_health" />
-	            <property id="propid(materialname)" value="ammo_back" />
+	            <property id="propid(materialname)" value="health_back" />
 	            <property id="propid(movable)" value="false" />
 	            <property id="propid(clickable)" value="false" />
 	            <property id="propid(restack)" value="false" />
-	            <property id="propid(width)" value="4000" />
-	            <property id="propid(height)" value="4000" />
-	            <property id="propid(x)" value="1000" />
-	            <property id="propid(y)" value="100" />
-	            <property id="propid(text_default_font_size)"
-		    	value="calc_font_size()" />
+	            <property id="propid(width)" value="65000" />
+	            <property id="propid(height)" value="24000" />
+	            <property id="propid(x)" value="15000" />
+	            <property id="propid(y)" value="270000" />
+	            <property id="propid(text_default_fg_color)" value="rgb(.3,.9,.2)" />
+	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
 	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
+
+		    <property id="propid(text)" value="HEALTH" />
+		    <property id="propid(text_offset)" value="[5000,12500]" />
+
+	            <createpropclass name="pcbillboard" tag="score" />
+		    <default propclass="pctag(pcbillboard,score)" />
+		    <property id="propid(name)" value="hud_health_score" />
+	            <property id="propid(movable)" value="false" />
+	            <property id="propid(clickable)" value="false" />
+	            <property id="propid(restack)" value="false" />
+	            <property id="propid(width)" value="65000" />
+	            <property id="propid(height)" value="24000" />
+	            <property id="propid(x)" value="15000" />
+	            <property id="propid(y)" value="270000" />
+	            <property id="propid(text_font_size)" value="hud_system::calc_font_size_big()" />
+	            <property id="propid(text_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
+		    <property id="propid(text_offset)" value="[36000,5000]" />
+
+		    <call event="showhealth" />
 		</event>
+
+		<event name="showhealth">
+		    <default propclass="pctag(pcbillboard,score)" />
+		    <property id="propid(text)" value="?ent_player.health" />
+	        </event>
 	    </script>
 	</addon>
     	<addon plugin="cel.addons.celentity" entityname="exit_watcher" >
@@ -79,5 +160,15 @@
 	</addon>
     	<addon plugin="cel.addons.celentity" entityname="hud_system" >
 	    <behaviour layer="blxml" name="hud_system" />
+	    <propclass name="pcquest">
+		<action name="NewQuest">
+		    <par name="name" string="listenproperty" />
+		    <par name="entity" string="ent_player" />
+		    <par name="prop" string="health" />
+		    <par name="message_ent" string="hud_health" />
+		    <par name="message" string="showhealth" />
+		</action>
+		<property name="state" string="init" />
+	    </propclass>
 	</addon>
 </world>
