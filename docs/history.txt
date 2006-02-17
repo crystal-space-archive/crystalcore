@@ -14,6 +14,8 @@ The history order is reversed so that new features are at the top.
 	  player now has a 'health' property and the HUD element will
 	  listen to that and show it. In addition I added a '-' key
 	  as a test so that you can damage the player.
+	- Health text now changes color (towards red) when health goes
+	  down.
 15-Feb-2006
 	- Jorrit fixed a small crash bug in CC with the 't' (teleport)
 	  key in case there are no start locations.

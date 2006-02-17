@@ -151,7 +151,10 @@
 
 		<event name="showhealth">
 		    <default propclass="pctag(pcbillboard,score)" />
-		    <property id="propid(text)" value="?ent_player.health" />
+		    <lvar name="h" value="?ent_player.health" />
+		    <lvar name="col" value="1.0 - (float(#h)/100.0)" />
+		    <property id="propid(text_fg_color)" value="rgb(.3+#col,.9-#col,.2-#col/8.0)" />
+		    <property id="propid(text)" value="#h" />
 	        </event>
 	    </script>
 	</addon>
