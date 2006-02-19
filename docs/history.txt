@@ -3,6 +3,8 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+19-Feb-2006
+	- Jorrit added a few sounds to the CC start menu.
 17-Feb-2006
 	- Jorrit removed the console from crystalcore.cfg. This avoids
 	  the ugly messages on startup and level load.

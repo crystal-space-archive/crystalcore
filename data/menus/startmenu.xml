@@ -28,6 +28,15 @@
         <material name="menu_item_def"> <texture>menu_item_def</texture> </material>
         <material name="menu_item_hit"> <texture>menu_item_hit</texture> </material>
     </materials>
+    <sounds>
+    	<sound name="ccintro" file="/cc/menu_sounds/cclogo_sfx.ogg" mode3d="disable" />
+    	<sound name="slidein" file="/cc/menu_sounds/metalslide_in.ogg" mode3d="disable" />
+    	<sound name="slideout" file="/cc/menu_sounds/metalslide_out.ogg" mode3d="disable" />
+    	<sound name="menuhover" file="/cc/menu_sounds/menuhover.ogg" mode3d="disable" />
+    	<sound name="menuclickA" file="/cc/menu_sounds/menuclickA.ogg" mode3d="disable" />
+    	<sound name="menuclickB" file="/cc/menu_sounds/menuclickB.ogg" mode3d="disable" />
+    	<sound name="menuclickC" file="/cc/menu_sounds/menuclickC.ogg" mode3d="disable" />
+    </sounds>
     <sector name="room">
     	<addon plugin="cel.addons.xmlscripts">
 	    <pcfactory>cel.pcfactory.billboard</pcfactory>
@@ -37,6 +46,7 @@
 
 	    <script name="menu">
 	        <event name="init">
+		    <sound name="ccintro" loop="false" />
 		    <createentity name="background" layer="blxml" behaviour="menu_bg" />
 		    <createentity name="start_menu" layer="blxml" behaviour="start_menu" />
 		</event>
@@ -73,6 +83,7 @@
 		    <expr eval="(?container)::selectmenu(item=ent())" />
 		</event>
 	        <event name="pcbillboard_select">
+		    <sound name="slideout" loop="false" />
 		    <expr eval="(?container)::closemenu(event=?event)" />
 		</event>
 	    </script>
