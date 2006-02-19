@@ -63,7 +63,9 @@
 		<!-- @@@ For damage testing purposes -->
 	        <event name="pccommandinput_damage1">
 		    <print value="damage" />
-		    <call entity="ent_player" event="cc_damage" />
+		    <call entity="ent_player" event="cc_damage">
+		    	<par id="parid(amount)" value="3" />
+		    </call>
 		</event>
 	    </script>
 

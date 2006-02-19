@@ -1,5 +1,5 @@
 /*
-    Copyright (C) 2004 by Jorrit Tyberghein
+    Copyright (C) 2004-2006 by Jorrit Tyberghein
     
     This file is part of Crystal Core.
 
@@ -30,6 +30,7 @@
 #include "imesh/spritecal3d.h"
 
 // CEL Includes
+#include "celtool/stdparams.h"
 #include "physicallayer/pl.h"
 #include "physicallayer/propclas.h"
 #include "physicallayer/entity.h"
@@ -81,6 +82,8 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   id_pccommandinput_teleport1 = pl->FetchStringID ("pccommandinput_teleport1");
 
   id_cc_damage = pl->FetchStringID ("cc_damage");
+  id_damage_amount = pl->FetchStringID ("cel.parameter.amount");
+  id_damage_position = pl->FetchStringID ("cel.parameter.position");
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
@@ -199,15 +202,17 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   else if (msg_id == id_pccommandinput_teleport1)
     Teleport ();
   else if (msg_id == id_cc_damage)
-    Damage (1);
+    Damage (params);
   else
     return false;
 
   return true;
 }
 
-void ccBehaviourPlayer::Damage (int amount)
+void ccBehaviourPlayer::Damage (iCelParameterBlock* params)
 {
+  CEL_FETCH_LONG_PAR (amount, params, id_damage_amount);
+  if (!p_amount) amount = 1;
   csRef<iPcProperties> pcprop = CEL_QUERY_PROPCLASS_ENT (entity, iPcProperties);
   size_t idx = pcprop->GetPropertyIndex ("health");
   if (idx != csArrayItemNotFound)

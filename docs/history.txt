@@ -5,6 +5,23 @@ The history order is reversed so that new features are at the top.
 
 19-Feb-2006
 	- Jorrit added a few sounds to the CC start menu.
+	- Jorrit added a generic damage system to CC using the cc_damage
+	  message. Basically everything can send a cc_damage message
+	  to anything. The following types of entities could listen to
+	  cc_damage:
+	      - player (currently the only one that does that)
+	      - npc's
+	      - barrels (to explode and/or be pushed away)
+	      - doors (to open)
+	  The following types of entities can send cc_damage events:
+	      - player (by shooting)
+	      - objects (on touch with player or npc)
+	      - npc's
+	  A cc_damage message has the following parameters:
+	      - amount: amount of damage
+	      - position: position where the damage originated
+	      - type: type of damage. This is not yet implemented but
+	        could be like: force, acid, energy, gas, poision, ...
 17-Feb-2006
 	- Jorrit removed the console from crystalcore.cfg. This avoids
 	  the ugly messages on startup and level load.

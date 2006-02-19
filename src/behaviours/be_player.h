@@ -74,6 +74,8 @@ private:
   csStringID id_pccommandinput_teleport1;
 
   csStringID id_cc_damage;
+  csStringID id_damage_amount;
+  csStringID id_damage_position;
 
   // Weak references to various property classes (weak refs
   // to avoid circular references and thus memory leaks).
@@ -98,8 +100,12 @@ private:
   // Teleport to another map.
   void Teleport ();
 
-  // Damage the player.
-  void Damage (int amount);
+  /**
+   * Damage the player.
+   * Params block should contain an int 'amount' parameter and
+   * a vector3 'position'.
+   */
+  void Damage (iCelParameterBlock* params);
 
 public:
   // Constructor.
