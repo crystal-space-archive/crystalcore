@@ -21,7 +21,7 @@ The history order is reversed so that new features are at the top.
 	      - amount: amount of damage
 	      - position: position where the damage originated
 	      - type: type of damage. This is not yet implemented but
-	        could be like: force, acid, energy, gas, poision, ...
+	        could be like: force, acid, energy, gas, poison, ...
 17-Feb-2006
 	- Jorrit removed the console from crystalcore.cfg. This avoids
 	  the ugly messages on startup and level load.
