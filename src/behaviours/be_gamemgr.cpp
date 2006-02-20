@@ -147,7 +147,7 @@ void ccBehaviourGameManager::AreaDamage (iCelParameterBlock* params)
 #define MIN_FORCE 0.5f
   float max_radius = sqrt (float (amount) / MIN_FORCE);
   csRef<iCelEntityList> list = pl->FindNearbyEntities (sector_ptr, position,
-  	max_radius);
+  	max_radius, true);
   size_t i;
   for (i = 0 ; i < list->GetCount () ; i++)
   {

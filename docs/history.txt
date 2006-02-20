@@ -14,6 +14,8 @@ The history order is reversed so that new features are at the top.
 	- Jorrit added 'source' and 'sector' parameters for damage.
 	- Jorrit fixed the laser so that it can no longer hit the source
 	  entity.
+	- Jorrit fixed area damage so that it also affects the player
+	  in first person mode. Uses a new CEL feature for that.
 19-Feb-2006
 	- Jorrit added a few sounds to the CC start menu.
 	- Jorrit added a generic damage system to CC using the cc_damage
