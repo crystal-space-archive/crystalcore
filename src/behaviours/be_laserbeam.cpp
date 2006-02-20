@@ -64,8 +64,12 @@ ccBehaviourLaserBeam::ccBehaviourLaserBeam (ccBehaviourLayer* bl,
   damage_params->SetParameterDef (0, pl->FetchStringID (
 		  	"cel.parameter.amount"), "amount");
   damage_params->SetParameterDef (1, pl->FetchStringID (
-		  	"cel.parameter.position"), "position");
+		  	"cel.parameter.source"), "source");
   damage_params->SetParameterDef (2, pl->FetchStringID (
+		  	"cel.parameter.sector"), "sector");
+  damage_params->SetParameterDef (3, pl->FetchStringID (
+		  	"cel.parameter.position"), "position");
+  damage_params->SetParameterDef (4, pl->FetchStringID (
 		  	"cel.parameter.type"), "type");
 }
 
@@ -97,8 +101,10 @@ bool ccBehaviourLaserBeam::SendMessage (csStringID msg_id,
       	->GetTransform ().GetOrigin ();
 
       // First test if we don't hit anything.
-      iMeshWrapper* mesh = bl->GetApplication ()->TraceBeam (
-      	pcmesh->GetMesh ()->GetMovable ()->GetSectors ()->Get (0),
+      sourcemesh->GetMesh ()->GetFlags ().Set (CS_ENTITY_NOHITBEAM);
+      iSector* sector = pcmesh->GetMesh ()->GetMovable ()->GetSectors ()
+      	->Get (0);
+      iMeshWrapper* mesh = bl->GetApplication ()->TraceBeam (sector,
 	current, newpos);
       if (mesh)
       {
@@ -111,14 +117,19 @@ bool ccBehaviourLaserBeam::SendMessage (csStringID msg_id,
 	  if (hit_behave)
 	  {
 	    celData ret;
-	    damage_params->GetParameter (0).Set ((int32)2);
-	    damage_params->GetParameter (1).Set (start);
 	    //@@@ TODO
-	    damage_params->GetParameter (2).Set ("cc_damage_energy");
+	    damage_params->GetParameter (0).Set ((int32)2);
+	    damage_params->GetParameter (1).Set (entity->GetName ());
+	    damage_params->GetParameter (2).Set (
+	    	sector->QueryObject ()->GetName ());
+	    damage_params->GetParameter (3).Set (start);
+	    //@@@ TODO
+	    damage_params->GetParameter (4).Set ("cc_damage_energy");
 	    hit_behave->SendMessage ("cc_damage", 0, ret, damage_params);
 	  }
 	}
       }
+      sourcemesh->GetMesh ()->GetFlags ().Reset (CS_ENTITY_NOHITBEAM);
 
       pcmesh->MoveMesh (0, newpos);
     }

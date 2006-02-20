@@ -83,7 +83,10 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
 
   id_cc_damage = pl->FetchStringID ("cc_damage");
   id_damage_amount = pl->FetchStringID ("cel.parameter.amount");
+  id_damage_source = pl->FetchStringID ("cel.parameter.source");
+  id_damage_sector = pl->FetchStringID ("cel.parameter.sector");
   id_damage_position = pl->FetchStringID ("cel.parameter.position");
+  id_damage_type = pl->FetchStringID ("cel.parameter.type");
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
@@ -213,6 +216,12 @@ void ccBehaviourPlayer::Damage (iCelParameterBlock* params)
 {
   CEL_FETCH_LONG_PAR (amount, params, id_damage_amount);
   if (!p_amount) amount = 1;
+  CEL_FETCH_STRING_PAR (source, params, id_damage_source);
+  if (source && !strcmp (source, entity->GetName ()))
+  {
+    // Don't hit the same entity!
+    return;
+  }
   csRef<iPcProperties> pcprop = CEL_QUERY_PROPCLASS_ENT (entity, iPcProperties);
   size_t idx = pcprop->GetPropertyIndex ("health");
   if (idx != csArrayItemNotFound)

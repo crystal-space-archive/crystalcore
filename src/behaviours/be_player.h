@@ -75,7 +75,10 @@ private:
 
   csStringID id_cc_damage;
   csStringID id_damage_amount;
+  csStringID id_damage_source;
+  csStringID id_damage_sector;
   csStringID id_damage_position;
+  csStringID id_damage_type;
 
   // Weak references to various property classes (weak refs
   // to avoid circular references and thus memory leaks).

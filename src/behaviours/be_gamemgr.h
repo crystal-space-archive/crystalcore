@@ -1,5 +1,5 @@
 /*
-    Copyright (C) 2004 by Jorrit Tyberghein
+    Copyright (C) 2004-2006 by Jorrit Tyberghein
     
     This file is part of Crystal Core.
 
@@ -26,6 +26,7 @@
 
 struct iCelRegion;
 class ccBehaviourLayer;
+class celVariableParameterBlock;
 
 /**
  * This is the behaviour for the game manager.
@@ -38,6 +39,21 @@ private:
   csStringID id_cc_startgame;
   csStringID id_cc_exitgame;
   csStringID id_cc_exit;
+  csStringID id_cc_areadamage;
+  csStringID id_cc_explosion;
+  csStringID id_damage_amount;
+  csStringID id_damage_source;
+  csStringID id_damage_sector;
+  csStringID id_damage_position;
+  csStringID id_damage_type;
+
+  // For sending damage messages.
+  celVariableParameterBlock* msg_params;
+
+  // Do area damage.
+  void AreaDamage (iCelParameterBlock* params);
+  // Do an explosion.
+  void DoExplosion (iCelParameterBlock* params);
 
 public:
   // Constructor.

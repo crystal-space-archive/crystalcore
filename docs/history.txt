@@ -7,6 +7,13 @@ The history order is reversed so that new features are at the top.
 	- Jorrit changed the laser so that it now sends cc_damage
 	  to whatever object it hits. Added a test object to the test
 	  level so that this can be tested :-)
+	- Jorrit extended the generic damage system so that the
+	  cc_areadamage message is now supported (to 'ent_gamemanager').
+	- Jorrit also added a 'cc_explosion' message to 'ent_gamemanager'
+	  but this one currently simply does 'cc_areadamage'.
+	- Jorrit added 'source' and 'sector' parameters for damage.
+	- Jorrit fixed the laser so that it can no longer hit the source
+	  entity.
 19-Feb-2006
 	- Jorrit added a few sounds to the CC start menu.
 	- Jorrit added a generic damage system to CC using the cc_damage

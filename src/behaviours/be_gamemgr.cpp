@@ -1,5 +1,5 @@
 /*
-    Copyright (C) 2005 by Jorrit Tyberghein
+    Copyright (C) 2005-2006 by Jorrit Tyberghein
     
     This file is part of Crystal Core.
 
@@ -21,13 +21,21 @@
 #include "crystalcore.h"
 
 // CS Includes
+#include "csgeom/math3d.h"
 #include "iengine/engine.h"
 #include "iengine/sector.h"
 #include "iengine/region.h"
+#include "iengine/mesh.h"
+#include "iengine/movable.h"
 
 // CEL Includes
+#include "celtool/stdparams.h"
 #include "physicallayer/pl.h"
+#include "physicallayer/entity.h"
+#include "physicallayer/datatype.h"
+#include "physicallayer/propclas.h"
 #include "propclass/zone.h"
+#include "propclass/mesh.h"
 
 // CC Includes
 #include "be_gamemgr.h"
@@ -42,10 +50,25 @@ ccBehaviourGameManager::ccBehaviourGameManager (
   id_cc_startgame = pl->FetchStringID ("cc_startgame");
   id_cc_exitgame = pl->FetchStringID ("cc_exitgame");
   id_cc_exit = pl->FetchStringID ("cc_exit");
+  id_cc_areadamage = pl->FetchStringID ("cc_areadamage");
+  id_cc_explosion = pl->FetchStringID ("cc_explosion");
+  id_damage_amount = pl->FetchStringID ("cel.parameter.amount");
+  id_damage_source = pl->FetchStringID ("cel.parameter.source");
+  id_damage_sector = pl->FetchStringID ("cel.parameter.sector");
+  id_damage_position = pl->FetchStringID ("cel.parameter.position");
+  id_damage_type = pl->FetchStringID ("cel.parameter.type");
+
+  msg_params = new celVariableParameterBlock ();
+  msg_params->SetParameterDef (0, id_damage_amount, "amount");
+  msg_params->SetParameterDef (1, id_damage_source, "source");
+  msg_params->SetParameterDef (2, id_damage_sector, "sector");
+  msg_params->SetParameterDef (3, id_damage_position, "position");
+  msg_params->SetParameterDef (4, id_damage_type, "type");
 }
 
 ccBehaviourGameManager::~ccBehaviourGameManager ()
 {
+  delete msg_params;
 }
 
 bool ccBehaviourGameManager::SendMessage (csStringID msg_id,
@@ -72,6 +95,86 @@ bool ccBehaviourGameManager::SendMessage (csStringID msg_id,
     app->Exit ();
     return true;
   }
+  else if (msg_id == id_cc_areadamage)
+  {
+    AreaDamage (params);
+    return true;
+  }
+  else if (msg_id == id_cc_explosion)
+  {
+    DoExplosion (params);
+    return true;
+  }
   return false;
+}
+
+void ccBehaviourGameManager::AreaDamage (iCelParameterBlock* params)
+{
+  CEL_FETCH_LONG_PAR (amount, params, id_damage_amount);
+  if (!p_amount) amount = 1;
+  CEL_FETCH_STRING_PAR (source, params, id_damage_source);
+  CEL_FETCH_STRING_PAR (sector, params, id_damage_sector);
+  if (!p_sector)
+  {
+    bl->GetApplication ()->ReportError (
+      	"Missing 'sector' in 'cc_areadamage' message!");
+    return;
+  }
+  CEL_FETCH_VECTOR3_PAR (position, params, id_damage_position);
+  if (!p_position)
+  {
+    bl->GetApplication ()->ReportError (
+      	"Missing 'position' in 'cc_areadamage' message!");
+    return;
+  }
+  CEL_FETCH_STRING_PAR (type, params, id_damage_type);
+  if (!p_type) type = "cc_damage_force";
+
+  iEngine* engine = bl->GetApplication ()->GetEngine ();
+  iSector* sector_ptr = engine->FindSector (sector);
+  if (!sector_ptr)
+  {
+    bl->GetApplication ()->ReportError (
+      	"Can't find sector '%s' in 'cc_areadamage' message!", sector);
+    return;
+  }
+
+  msg_params->GetParameter (1).Set (source);
+  msg_params->GetParameter (2).Set (sector);
+  msg_params->GetParameter (3).Set (position);
+  msg_params->GetParameter (4).Set (type);
+
+#define MIN_FORCE 0.5f
+  float max_radius = sqrt (float (amount) / MIN_FORCE);
+  csRef<iCelEntityList> list = pl->FindNearbyEntities (sector_ptr, position,
+  	max_radius);
+  size_t i;
+  for (i = 0 ; i < list->GetCount () ; i++)
+  {
+    iCelEntity* ent = list->Get (i);
+    iCelBehaviour* behave = ent->GetBehaviour ();
+    if (!behave) continue;
+    if (source && !strcmp (source, ent->GetName ()))
+      continue;	// Ignore source of explosion.
+
+    celData ret;
+    csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (ent, iPcMesh);
+    if (!pcmesh) continue;
+    csVector3 pos = pcmesh->GetMesh ()->GetMovable ()
+		->GetFullPosition ();
+    float sqdist = csSquaredDist::PointPoint (pos, position);
+    if (sqdist < 1) sqdist = 1;
+    int new_amount = int (float (amount) / sqdist);
+    printf ("Sending damage %d (dist=%g) to %s\n", new_amount, sqrt (sqdist), ent->GetName ());
+    fflush (stdout);
+    msg_params->GetParameter (0).Set ((int32)new_amount);
+    behave->SendMessage ("cc_damage", 0, ret, msg_params);
+  }
+}
+
+void ccBehaviourGameManager::DoExplosion (iCelParameterBlock* params)
+{
+  // @@@ Temporary.
+  AreaDamage (params);
 }
 
