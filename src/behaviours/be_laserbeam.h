@@ -24,6 +24,9 @@
 // CS Includes
 #include "csutil/weakref.h"
 
+// CEL Includes
+#include "celtool/stdparams.h"
+
 // CC Includes
 #include "be_weaponeffect.h"
 
@@ -59,6 +62,9 @@ private:
   // of ticks still todo.
   csTicks ticks_total;
   int ticks_todo;
+
+  // Damage parameters.
+  celVariableParameterBlock* damage_params;
 
   // If true we are still firing (StopEffect() hasn't been called yet).
   bool firing;

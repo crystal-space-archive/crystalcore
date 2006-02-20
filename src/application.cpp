@@ -420,9 +420,10 @@ iMeshWrapper* CrystalCore::TraceBeam (iSector* sector, const csVector3& start,
   csIntersectingTriangle closest_tri;
   iMeshWrapper* sel;
   csVector3 isect;
-  (void)csColliderHelper::TraceBeam (cdsys, sector,
-	start, end, true,
-	closest_tri, isect, &sel);
+  sel = sector->HitBeamPortals (start, end, isect, 0);
+  //(void)csColliderHelper::TraceBeam (cdsys, sector,
+	//start, end, true,
+	//closest_tri, isect, &sel);
   return sel;
 }
 

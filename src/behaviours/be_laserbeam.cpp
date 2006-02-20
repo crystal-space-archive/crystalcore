@@ -59,10 +59,19 @@ ccBehaviourLaserBeam::ccBehaviourLaserBeam (ccBehaviourLayer* bl,
   vc = CS_QUERY_REGISTRY (object_reg, iVirtualClock);
 
   firing = false;
+
+  damage_params = new celVariableParameterBlock ();
+  damage_params->SetParameterDef (0, pl->FetchStringID (
+		  	"cel.parameter.amount"), "amount");
+  damage_params->SetParameterDef (1, pl->FetchStringID (
+		  	"cel.parameter.position"), "position");
+  damage_params->SetParameterDef (2, pl->FetchStringID (
+		  	"cel.parameter.type"), "type");
 }
 
 ccBehaviourLaserBeam::~ccBehaviourLaserBeam ()
 {
+  delete damage_params;
 }
 
 bool ccBehaviourLaserBeam::SendMessage (csStringID msg_id,
@@ -94,6 +103,21 @@ bool ccBehaviourLaserBeam::SendMessage (csStringID msg_id,
       if (mesh)
       {
         ticks_todo = 0;
+	iCelEntity* hit_entity = pl->FindAttachedEntity (
+	    mesh->QueryObject ());
+	if (hit_entity)
+	{
+	  iCelBehaviour* hit_behave = hit_entity->GetBehaviour ();
+	  if (hit_behave)
+	  {
+	    celData ret;
+	    damage_params->GetParameter (0).Set ((int32)2);
+	    damage_params->GetParameter (1).Set (start);
+	    //@@@ TODO
+	    damage_params->GetParameter (2).Set ("cc_damage_energy");
+	    hit_behave->SendMessage ("cc_damage", 0, ret, damage_params);
+	  }
+	}
       }
 
       pcmesh->MoveMesh (0, newpos);

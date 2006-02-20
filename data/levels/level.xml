@@ -9,6 +9,10 @@
 		name="test"
 		path="/cc/testlevel"
 		file="world" />
+    	<map
+		name="entities"
+		path="/cc/testlevel"
+		file="entities" />
     </region>
     <region name="terrainf">
     	<map

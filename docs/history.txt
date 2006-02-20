@@ -3,6 +3,10 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+20-Feb-2006
+	- Jorrit changed the laser so that it now sends cc_damage
+	  to whatever object it hits. Added a test object to the test
+	  level so that this can be tested :-)
 19-Feb-2006
 	- Jorrit added a few sounds to the CC start menu.
 	- Jorrit added a generic damage system to CC using the cc_damage
