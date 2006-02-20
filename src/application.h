@@ -181,12 +181,6 @@ private:
    */
   bool CheckMountVersions ();
 
-  /**
-   * Load all game textures from game_textures.zip. If this fails it
-   * will report error and return false.
-   */
-  bool LoadGameTextures ();
-
 public:
   /**
    * Construct our game. This will do nothing yet, just set the application 
