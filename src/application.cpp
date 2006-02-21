@@ -575,6 +575,25 @@ bool CrystalCore::CheckMountVersions ()
   return success;
 }
 
+bool CrystalCore::ProcessPreLoads ()
+{
+  csRef<iConfigIterator> it = app_cfg->Enumerate ("CrystalCore.Preload");
+  if (it)
+    while (it->Next ())
+    {
+      //const char* vp = it->GetKey (true);
+      it->GetKey (true);
+      iBase* result;
+      csString filename = it->GetStr ();
+      if (!loader->Load (filename, result))
+      {
+	return ReportError ("Error loading '%s'!", (const char*)filename);
+      }
+    }
+
+  return true;
+}
+
 bool CrystalCore::Application ()
 {
   // Open the main system. This will open all the previously loaded plug-ins.
@@ -672,6 +691,10 @@ bool CrystalCore::Application ()
 
   // Check if all zip files have the right version.
   if (!CheckMountVersions ())
+    return false;
+
+  // Preload all models.
+  if (!ProcessPreLoads ())
     return false;
 
   // Here we create our class that is responsible for loading

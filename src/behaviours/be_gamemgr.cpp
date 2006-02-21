@@ -165,8 +165,10 @@ void ccBehaviourGameManager::AreaDamage (iCelParameterBlock* params)
     float sqdist = csSquaredDist::PointPoint (pos, position);
     if (sqdist < 1) sqdist = 1;
     int new_amount = int (float (amount) / sqdist);
-    printf ("Sending damage %d (dist=%g) to %s\n", new_amount, sqrt (sqdist), ent->GetName ());
-    fflush (stdout);
+
+    printf ("Sending damage %d (dist=%g) to %s\n", new_amount, sqrt (sqdist),
+    	ent->GetName ()); fflush (stdout);
+
     msg_params->GetParameter (0).Set ((int32)new_amount);
     behave->SendMessage ("cc_damage", 0, ret, msg_params);
   }
@@ -174,7 +176,45 @@ void ccBehaviourGameManager::AreaDamage (iCelParameterBlock* params)
 
 void ccBehaviourGameManager::DoExplosion (iCelParameterBlock* params)
 {
-  // @@@ Temporary.
-  AreaDamage (params);
+  CEL_FETCH_LONG_PAR (amount, params, id_damage_amount);
+  if (!p_amount) amount = 1;
+
+  CEL_FETCH_STRING_PAR (sector, params, id_damage_sector);
+  if (!p_sector)
+  {
+    bl->GetApplication ()->ReportError (
+      	"Missing 'sector' in 'cc_areadamage' message!");
+    return;
+  }
+  CEL_FETCH_VECTOR3_PAR (position, params, id_damage_position);
+  if (!p_position)
+  {
+    bl->GetApplication ()->ReportError (
+      	"Missing 'position' in 'cc_areadamage' message!");
+    return;
+  }
+
+  iCelEntityTemplate* exptpl = pl->FindEntityTemplate ("explosiontpl");
+  if (!exptpl)
+  {
+    bl->GetApplication ()->ReportError (
+      	"The entity template 'explosiontpl' is missing!");
+    return;
+  }
+  celEntityTemplateParams exp_params;
+  csString amount_str;
+  amount_str.Format ("%ld", amount);
+  csString position_str;
+  position_str.Format ("%g,%g,%g", position.x, position.y, position.z);
+  exp_params.Put ("amount", (const char*)amount_str);
+  exp_params.Put ("position", (const char*)position_str);
+  exp_params.Put ("sector", sector);
+  iCelEntity* exp = pl->CreateEntity (exptpl, "explosion", exp_params);
+  if (!exp)
+  {
+    bl->GetApplication ()->ReportError (
+      	"Error creating explosion entity from 'explosiontpl'!");
+    return;
+  }
 }
 

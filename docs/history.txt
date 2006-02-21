@@ -3,6 +3,12 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+21-Feb-2006
+	- Jorrit added a section to crystalcore.cfg so that you can now
+	  preload models from there.
+	- Jorrit made the explosion work for real now using a particle
+	  system submitted by caedes. Also while the explosion is active
+	  it will keep on doing damage.
 20-Feb-2006
 	- Jorrit changed the laser so that it now sends cc_damage
 	  to whatever object it hits. Added a test object to the test

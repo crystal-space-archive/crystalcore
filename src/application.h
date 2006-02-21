@@ -181,6 +181,12 @@ private:
    */
   bool CheckMountVersions ();
 
+  /**
+   * Process all models to preload in the application config. Returns false
+   * on error (error already reported).
+   */
+  bool ProcessPreLoads ();
+
 public:
   /**
    * Construct our game. This will do nothing yet, just set the application 
