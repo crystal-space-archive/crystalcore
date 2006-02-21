@@ -50,6 +50,9 @@ private:
   // For sending damage messages.
   celVariableParameterBlock* msg_params;
 
+  // Explosion number to generate unique explosion entity names.
+  int explosion_number;
+
   // Do area damage.
   void AreaDamage (iCelParameterBlock* params);
   // Do an explosion.

@@ -64,6 +64,8 @@ ccBehaviourGameManager::ccBehaviourGameManager (
   msg_params->SetParameterDef (2, id_damage_sector, "sector");
   msg_params->SetParameterDef (3, id_damage_position, "position");
   msg_params->SetParameterDef (4, id_damage_type, "type");
+
+  explosion_number = 0;
 }
 
 ccBehaviourGameManager::~ccBehaviourGameManager ()
@@ -209,7 +211,9 @@ void ccBehaviourGameManager::DoExplosion (iCelParameterBlock* params)
   exp_params.Put ("amount", (const char*)amount_str);
   exp_params.Put ("position", (const char*)position_str);
   exp_params.Put ("sector", sector);
-  iCelEntity* exp = pl->CreateEntity (exptpl, "explosion", exp_params);
+  csString entname = "explosion";
+  entname += explosion_number++;
+  iCelEntity* exp = pl->CreateEntity (exptpl, entname, exp_params);
   if (!exp)
   {
     bl->GetApplication ()->ReportError (

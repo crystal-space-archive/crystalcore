@@ -9,6 +9,9 @@ The history order is reversed so that new features are at the top.
 	- Jorrit made the explosion work for real now using a particle
 	  system submitted by caedes. Also while the explosion is active
 	  it will keep on doing damage.
+	- Jorrit fixed explosion entity creation so that every entity
+	  has a unique name. That way the removal works better now (since
+	  that is done by name by the xml script).
 20-Feb-2006
 	- Jorrit changed the laser so that it now sends cc_damage
 	  to whatever object it hits. Added a test object to the test
