@@ -3,6 +3,10 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+22-Feb-2006
+	- Jorrit fixed the preload system so that it can handle more then
+	  one preload config entry.
+	- Jorrit added the bluelaser factory to preload.
 21-Feb-2006
 	- Jorrit added a section to crystalcore.cfg so that you can now
 	  preload models from there.

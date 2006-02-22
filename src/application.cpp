@@ -577,7 +577,7 @@ bool CrystalCore::CheckMountVersions ()
 
 bool CrystalCore::ProcessPreLoads ()
 {
-  csRef<iConfigIterator> it = app_cfg->Enumerate ("CrystalCore.Preload");
+  csRef<iConfigIterator> it = app_cfg->Enumerate ("CrystalCore.Preload.");
   if (it)
     while (it->Next ())
     {
