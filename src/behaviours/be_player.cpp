@@ -24,8 +24,11 @@
 #include "csgeom/vector3.h"
 #include "csutil/scfstr.h"
 #include "csutil/scfstringarray.h"
+#include "iutil/object.h"
 
 #include "iengine/mesh.h"
+#include "iengine/movable.h"
+#include "iengine/sector.h"
 #include "imesh/object.h"
 #include "imesh/spritecal3d.h"
 
@@ -87,6 +90,8 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   id_damage_sector = pl->FetchStringID ("cel.parameter.sector");
   id_damage_position = pl->FetchStringID ("cel.parameter.position");
   id_damage_type = pl->FetchStringID ("cel.parameter.type");
+
+  laser_number = 0;
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
@@ -235,6 +240,7 @@ void ccBehaviourPlayer::Damage (iCelParameterBlock* params)
 
 void ccBehaviourPlayer::StartFiringWeapon ()
 {
+#if 1
   // @@@ In future we might want to make the gun entity control
   // this instead of the player entity. For now we have no gun entity
   // so we do it here.
@@ -251,10 +257,50 @@ void ccBehaviourPlayer::StartFiringWeapon ()
     // the actor mesh.
     effect_behaviour->InitEffect (GetMesh ());
   }
+#else
+  iCelEntityTemplate* lasertpl = pl->FindEntityTemplate ("bluelasertpl");
+  if (!lasertpl)
+  {
+    bl->GetApplication ()->ReportError (
+      	"The entity template 'bluelasertpl' is missing!");
+    return;
+  }
+
+  iMovable* movable = GetMesh ()->GetMesh ()->GetMovable ();
+  csReversibleTransform mesh_transf = movable->GetFullTransform ();
+  csVector3 position = mesh_transf.GetOrigin ();
+
+  csVector3 target;
+  iMeshWrapper* target_mesh = bl->GetApplication ()->FindMouseTarget (
+      target, 10.0f);
+  iCelEntity* target_ent = 0;
+  if (target_mesh)
+    target_ent = pl->FindAttachedEntity (target_mesh->QueryObject ());
+
+  csString position_str;
+  position_str.Format ("%g,%g,%g", position.x, position.y, position.z);
+  csString target_str;
+  target_str.Format ("%g,%g,%g", target.x, target.y, target.z);
+  csString entname = "laser";
+  entname += laser_number++;
+  iCelEntity* las = pl->CreateEntity (lasertpl, entname,
+      "target", (const char*)target_str,
+      "target_ent", target_ent ? target_ent->GetName () : 0,
+      "position", (const char*)position_str,
+      "sector", movable->GetSectors ()->Get (0)->QueryObject ()->GetName (),
+      CEL_PARAM_END);
+  if (!las)
+  {
+    bl->GetApplication ()->ReportError (
+      	"Error creating laser entity from 'bluelasertpl'!");
+    return;
+  }
+#endif
 }
 
 void ccBehaviourPlayer::StopFiringWeapon ()
 {
+#if 1
   // If our weapon effect is still here we cancel it now.
   if (weapon_effect)
   {
@@ -265,6 +311,7 @@ void ccBehaviourPlayer::StopFiringWeapon ()
       effect_behaviour->StopEffect ();
     }
   }
+#endif
 }
 
 void ccBehaviourPlayer::Teleport ()

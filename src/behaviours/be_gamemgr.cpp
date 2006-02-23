@@ -203,17 +203,17 @@ void ccBehaviourGameManager::DoExplosion (iCelParameterBlock* params)
       	"The entity template 'explosiontpl' is missing!");
     return;
   }
-  celEntityTemplateParams exp_params;
   csString amount_str;
   amount_str.Format ("%ld", amount);
   csString position_str;
   position_str.Format ("%g,%g,%g", position.x, position.y, position.z);
-  exp_params.Put ("amount", (const char*)amount_str);
-  exp_params.Put ("position", (const char*)position_str);
-  exp_params.Put ("sector", sector);
   csString entname = "explosion";
   entname += explosion_number++;
-  iCelEntity* exp = pl->CreateEntity (exptpl, entname, exp_params);
+  iCelEntity* exp = pl->CreateEntity (exptpl, entname,
+      "amount", (const char*)amount_str,
+      "position", (const char*)position_str,
+      "sector", sector,
+      CEL_PARAM_END);
   if (!exp)
   {
     bl->GetApplication ()->ReportError (

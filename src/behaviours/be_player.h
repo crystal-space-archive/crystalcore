@@ -89,6 +89,9 @@ private:
   csWeakRef<iPcMesh> pcmesh;
   iPcMesh* GetMesh ();
 
+  // Number to generate unique entity names for laser entities.
+  int laser_number;
+
   // Start firing out current weapon.
   void StartFiringWeapon ();
   // Stop firing out current weapon.

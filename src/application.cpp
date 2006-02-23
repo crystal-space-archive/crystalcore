@@ -401,12 +401,7 @@ iMeshWrapper* CrystalCore::FindMouseTarget (csVector3& isect,
   csVector3 origin = camera->GetTransform ().GetO2TTranslation ();
   origin = origin + (end-origin) * 0.02;
 
-  csIntersectingTriangle closest_tri;
-  iMeshWrapper* sel;
-  float sqdist = csColliderHelper::TraceBeam (cdsys, sector,
-	origin, end, true,
-	closest_tri, isect, &sel);
-  if (sqdist > targetlimit * targetlimit) sel = 0;
+  iMeshWrapper* sel = sector->HitBeamPortals (origin, end, isect, 0);
   if (sel == 0)
   {
     isect = end;

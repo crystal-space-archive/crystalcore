@@ -3,6 +3,8 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+23-Feb-2006
+	- Jorrit started rewriting the weapon system. Not yet functional.
 22-Feb-2006
 	- Jorrit fixed the preload system so that it can handle more then
 	  one preload config entry.
