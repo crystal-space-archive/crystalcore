@@ -30,7 +30,6 @@
 #include "behaviours/be_level.h"
 #include "behaviours/be_player.h"
 #include "behaviours/be_creature.h"
-#include "behaviours/be_laserbeam.h"
 #include "behaviours/be_teleport.h"
 #include "behaviours/be_comscreenctrl.h"
 #include "behaviours/be_gamemgr.h"
@@ -66,8 +65,6 @@ iCelBehaviour* ccBehaviourLayer::CreateBehaviour (iCelEntity* entity,
     behave = new ccBehaviourCreature (this, entity);
   else if (!strcmp (name, "cc_base"))
     behave = new ccBehaviourBase (this, entity);
-  else if (!strcmp (name, "cc_laserbeam"))
-    behave = new ccBehaviourLaserBeam (this, entity);
   else if (!strcmp (name, "cc_teleport"))
     behave = new ccBehaviourTeleport (this, entity);
   else if (!strcmp (name, "cc_comscreenctrl"))

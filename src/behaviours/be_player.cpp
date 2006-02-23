@@ -172,9 +172,7 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   else if (msg_id == id_pccommandinput_run0)
     pcactormove->Run (false);
   else if (msg_id == id_pccommandinput_fire1)
-    StartFiringWeapon ();
-  else if (msg_id == id_pccommandinput_fire0)
-    StopFiringWeapon ();
+    FireWeapon ();
   else if (msg_id == id_pccommandinput_cammode1)
   {
     pcactormove->ToggleCameraMode ();
@@ -238,26 +236,8 @@ void ccBehaviourPlayer::Damage (iCelParameterBlock* params)
   }
 }
 
-void ccBehaviourPlayer::StartFiringWeapon ()
+void ccBehaviourPlayer::FireWeapon ()
 {
-#if 1
-  // @@@ In future we might want to make the gun entity control
-  // this instead of the player entity. For now we have no gun entity
-  // so we do it here.
-
-  // @@@ 'cc_laserbeam' shoulde be a configurable behaviour.
-  weapon_effect = pl->CreateEntity ("ent_weapon_effect",
-  	bl, "cc_laserbeam",
-	0);
-  csRef<iCCBehaviourWeaponEffect> effect_behaviour = SCF_QUERY_INTERFACE (
-  	weapon_effect->GetBehaviour (), iCCBehaviourWeaponEffect);
-  if (effect_behaviour)
-  {
-    // @@@ We should pass along the weapon mesh in the future and not
-    // the actor mesh.
-    effect_behaviour->InitEffect (GetMesh ());
-  }
-#else
   iCelEntityTemplate* lasertpl = pl->FindEntityTemplate ("bluelasertpl");
   if (!lasertpl)
   {
@@ -266,9 +246,11 @@ void ccBehaviourPlayer::StartFiringWeapon ()
     return;
   }
 
+  // @@@ Targetting must depend on first vs third person mode.
   iMovable* movable = GetMesh ()->GetMesh ()->GetMovable ();
   csReversibleTransform mesh_transf = movable->GetFullTransform ();
   csVector3 position = mesh_transf.GetOrigin ();
+  position.y += 0.9f;
 
   csVector3 target;
   iMeshWrapper* target_mesh = bl->GetApplication ()->FindMouseTarget (
@@ -286,6 +268,7 @@ void ccBehaviourPlayer::StartFiringWeapon ()
   iCelEntity* las = pl->CreateEntity (lasertpl, entname,
       "target", (const char*)target_str,
       "target_ent", target_ent ? target_ent->GetName () : 0,
+      "source_ent", "ent_player",
       "position", (const char*)position_str,
       "sector", movable->GetSectors ()->Get (0)->QueryObject ()->GetName (),
       CEL_PARAM_END);
@@ -295,23 +278,6 @@ void ccBehaviourPlayer::StartFiringWeapon ()
       	"Error creating laser entity from 'bluelasertpl'!");
     return;
   }
-#endif
-}
-
-void ccBehaviourPlayer::StopFiringWeapon ()
-{
-#if 1
-  // If our weapon effect is still here we cancel it now.
-  if (weapon_effect)
-  {
-    csRef<iCCBehaviourWeaponEffect> effect_behaviour = SCF_QUERY_INTERFACE (
-  	  weapon_effect->GetBehaviour (), iCCBehaviourWeaponEffect);
-    if (effect_behaviour)
-    {
-      effect_behaviour->StopEffect ();
-    }
-  }
-#endif
 }
 
 void ccBehaviourPlayer::Teleport ()

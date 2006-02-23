@@ -92,16 +92,8 @@ private:
   // Number to generate unique entity names for laser entities.
   int laser_number;
 
-  // Start firing out current weapon.
-  void StartFiringWeapon ();
-  // Stop firing out current weapon.
-  void StopFiringWeapon ();
-  // A weak reference to the weapon effect. We clear that as soon as
-  // we need to stop firing. It is a weak reference because some weapon
-  // effects will go away automatically after a short time. In this case
-  // this reference will clear itself so we know we don't have to clear it
-  // again.
-  csWeakRef<iCelEntity> weapon_effect;
+  // Firing out current weapon.
+  void FireWeapon ();
 
   // Teleport to another map.
   void Teleport ();

@@ -5,6 +5,10 @@ The history order is reversed so that new features are at the top.
 
 23-Feb-2006
 	- Jorrit started rewriting the weapon system. Not yet functional.
+	- Jorrit made the basics for the new weapon system. The C++
+	  behaviour for the laserbeam has been removed. Instead the
+	  weapon handling is now done in XML. Still need to work on
+	  a better targetting system.
 22-Feb-2006
 	- Jorrit fixed the preload system so that it can handle more then
 	  one preload config entry.
