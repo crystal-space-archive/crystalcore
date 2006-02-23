@@ -9,6 +9,19 @@ The history order is reversed so that new features are at the top.
 	  behaviour for the laserbeam has been removed. Instead the
 	  weapon handling is now done in XML. Still need to work on
 	  a better targetting system.
+	- Jorrit added a crosshair targetting image to the center of
+	  the screen (should move to mouse target in 3rd person mode
+	  but doesn't do that yet).
+	- Jorrit switched default camera mode to firstperson for
+	  the male player.
+	- Jorrit added the option to add alternate keys to crystalcore.cfg
+	  for all events. Just add a key with .alt appended.
+	  This allows to define the full 'wasd' interface in addition to
+	  the arrow points.
+	- Jorrit improved input handling in CC so that both upper and lower
+	  case keys are handled. There is still some bug that can cause
+	  you to start auto-walk though (press 'w', press 'shift',
+	  release 'w', release 'shift').
 22-Feb-2006
 	- Jorrit fixed the preload system so that it can handle more then
 	  one preload config entry.

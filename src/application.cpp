@@ -136,6 +136,34 @@ bool CrystalCore::AddLevel (const char* leveldir, const char* levelfile,
   return true;
 }
 
+void CrystalCore::Bind (iPcCommandInput* pcinput, const char* cfg, const char* def,
+	const char* action, bool do_alt)
+{
+  csString event = app_cfg->GetStr (cfg, def);
+  if (event.Length () == 0) return;
+
+  if (event.Length () == 1 && event.GetData ()[0] >= 'a' && event.GetData ()[0] <= 'z')
+  {
+    pcinput->Bind (event, action);
+    event.Upcase ();
+    pcinput->Bind (event, action);
+  }
+  else if (event.Length () == 1 && event.GetData ()[0] >= 'A' && event.GetData ()[0] <= 'Z')
+  {
+    pcinput->Bind (event, action);
+    event.Downcase ();
+    pcinput->Bind (event, action);
+  }
+  else
+    pcinput->Bind (event, action);
+  if (do_alt)
+  {
+    csString cfg_alt = cfg;
+    cfg_alt += ".alt";
+    Bind (pcinput, cfg_alt, 0, action, false);
+  }
+}
+
 bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
 	const char* level_entityname)
 {
@@ -281,32 +309,27 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
   csRef<iPcCommandInput> pcinput = CEL_QUERY_PROPCLASS_ENT (player,
   	iPcCommandInput);
   // We read the key bindings from the standard config file.
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.forward", "up"), "forward");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.backward", "down"),
-    "backward");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.rotateleft", "left"),
-    "rotateleft");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.rotateright", "right"),
-    "rotateright");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.strafeleft", "a"),
-    "strafeleft");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.straferight", "d"),
-    "straferight");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.run", "shift"), "run");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.cammode", "m"), "cammode");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.jump", "space"), "jump");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.center", "x"), "center");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.lookup", "pgup"), "lookup");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.lookdown", "pgdn"), "lookdown");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.fire", "ctrl"), "fire");
+  Bind(pcinput, "CrystalCore.Keys.forward", "up", "forward");
+  Bind(pcinput, "CrystalCore.Keys.backward", "down", "backward");
+  Bind(pcinput, "CrystalCore.Keys.rotateleft", "left", "rotateleft");
+  Bind(pcinput, "CrystalCore.Keys.rotateright", "right", "rotateright");
+  Bind(pcinput, "CrystalCore.Keys.strafeleft", "a", "strafeleft");
+  Bind(pcinput, "CrystalCore.Keys.straferight", "d", "straferight");
+  Bind(pcinput, "CrystalCore.Keys.run", "shift", "run");
+  Bind(pcinput, "CrystalCore.Keys.cammode", "m", "cammode");
+  Bind(pcinput, "CrystalCore.Keys.jump", "space", "jump");
+  Bind(pcinput, "CrystalCore.Keys.center", "x", "center");
+  Bind(pcinput, "CrystalCore.Keys.lookup", "pgup", "lookup");
+  Bind(pcinput, "CrystalCore.Keys.lookdown", "pgdn", "lookdown");
+  Bind(pcinput, "CrystalCore.Keys.fire", "ctrl", "fire");
 
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_no", "f1"), "clip_no");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_1", "f2"), "clip_1");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_2", "f3"), "clip_2");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_3", "f4"), "clip_3");
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.clip_4", "f5"), "clip_4");
+  Bind(pcinput, "CrystalCore.Keys.clip_no", "f1", "clip_no");
+  Bind(pcinput, "CrystalCore.Keys.clip_1", "f2", "clip_1");
+  Bind(pcinput, "CrystalCore.Keys.clip_2", "f3", "clip_2");
+  Bind(pcinput, "CrystalCore.Keys.clip_3", "f4", "clip_3");
+  Bind(pcinput, "CrystalCore.Keys.clip_4", "f5", "clip_4");
 
-  pcinput->Bind(app_cfg->GetStr("CrystalCore.Keys.teleport", "t"), "teleport");
+  Bind(pcinput, "CrystalCore.Keys.teleport", "t", "teleport");
 
   return true;
 }

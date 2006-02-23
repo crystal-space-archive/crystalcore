@@ -12,11 +12,16 @@
 	    <file>/cc/hud_textures/firing-ammo.png</file>
 	    <keepimage />
         </texture>
+        <texture name="crosshair">
+	    <file>/cc/hud_textures/crosshair.png</file>
+	    <keepimage />
+        </texture>
     </textures>
     <materials>
         <material name="ammo_back"> <texture>ammo_back</texture> </material>
         <material name="health_back"> <texture>health_back</texture> </material>
         <material name="firing_ammo"> <texture>firing_ammo</texture> </material>
+        <material name="crosshair"> <texture>crosshair</texture> </material>
     </materials>
 
     	<addon plugin="cel.addons.questdef">
@@ -41,6 +46,22 @@
     	<addon plugin="cel.addons.xmlscripts">
 	    <pcfactory>cel.pcfactory.pccommandinput</pcfactory>
 	    <layer>blxml</layer>
+
+	    <script name="crosshair">
+	        <event name="init">
+	            <createpropclass name="pcbillboard" />
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(name)" value="crosshair" />
+	            <property id="propid(materialname)" value="crosshair" />
+	            <property id="propid(movable)" value="false" />
+	            <property id="propid(clickable)" value="false" />
+	            <property id="propid(restack)" value="false" />
+	            <property id="propid(width)" value="10000" />
+	            <property id="propid(height)" value="12000" />
+	            <property id="propid(x)" value="153600-5000" />
+	            <property id="propid(y)" value="153600-6000" />
+		</event>
+	    </script>
 
 	    <script name="exit_watcher">
 	        <event name="init">
@@ -175,5 +196,8 @@
 		</action>
 		<property name="state" string="init" />
 	    </propclass>
+	</addon>
+    	<addon plugin="cel.addons.celentity" entityname="crosshair" >
+	    <behaviour layer="blxml" name="crosshair" />
 	</addon>
 </world>

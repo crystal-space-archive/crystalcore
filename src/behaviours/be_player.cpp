@@ -131,9 +131,15 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   GetActorMove ();
   GetCamera ();
   if (msg_id == id_pccommandinput_forward1)
+  {
+  printf ("forward1\n"); fflush (stdout);
     pcactormove->Forward (true);
+  }
   else if (msg_id == id_pccommandinput_forward0)
+  {
+  printf ("forward0\n"); fflush (stdout);
     pcactormove->Forward (false);
+  }
   else if (msg_id == id_pccommandinput_backward1)
     pcactormove->Backward (true);
   else if (msg_id == id_pccommandinput_backward0)
@@ -157,7 +163,15 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   else if (msg_id == id_pccommandinput_jump1)
     pcactormove->Jump ();
   else if (msg_id == id_pccommandinput_run1)
+  {
+  printf ("run1\n"); fflush (stdout);
     pcactormove->Run (true);
+  }
+  else if (msg_id == id_pccommandinput_run0)
+  {
+  printf ("run0\n"); fflush (stdout);
+    pcactormove->Run (false);
+  }
   else if (msg_id == id_pccommandinput_lookup1)
     pccamera->SetPitchVelocity (1.0f);
   else if (msg_id == id_pccommandinput_lookup0)
@@ -168,8 +182,6 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
     pccamera->SetPitchVelocity (0.0f);
   else if (msg_id == id_pccommandinput_center1)
     pccamera->CenterCamera ();
-  else if (msg_id == id_pccommandinput_run0)
-    pcactormove->Run (false);
   else if (msg_id == id_pccommandinput_fire1)
     FireWeapon ();
   else if (msg_id == id_pccommandinput_cammode1)

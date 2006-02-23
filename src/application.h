@@ -52,6 +52,7 @@ struct iKeyValuePair;
 struct iMouseDriver;
 struct iCollideSystem;
 struct iPcCamera;
+struct iPcCommandInput;
 
 class ccLevelLoader;
 class ccScreenManager;
@@ -186,6 +187,13 @@ private:
    * on error (error already reported).
    */
   bool ProcessPreLoads ();
+
+  /**
+   * Do a bind and make sure lower/upper case chars are also bound to the
+   * other case. Also support an '.alt' variant.
+   */
+  void Bind (iPcCommandInput* pcinput, const char* cfg, const char* def,
+	const char* action, bool do_alt = true);
 
 public:
   /**
