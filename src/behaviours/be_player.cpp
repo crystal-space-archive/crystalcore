@@ -46,7 +46,6 @@
 // CC Includes
 #include "application.h"
 #include "be_player.h"
-#include "be_weaponeffect.h"
 
 ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
 	: ccBehaviourBase (bl, entity)
