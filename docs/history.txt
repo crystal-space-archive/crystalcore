@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+24-Feb-2006
+	- Jorrit unhacked the CC movement system now that CEL input
+	  is working properly.
 23-Feb-2006
 	- Jorrit started rewriting the weapon system. Not yet functional.
 	- Jorrit made the basics for the new weapon system. The C++

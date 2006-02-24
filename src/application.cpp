@@ -136,26 +136,12 @@ bool CrystalCore::AddLevel (const char* leveldir, const char* levelfile,
   return true;
 }
 
-void CrystalCore::Bind (iPcCommandInput* pcinput, const char* cfg, const char* def,
-	const char* action, bool do_alt)
+void CrystalCore::Bind (iPcCommandInput* pcinput, const char* cfg,
+    const char* def, const char* action, bool do_alt)
 {
   csString event = app_cfg->GetStr (cfg, def);
   if (event.Length () == 0) return;
-
-  if (event.Length () == 1 && event.GetData ()[0] >= 'a' && event.GetData ()[0] <= 'z')
-  {
-    pcinput->Bind (event, action);
-    event.Upcase ();
-    pcinput->Bind (event, action);
-  }
-  else if (event.Length () == 1 && event.GetData ()[0] >= 'A' && event.GetData ()[0] <= 'Z')
-  {
-    pcinput->Bind (event, action);
-    event.Downcase ();
-    pcinput->Bind (event, action);
-  }
-  else
-    pcinput->Bind (event, action);
+  pcinput->Bind (event, action);
   if (do_alt)
   {
     csString cfg_alt = cfg;
