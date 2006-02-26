@@ -3,6 +3,10 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+26-Feb-2006
+	- Jorrit changed first person mode so that mouselook works.
+	  This means that firing the weapon is always done in the center
+	  (crosshair).
 24-Feb-2006
 	- Jorrit unhacked the CC movement system now that CEL input
 	  is working properly.

@@ -83,12 +83,17 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
 
   id_pccommandinput_teleport1 = pl->FetchStringID ("pccommandinput_teleport1");
 
+  id_pccommandinput_mosemove = pl->FetchStringID ("pccommandinput_mosemove");
+
   id_cc_damage = pl->FetchStringID ("cc_damage");
   id_damage_amount = pl->FetchStringID ("cel.parameter.amount");
   id_damage_source = pl->FetchStringID ("cel.parameter.source");
   id_damage_sector = pl->FetchStringID ("cel.parameter.sector");
   id_damage_position = pl->FetchStringID ("cel.parameter.position");
   id_damage_type = pl->FetchStringID ("cel.parameter.type");
+
+  id_x = pl->FetchStringID ("cel.parameter.x");
+  id_y = pl->FetchStringID ("cel.parameter.y");
 
   laser_number = 0;
 }
@@ -130,7 +135,31 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
 {
   GetActorMove ();
   GetCamera ();
-  if (msg_id == id_pccommandinput_forward1)
+  if (msg_id == id_pccommandinput_mosemove)
+  {
+    CEL_FETCH_FLOAT_PAR (x, params, id_x);
+    CEL_FETCH_FLOAT_PAR (y, params, id_y);
+    pccamera->MovePitch (-y * 0.6f);
+    float s = pcactormove->GetRotationSpeed();
+    pcactormove->SetRotationSpeed(fabs (x) * 70.0);
+    if (fabs (x) < 0.0001f)
+    {
+      pcactormove->RotateRight(false);
+      pcactormove->RotateLeft(false);
+    }
+    else if (x > 0)
+    {
+      pcactormove->RotateRight(true);
+      pcactormove->RotateLeft(false);
+    }
+    else
+    {
+      pcactormove->RotateLeft(true);
+      pcactormove->RotateRight(false);
+    }
+    pcactormove->SetRotationSpeed(s); //reset setting
+  }
+  else if (msg_id == id_pccommandinput_forward1)
     pcactormove->Forward (true);
   else if (msg_id == id_pccommandinput_forward0)
     pcactormove->Forward (false);

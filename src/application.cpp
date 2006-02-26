@@ -295,6 +295,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
   csRef<iPcCommandInput> pcinput = CEL_QUERY_PROPCLASS_ENT (player,
   	iPcCommandInput);
   // We read the key bindings from the standard config file.
+  pcinput->ScreenCoordinates (false);
   Bind(pcinput, "CrystalCore.Keys.forward", "up", "forward");
   Bind(pcinput, "CrystalCore.Keys.backward", "down", "backward");
   Bind(pcinput, "CrystalCore.Keys.rotateleft", "left", "rotateleft");
@@ -316,6 +317,9 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
   Bind(pcinput, "CrystalCore.Keys.clip_4", "f5", "clip_4");
 
   Bind(pcinput, "CrystalCore.Keys.teleport", "t", "teleport");
+
+  Bind(pcinput, "CrystalCore.Keys.mousemove", "MouseAxis0_centered",
+      "mousemove");
 
   return true;
 }

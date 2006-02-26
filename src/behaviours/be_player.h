@@ -65,6 +65,8 @@ private:
   csStringID id_pccommandinput_fire1;
   csStringID id_pccommandinput_fire0;
 
+  csStringID id_pccommandinput_mosemove;
+
   csStringID id_pccommandinput_clip_no;
   csStringID id_pccommandinput_clip_1;
   csStringID id_pccommandinput_clip_2;
@@ -79,6 +81,8 @@ private:
   csStringID id_damage_sector;
   csStringID id_damage_position;
   csStringID id_damage_type;
+  csStringID id_x;
+  csStringID id_y;
 
   // Weak references to various property classes (weak refs
   // to avoid circular references and thus memory leaks).
