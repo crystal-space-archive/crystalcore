@@ -83,7 +83,7 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
 
   id_pccommandinput_teleport1 = pl->FetchStringID ("pccommandinput_teleport1");
 
-  id_pccommandinput_mosemove = pl->FetchStringID ("pccommandinput_mosemove");
+  id_pccommandinput_mousemove = pl->FetchStringID ("pccommandinput_mousemove");
 
   id_cc_damage = pl->FetchStringID ("cc_damage");
   id_damage_amount = pl->FetchStringID ("cel.parameter.amount");
@@ -135,7 +135,7 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
 {
   GetActorMove ();
   GetCamera ();
-  if (msg_id == id_pccommandinput_mosemove)
+  if (msg_id == id_pccommandinput_mousemove)
   {
     CEL_FETCH_FLOAT_PAR (x, params, id_x);
     CEL_FETCH_FLOAT_PAR (y, params, id_y);

@@ -65,7 +65,7 @@ private:
   csStringID id_pccommandinput_fire1;
   csStringID id_pccommandinput_fire0;
 
-  csStringID id_pccommandinput_mosemove;
+  csStringID id_pccommandinput_mousemove;
 
   csStringID id_pccommandinput_clip_no;
   csStringID id_pccommandinput_clip_1;
