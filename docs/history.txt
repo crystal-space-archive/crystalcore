@@ -3,6 +3,11 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+9-Mar-2006
+	- Jorrit fixed targetting a bit and also made the weapon fire
+	  from a semi-random angle.
+	- Jorrit started implementing picking up items. Not yet
+	  functional though.
 26-Feb-2006
 	- Jorrit changed first person mode so that mouselook works.
 	  This means that firing the weapon is always done in the center

@@ -22,6 +22,7 @@
 
 // CS Includes
 #include "csgeom/vector3.h"
+#include "csgeom/math3d.h"
 #include "csutil/scfstr.h"
 #include "csutil/scfstringarray.h"
 #include "iutil/object.h"
@@ -82,6 +83,7 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   id_pccommandinput_clip_4 = pl->FetchStringID ("pccommandinput_clip_41");
 
   id_pccommandinput_teleport1 = pl->FetchStringID ("pccommandinput_teleport1");
+  id_pccommandinput_pickup1 = pl->FetchStringID ("pccommandinput_pickup1");
 
   id_pccommandinput_mousemove = pl->FetchStringID ("pccommandinput_mousemove");
 
@@ -235,6 +237,8 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   }
   else if (msg_id == id_pccommandinput_teleport1)
     Teleport ();
+  else if (msg_id == id_pccommandinput_pickup1)
+    Pickup ();
   else if (msg_id == id_cc_damage)
     Damage (params);
   else
@@ -264,6 +268,34 @@ void ccBehaviourPlayer::Damage (iCelParameterBlock* params)
   }
 }
 
+// @@@ Move to configuration file!
+#define CC_MAX_PICKUP_DIST 8.0f
+#define CC_MAX_FIRE_TARGET 20.0f
+
+void ccBehaviourPlayer::Pickup ()
+{
+  // @@@ Targetting must depend on first vs third person mode.
+  iMovable* movable = GetMesh ()->GetMesh ()->GetMovable ();
+  csReversibleTransform mesh_transf = movable->GetFullTransform ();
+  csVector3 position = mesh_transf.GetOrigin ();
+
+  csVector3 target;
+  iMeshWrapper* target_mesh = bl->GetApplication ()->FindMouseTarget (
+      target, CC_MAX_PICKUP_DIST);
+  iCelEntity* target_ent = 0;
+  float dist = sqrt (csSquaredDist::PointPoint (position, target));
+  printf ("dist=%g\n", dist);
+  if (dist < CC_MAX_PICKUP_DIST && target_mesh)
+  {
+    target_ent = pl->FindAttachedEntity (target_mesh->QueryObject ());
+    if (target_ent)
+    {
+      printf ("picking up %s\n", target_ent->GetName ());
+      fflush (stdout);
+    }
+  }
+}
+
 void ccBehaviourPlayer::FireWeapon ()
 {
   iCelEntityTemplate* lasertpl = pl->FindEntityTemplate ("bluelasertpl");
@@ -278,11 +310,12 @@ void ccBehaviourPlayer::FireWeapon ()
   iMovable* movable = GetMesh ()->GetMesh ()->GetMovable ();
   csReversibleTransform mesh_transf = movable->GetFullTransform ();
   csVector3 position = mesh_transf.GetOrigin ();
+  position.x += 0.2f;
   position.y += 0.9f;
 
   csVector3 target;
   iMeshWrapper* target_mesh = bl->GetApplication ()->FindMouseTarget (
-      target, 10.0f);
+      target, CC_MAX_FIRE_TARGET);
   iCelEntity* target_ent = 0;
   if (target_mesh)
     target_ent = pl->FindAttachedEntity (target_mesh->QueryObject ());

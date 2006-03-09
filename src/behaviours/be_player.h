@@ -74,6 +74,7 @@ private:
   csStringID id_pccommandinput_clip_4;
 
   csStringID id_pccommandinput_teleport1;
+  csStringID id_pccommandinput_pickup1;
 
   csStringID id_cc_damage;
   csStringID id_damage_amount;
@@ -101,6 +102,9 @@ private:
 
   // Teleport to another map.
   void Teleport ();
+
+  // Pick up targetted item.
+  void Pickup ();
 
   /**
    * Damage the player.
