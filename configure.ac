@@ -138,6 +138,17 @@ AS_IF([test $with_cel != no],
 
 AS_IF([test $cc_have_cel_static != no && test $cc_have_crystal_static != no],
   [CS_EMIT_BUILD_PROPERTY([HAVE_STATIC_PLUGINS], [yes])])
+#------------------------------------------------------------------------------
+# Determine if plugin meta-information should be embedded directly into plugin
+# modules or if it should exist in stand-alone .csplugin files.
+#------------------------------------------------------------------------------
+CS_META_INFO_EMBED([emit], [no])
+AS_IF([test $enable_meta_info_embedding = yes],
+    [CS_EMIT_BUILD_PROPERTY([COMPILER.CFLAGS],
+	[AS_ESCAPE([$(EMBED_META.CFLAGS)])], [+])
+    CS_EMIT_BUILD_PROPERTY([COMPILER.LFLAGS],
+	[AS_ESCAPE([$(EMBED_META.LFLAGS)])], [+])])
+
 
 #----------------------------------------------------------------------------
 # Package configuration switches.

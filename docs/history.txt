@@ -8,6 +8,8 @@ The history order is reversed so that new features are at the top.
 	  from a semi-random angle.
 	- Jorrit started implementing picking up items. Not yet
 	  functional though.
+	- Andres made cross compiling working (check for windres added
+	  to configure.ac, rerunning autogen.sh)
 26-Feb-2006
 	- Jorrit changed first person mode so that mouselook works.
 	  This means that firing the weapon is always done in the center
