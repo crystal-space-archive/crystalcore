@@ -308,6 +308,7 @@ void ccBehaviourPlayer::Pickup ()
 	// @@@ Send message on screen instead!
 	printf ("Can't pick up this item!\n");
 	fflush (stdout);
+	return;
       }
       bool has_weight = target_char->HasCharacteristic ("weight");
       if (!has_weight)
@@ -315,6 +316,7 @@ void ccBehaviourPlayer::Pickup ()
 	// @@@ Send message on screen instead!
 	printf ("Can't pick up this item!\n");
 	fflush (stdout);
+	return;
       }
 
       printf ("picking up %s\n", target_ent->GetName ());
