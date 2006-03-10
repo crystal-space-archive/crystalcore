@@ -31,6 +31,7 @@ class ccBehaviourLayer;
 struct iPcActorMove;
 struct iPcDefaultCamera;
 struct iPcMesh;
+struct iPcInventory;
 
 /**
  * This is the main behaviour for a player.
@@ -93,6 +94,8 @@ private:
   iPcDefaultCamera* GetCamera ();
   csWeakRef<iPcMesh> pcmesh;
   iPcMesh* GetMesh ();
+  csWeakRef<iPcInventory> pcinv;
+  iPcInventory* GetInv ();
 
   // Number to generate unique entity names for laser entities.
   int laser_number;

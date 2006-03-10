@@ -43,6 +43,8 @@
 #include "propclass/zone.h"
 #include "propclass/mesh.h"
 #include "propclass/prop.h"
+#include "propclass/inv.h"
+#include "propclass/chars.h"
 
 // CC Includes
 #include "application.h"
@@ -130,6 +132,15 @@ iPcMesh* ccBehaviourPlayer::GetMesh ()
     CS_ASSERT (pcmesh != 0);
   }
   return pcmesh;
+}
+
+iPcInventory* ccBehaviourPlayer::GetInv ()
+{
+  if (!pcinv)
+  {
+    pcinv = CEL_QUERY_PROPCLASS_ENT (entity, iPcInventory);
+  }
+  return pcinv;
 }
 
 bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
@@ -290,8 +301,36 @@ void ccBehaviourPlayer::Pickup ()
     target_ent = pl->FindAttachedEntity (target_mesh->QueryObject ());
     if (target_ent)
     {
+      csRef<iPcCharacteristics> target_char = CEL_QUERY_PROPCLASS_ENT (
+	  target_ent, iPcCharacteristics);
+      if (!target_char)
+      {
+	// @@@ Send message on screen instead!
+	printf ("Can't pick up this item!\n");
+	fflush (stdout);
+      }
+      bool has_weight = target_char->HasCharacteristic ("weight");
+      if (!has_weight)
+      {
+	// @@@ Send message on screen instead!
+	printf ("Can't pick up this item!\n");
+	fflush (stdout);
+      }
+
       printf ("picking up %s\n", target_ent->GetName ());
       fflush (stdout);
+      if (!GetInv ()) return;
+      if (pcinv->AddEntity (target_ent))
+      {
+	target_mesh->GetMovable ()->ClearSectors ();
+	target_mesh->GetMovable ()->UpdateMove ();
+      }
+      else
+      {
+	// @@@ Send message on screen instead!
+	printf ("Could not pick up item!\n");
+	fflush (stdout);
+      }
     }
   }
 }

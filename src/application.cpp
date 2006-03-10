@@ -172,7 +172,8 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
 	"pclinearmovement",	// Movement system property class.
 	"pcactormove",		// Actor movement control.
 	"pccommandinput",	// Keyboard movement.
-	"pcproperties",		// Attributes for our player (health, ammo, ...).
+	"pcproperties",		// Attributes for player (health, ammo, ...).
+	"pcinventory",		// The inventory.
   	(const char*)0);
   if (!player) return false;
 

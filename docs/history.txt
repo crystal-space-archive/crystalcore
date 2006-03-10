@@ -3,6 +3,8 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+10-Mar-2006
+	- Jorrit started working on the inventory system for the player.
 9-Mar-2006
 	- Jorrit fixed targetting a bit and also made the weapon fire
 	  from a semi-random angle.
