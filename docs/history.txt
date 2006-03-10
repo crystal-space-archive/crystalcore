@@ -6,6 +6,8 @@ The history order is reversed so that new features are at the top.
 10-Mar-2006
 	- Jorrit started working on the inventory system for the player.
 	- Jorrit fixed a crash bug in the new pickup code.
+	- Jorrit changed the Pickup() code so that you can now only
+	  pick up items that have the 'weight' characteristic.
 9-Mar-2006
 	- Jorrit fixed targetting a bit and also made the weapon fire
 	  from a semi-random angle.

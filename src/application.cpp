@@ -678,6 +678,10 @@ bool CrystalCore::Application ()
     return ReportError ("Error loading awswindow factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.quest"))
     return ReportError ("Error loading quest factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.inventory"))
+    return ReportError ("Error loading inventory factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.characteristics"))
+    return ReportError ("Error loading characteristics factory!");
 
   // Here we create an instance of our own behaviour layer and register
   // that to the physical layer.
