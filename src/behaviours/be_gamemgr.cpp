@@ -168,9 +168,6 @@ void ccBehaviourGameManager::AreaDamage (iCelParameterBlock* params)
     if (sqdist < 1) sqdist = 1;
     int new_amount = int (float (amount) / sqdist);
 
-    printf ("Sending damage %d (dist=%g) to %s\n", new_amount, sqrt (sqdist),
-    	ent->GetName ()); fflush (stdout);
-
     msg_params->GetParameter (0).Set ((int32)new_amount);
     behave->SendMessage ("cc_damage", 0, ret, msg_params);
   }

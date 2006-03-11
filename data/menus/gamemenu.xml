@@ -35,8 +35,19 @@
 	    	<state name="init">
 		    <trigger type="propertychange">
 		    	<fireon entity="$entity" property="$prop" />
-			<reward type="debugprint" message="yes" />
 			<reward type="message" entity="$message_ent" id="$message" />
+		    	<reward type="newstate" state="init" />
+		    </trigger>
+		</state>
+	    </quest>
+
+	    <!-- Listen to inventory of player and notify hud_inv entity.
+		 -->
+	    <quest name="listeninventory">
+	    	<state name="init">
+		    <trigger type="inventory">
+		    	<fireon entity="ent_player" />
+			<reward type="message" entity="hud_inv" id="cc_inventorychange" />
 		    	<reward type="newstate" state="init" />
 		    </trigger>
 		</state>
@@ -93,45 +104,26 @@
 	    <script name="hud_system">
 		<event name="calc_font_size">
 		    <lvar name="sw" value="scr_width()" />
-		    <if eval="#sw<=640">
-		    	<return value="12.0" />
-		    </if>
-		    <if eval="#sw<=800">
-		    	<return value="15.0" />
-		    </if>
-		    <if eval="#sw<=1024">
-		    	<return value="20.0" />
-		    </if>
-		    <if eval="#sw<=1280">
-		    	<return value="25.0" />
-		    </if>
-		    <if eval="#sw<=1600">
-		    	<return value="30.0" />
-		    </if>
+		    <if eval="#sw<=640"> <return value="12.0" /> </if>
+		    <if eval="#sw<=800"> <return value="15.0" /> </if>
+		    <if eval="#sw<=1024"> <return value="20.0" /> </if>
+		    <if eval="#sw<=1280"> <return value="25.0" /> </if>
+		    <if eval="#sw<=1600"> <return value="30.0" /> </if>
 		    <return value="35.0" />
 		</event>
 		<event name="calc_font_size_big">
 		    <lvar name="sw" value="scr_width()" />
-		    <if eval="#sw<=640">
-		    	<return value="35.0" />
-		    </if>
-		    <if eval="#sw<=800">
-		    	<return value="40.0" />
-		    </if>
-		    <if eval="#sw<=1024">
-		    	<return value="50.0" />
-		    </if>
-		    <if eval="#sw<=1280">
-		    	<return value="60.0" />
-		    </if>
-		    <if eval="#sw<=1600">
-		    	<return value="70.0" />
-		    </if>
+		    <if eval="#sw<=640"> <return value="35.0" /> </if>
+		    <if eval="#sw<=800"> <return value="40.0" /> </if>
+		    <if eval="#sw<=1024"> <return value="50.0" /> </if>
+		    <if eval="#sw<=1280"> <return value="60.0" /> </if>
+		    <if eval="#sw<=1600"> <return value="70.0" /> </if>
 		    <return value="80.0" />
 		</event>
 
 	        <event name="init">
 		    <createentity name="hud_health" layer="blxml" behaviour="hud_health" />
+		    <createentity name="hud_inv" layer="blxml" behaviour="hud_inv" />
 		</event>
 	    </script>
 
@@ -180,19 +172,71 @@
 		    <property id="propid(text)" value="#h" />
 	        </event>
 	    </script>
+
+	    <script name="hud_inv">
+	        <event name="createone">
+	            <createpropclass name="pcbillboard" tag="inv+@n" />
+		    <default propclass="pctag(pcbillboard,inv+@n)" />
+		    <property id="propid(name)" value="hud_inv+@n" />
+	            <property id="propid(materialname)" value="health_back" />
+	            <property id="propid(movable)" value="false" />
+	            <property id="propid(clickable)" value="false" />
+	            <property id="propid(restack)" value="false" />
+	            <property id="propid(width)" value="34000" />
+	            <property id="propid(height)" value="23000" />
+	            <property id="propid(x)" value="100000+@n*38000" />
+	            <property id="propid(y)" value="14000" />
+	            <property id="propid(text_default_fg_color)" value="rgb(.3,.9,.2)" />
+	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
+	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
+		</event>
+
+	        <event name="init">
+		    <expr eval="createone(n=0)" />
+		    <expr eval="createone(n=1)" />
+		    <expr eval="createone(n=2)" />
+		    <expr eval="createone(n=3)" />
+		    <expr eval="createone(n=4)" />
+		</event>
+
+	        <event name="cc_inventorychange">
+		    <inventory propclass="pc(ent_player,pcinventory)" />
+		    <lvar name="i" value="inventory_count()-1" />
+		    <lvar name="slot" value="0" />
+		    <while eval="#i>=0 && #slot<=4">
+			<default propclass="pctag(pcbillboard,inv+#slot)" />
+			<property id="propid(text)" value="strsub(entname(inventory_get(#i)),0,6)" />
+			<property id="propid(text_offset)" value="[5000,9000]" />
+			<lvar name="i" value="#i-1" />
+			<lvar name="slot" value="#slot+1" />
+		    </while>
+		    <while eval="#slot<=4">
+			<default propclass="pctag(pcbillboard,inv+#slot)" />
+			<property id="propid(text)" value="''" />
+			<property id="propid(text_offset)" value="[5000,9000]" />
+			<lvar name="slot" value="#slot+1" />
+		    </while>
+		</event>
+	    </script>
 	</addon>
     	<addon plugin="cel.addons.celentity" entityname="exit_watcher" >
 	    <behaviour layer="blxml" name="exit_watcher" />
 	</addon>
     	<addon plugin="cel.addons.celentity" entityname="hud_system" >
 	    <behaviour layer="blxml" name="hud_system" />
-	    <propclass name="pcquest">
+	    <propclass name="pcquest" tag="health" >
 		<action name="NewQuest">
 		    <par name="name" string="listenproperty" />
 		    <par name="entity" string="ent_player" />
 		    <par name="prop" string="health" />
 		    <par name="message_ent" string="hud_health" />
 		    <par name="message" string="showhealth" />
+		</action>
+		<property name="state" string="init" />
+	    </propclass>
+	    <propclass name="pcquest">
+		<action name="NewQuest" tag="inv" >
+		    <par name="name" string="listeninventory" />
 		</action>
 		<property name="state" string="init" />
 	    </propclass>

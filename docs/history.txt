@@ -3,6 +3,11 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+11-Mar-2006
+	- Jorrit made the inventory system work. There is now a HUD
+	  system that listens to the player inventory and shows the
+	  names of items in it. In the future these names will be
+	  replaced with icons.
 10-Mar-2006
 	- Jorrit started working on the inventory system for the player.
 	- Jorrit fixed a crash bug in the new pickup code.
