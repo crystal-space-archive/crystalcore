@@ -280,7 +280,7 @@ void ccBehaviourPlayer::Damage (iCelParameterBlock* params)
 }
 
 // @@@ Move to configuration file!
-#define CC_MAX_PICKUP_DIST 8.0f
+#define CC_MAX_PICKUP_DIST 3.0f
 #define CC_MAX_FIRE_TARGET 20.0f
 
 void ccBehaviourPlayer::Pickup ()

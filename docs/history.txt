@@ -3,6 +3,8 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+13-Mar-2006
+	- Jorrit reduced the pickup distance from 8 to 3.
 11-Mar-2006
 	- Jorrit made the inventory system work. There is now a HUD
 	  system that listens to the player inventory and shows the
