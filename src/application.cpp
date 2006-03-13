@@ -70,6 +70,7 @@
 #include "behaviourlayer.h"
 #include "levelloader.h"
 #include "behaviours/be_base.h"
+#include "behaviours/be_player.h"
 #include "screens/screen.h"
 #include "screens/startscreen.h"
 #include "screens/gamescreen.h"
@@ -176,6 +177,15 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
 	"pcinventory",		// The inventory.
   	(const char*)0);
   if (!player) return false;
+
+  // Set some settings.
+  ccBehaviourPlayer* bbplay = (ccBehaviourPlayer*)(player->GetBehaviour ());
+  float max_pickuprange = config->GetFloat (cfgkey+"MaxPickupRange", 3.0f);
+  float max_targetrange = config->GetFloat (cfgkey+"MaxTargetRange", 20.0f);
+  float hor_factor = config->GetFloat (cfgkey+"HorizontalMouseFactor", 0.7f);
+  float vert_factor = config->GetFloat (cfgkey+"VerticalMouseFactor", 0.6f);
+  bbplay->SetPlayerSettings (max_pickuprange, max_targetrange,
+  	hor_factor, vert_factor);
 
   // Set up player properties.
   csRef<iPcProperties> pcprop = CEL_QUERY_PROPCLASS_ENT (player, iPcProperties);

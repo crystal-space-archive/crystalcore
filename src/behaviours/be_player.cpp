@@ -100,6 +100,11 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   id_y = pl->FetchStringID ("cel.parameter.y");
 
   laser_number = 0;
+
+  max_pickuprange = 3.0f;
+  max_targetrange = 20.0f;
+  vert_factor = 0.6f;
+  hor_factor = 0.7f;
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
@@ -152,9 +157,9 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   {
     CEL_FETCH_FLOAT_PAR (x, params, id_x);
     CEL_FETCH_FLOAT_PAR (y, params, id_y);
-    pccamera->MovePitch (-y * 0.6f);
+    pccamera->MovePitch (-y * vert_factor);
     float s = pcactormove->GetRotationSpeed();
-    pcactormove->SetRotationSpeed(fabs (x) * 70.0);
+    pcactormove->SetRotationSpeed (fabs (x) * hor_factor * 100.0f);
     if (fabs (x) < 0.0001f)
     {
       pcactormove->RotateRight(false);
@@ -170,7 +175,7 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
       pcactormove->RotateLeft(true);
       pcactormove->RotateRight(false);
     }
-    pcactormove->SetRotationSpeed(s); //reset setting
+    pcactormove->SetRotationSpeed (s); //reset setting
   }
   else if (msg_id == id_pccommandinput_forward1)
     pcactormove->Forward (true);
@@ -279,9 +284,17 @@ void ccBehaviourPlayer::Damage (iCelParameterBlock* params)
   }
 }
 
-// @@@ Move to configuration file!
-#define CC_MAX_PICKUP_DIST 3.0f
-#define CC_MAX_FIRE_TARGET 20.0f
+void ccBehaviourPlayer::SetPlayerSettings (
+  	float max_pickuprange,
+	float max_targetrange,
+	float hor_factor,
+	float vert_factor)
+{
+  ccBehaviourPlayer::max_pickuprange = max_pickuprange;
+  ccBehaviourPlayer::max_targetrange = max_targetrange;
+  ccBehaviourPlayer::hor_factor = hor_factor;
+  ccBehaviourPlayer::vert_factor = vert_factor;
+}
 
 void ccBehaviourPlayer::Pickup ()
 {
@@ -292,11 +305,11 @@ void ccBehaviourPlayer::Pickup ()
 
   csVector3 target;
   iMeshWrapper* target_mesh = bl->GetApplication ()->FindMouseTarget (
-      target, CC_MAX_PICKUP_DIST);
+      target, max_pickuprange);
   iCelEntity* target_ent = 0;
   float dist = sqrt (csSquaredDist::PointPoint (position, target));
   printf ("dist=%g\n", dist);
-  if (dist < CC_MAX_PICKUP_DIST && target_mesh)
+  if (dist < max_pickuprange && target_mesh)
   {
     target_ent = pl->FindAttachedEntity (target_mesh->QueryObject ());
     if (target_ent)
@@ -356,7 +369,7 @@ void ccBehaviourPlayer::FireWeapon ()
 
   csVector3 target;
   iMeshWrapper* target_mesh = bl->GetApplication ()->FindMouseTarget (
-      target, CC_MAX_FIRE_TARGET);
+      target, max_targetrange);
   iCelEntity* target_ent = 0;
   if (target_mesh)
     target_ent = pl->FindAttachedEntity (target_mesh->QueryObject ());

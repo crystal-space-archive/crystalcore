@@ -97,6 +97,12 @@ private:
   csWeakRef<iPcInventory> pcinv;
   iPcInventory* GetInv ();
 
+  // Settings.
+  float max_pickuprange;	// Maximum range for allowing pickup.
+  float max_targetrange;	// Maximum range for accurate weapon target.
+  float vert_factor;		// Factor for vertical camera handling.
+  float hor_factor;		// Factor for horizontal camera handling.
+
   // Number to generate unique entity names for laser entities.
   int laser_number;
 
@@ -121,6 +127,13 @@ public:
   ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity);
   // Destructor.
   virtual ~ccBehaviourPlayer ();
+
+  // Set player settings.
+  void SetPlayerSettings (
+  	float max_pickuprange,
+	float max_targetrange,
+	float hor_factor,
+	float vert_factor);
 
   virtual const char* GetName () const { return "cc_player"; }
   virtual bool SendMessage (csStringID msg_id,
