@@ -26,6 +26,7 @@
 #include "csutil/scfstr.h"
 #include "csutil/scfstringarray.h"
 #include "iutil/object.h"
+#include "iutil/virtclk.h"
 
 #include "iengine/mesh.h"
 #include "iengine/movable.h"
@@ -105,6 +106,9 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   max_targetrange = 20.0f;
   vert_factor = 0.6f;
   hor_factor = 0.7f;
+
+  vc = csQueryRegistry<iVirtualClock> (object_reg);
+  last_ticks = csArrayItemNotFound;
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
@@ -155,11 +159,29 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   GetCamera ();
   if (msg_id == id_pccommandinput_mousemove)
   {
+    csTicks cur_ticks = vc->GetCurrentTicks ();
+    if (last_ticks == csArrayItemNotFound)
+    {
+      // Do nothing for first time.
+      last_ticks = cur_ticks;
+      return true;
+    }
+    float delta = float (cur_ticks - last_ticks);
+    last_ticks = cur_ticks;
+    if (delta > 50.0f) delta = 50.0f;
+    delta /= 30.0f;
+
     CEL_FETCH_FLOAT_PAR (x, params, id_x);
+    // @@@ Display resolution dependend?
+    if (x < -50) x = -50;
+    else if (x > 50) x = 50;
     CEL_FETCH_FLOAT_PAR (y, params, id_y);
-    pccamera->MovePitch (-y * vert_factor);
+    // @@@ Display resolution dependend?
+    if (y < -50) y = -50;
+    else if (y > 50) y = 50;
+    pccamera->MovePitch (delta * (-y) * vert_factor);
     float s = pcactormove->GetRotationSpeed();
-    pcactormove->SetRotationSpeed (fabs (x) * hor_factor * 100.0f);
+    pcactormove->SetRotationSpeed (delta * fabs (x) * hor_factor * 100.0f);
     if (fabs (x) < 0.0001f)
     {
       pcactormove->RotateRight(false);

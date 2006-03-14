@@ -32,6 +32,7 @@ struct iPcActorMove;
 struct iPcDefaultCamera;
 struct iPcMesh;
 struct iPcInventory;
+struct iVirtualClock;
 
 /**
  * This is the main behaviour for a player.
@@ -96,6 +97,10 @@ private:
   iPcMesh* GetMesh ();
   csWeakRef<iPcInventory> pcinv;
   iPcInventory* GetInv ();
+
+  // For mouse movement.
+  csRef<iVirtualClock> vc;
+  csTicks last_ticks;
 
   // Settings.
   float max_pickuprange;	// Maximum range for allowing pickup.

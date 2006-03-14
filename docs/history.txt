@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+14-Mar-2006
+	- Jorrit improved mouselook and attempted to make the speed
+	  of it independent of framerate.
 13-Mar-2006
 	- Jorrit reduced the pickup distance from 8 to 3.
 	- Jorrit added configuration settings for maximum pickup range,
