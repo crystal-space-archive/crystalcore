@@ -15,4 +15,33 @@
 .*.swp
 .DS_store
 # Simulated Subversion default ignores end here
+/.svn
+
+/Jamconfig
+
+/Jamfile
+
+/LICENSE
+
+/art
+
+/artsource
+
+/autom4te.cache
+
+/*.log
+
+/*.ilk
+
+/*.exe
+
+/out
+
+/crystalcore
+
+/crystalcore_static
+
+/config.status
+
+/config.h
 
