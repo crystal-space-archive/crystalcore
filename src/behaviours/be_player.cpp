@@ -108,7 +108,7 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   hor_factor = 0.7f;
 
   vc = csQueryRegistry<iVirtualClock> (object_reg);
-  last_ticks = (csTicks)csArrayItemNotFound;
+  last_ticks = (csTicks)~0;
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
@@ -160,7 +160,7 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
   if (msg_id == id_pccommandinput_mousemove)
   {
     csTicks cur_ticks = vc->GetCurrentTicks ();
-    if (last_ticks == (csTicks)csArrayItemNotFound)
+    if (last_ticks == (csTicks)~0)
     {
       // Do nothing for first time.
       last_ticks = cur_ticks;
