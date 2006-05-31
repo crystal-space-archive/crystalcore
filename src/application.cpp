@@ -601,13 +601,22 @@ bool CrystalCore::ProcessPreLoads ()
   if (it)
     while (it->Next ())
     {
-      //const char* vp = it->GetKey (true);
-      it->GetKey (true);
+      csString key = it->GetKey (true);
       iBase* result;
       csString filename = it->GetStr ();
+      key = "CrystalCore.PreloadPath."+key;
+      const char* path = app_cfg->GetStr (key, 0);
+      if (path)
+      {
+        vfs->PushDir (path);
+      }
       if (!loader->Load (filename, result))
       {
 	return ReportError ("Error loading '%s'!", (const char*)filename);
+      }
+      if (path)
+      {
+        vfs->PopDir ();
       }
     }
 

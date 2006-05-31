@@ -3,6 +3,11 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+31-May-2006
+	- Jorrit added the ability to preload models with a specific
+	  seperate path. To do that make a new config entry with
+	  'PreloadPath' instead of 'Preload'.
+	- Jorrit added preloading for a the assault rifle model.
 14-Mar-2006
 	- Jorrit improved mouselook and attempted to make the speed
 	  of it independent of framerate.
