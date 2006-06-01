@@ -63,6 +63,7 @@
 #include "propclass/actormove.h"
 #include "propclass/zone.h"
 #include "propclass/prop.h"
+#include "propclass/timer.h"
 #include "tools/entityloader.h"
 
 // CC Includes
@@ -175,6 +176,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
 	"pccommandinput",	// Keyboard movement.
 	"pcproperties",		// Attributes for player (health, ammo, ...).
 	"pcinventory",		// The inventory.
+	"pctimer",		// For mousemove.
   	(const char*)0);
   if (!player) return false;
 
@@ -330,8 +332,11 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
   Bind(pcinput, "CrystalCore.Keys.teleport", "t", "teleport");
   Bind(pcinput, "CrystalCore.Keys.pickup", "enter", "pickup");
 
-  Bind(pcinput, "CrystalCore.Keys.mousemove", "MouseAxis0_centered",
-      "mousemove");
+  Bind(pcinput, "CrystalCore.Keys.mousemove", "MouseAxis0", "mousemove");
+
+  // We use a timer for mouse movement.
+  csRef<iPcTimer> pctimer = CEL_QUERY_PROPCLASS_ENT (player, iPcTimer);
+  pctimer->WakeUpFrame (CEL_EVENT_PRE);
 
   return true;
 }

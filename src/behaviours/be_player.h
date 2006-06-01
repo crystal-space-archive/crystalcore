@@ -33,6 +33,7 @@ struct iPcDefaultCamera;
 struct iPcMesh;
 struct iPcInventory;
 struct iVirtualClock;
+struct iGraphics2D;
 
 /**
  * This is the main behaviour for a player.
@@ -78,6 +79,8 @@ private:
   csStringID id_pccommandinput_teleport1;
   csStringID id_pccommandinput_pickup1;
 
+  csStringID id_pctimer_wakeupframe;
+
   csStringID id_cc_damage;
   csStringID id_damage_amount;
   csStringID id_damage_source;
@@ -101,6 +104,10 @@ private:
   // For mouse movement.
   csRef<iVirtualClock> vc;
   csTicks last_ticks;
+  float last_x, last_y;		// Last x,y coordinates for mouse.
+  iGraphics2D* g2d;
+  int frame_width, frame_height;
+  float totdelta;
 
   // Settings.
   float max_pickuprange;	// Maximum range for allowing pickup.

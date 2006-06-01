@@ -92,6 +92,8 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
 
   id_pccommandinput_mousemove = pl->FetchStringID ("pccommandinput_mousemove");
 
+  id_pctimer_wakeupframe = pl->FetchStringID ("pctimer_wakeupframe");
+
   id_cc_damage = pl->FetchStringID ("cc_damage");
   id_damage_amount = pl->FetchStringID ("cel.parameter.amount");
   id_damage_source = pl->FetchStringID ("cel.parameter.source");
@@ -106,15 +108,24 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
 
   max_pickuprange = 3.0f;
   max_targetrange = 20.0f;
-  vert_factor = 0.1f;
-  hor_factor = 0.02f;
+  hor_factor = 0.4f;
+  vert_factor = 2.4f;
 
   vc = csQueryRegistry<iVirtualClock> (object_reg);
   last_ticks = (csTicks)~0;
+  last_x = last_y = 0.0f;
+  totdelta = 0.0f;
+
+  csRef<iGraphics3D> g3d = csQueryRegistry<iGraphics3D> (object_reg);
+  g2d = g3d->GetDriver2D ();
+  frame_width = g2d->GetWidth();
+  frame_height = g2d->GetHeight();
+  g2d->SetMouseCursor (csmcNone);
 }
 
 ccBehaviourPlayer::~ccBehaviourPlayer ()
 {
+  g2d->SetMouseCursor (csmcArrow);
 }
 
 iPcActorMove* ccBehaviourPlayer::GetActorMove ()
@@ -159,63 +170,67 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
 {
   GetActorMove ();
   GetCamera ();
-  if (msg_id == id_pccommandinput_mousemove)
+  if (msg_id == id_pctimer_wakeupframe)
   {
     csTicks cur_ticks = vc->GetCurrentTicks ();
     if (last_ticks == (csTicks)~0)
     {
       // Do nothing for first time.
       last_ticks = cur_ticks;
+      g2d->SetMousePosition (frame_width / 2, frame_height / 2);
       return true;
     }
     float delta = float (cur_ticks - last_ticks);
     last_ticks = cur_ticks;
-// @@@ Hack
-static float totdelta = 0.0f;
-totdelta += delta;
+    totdelta += delta;
 
-while (totdelta >= 100.0f)
-{
-totdelta -= 100.0f;
-delta = 100.0f / 30.0f;
-    //if (delta > 50.0f) delta = 50.0f;
-    //delta /= 30.0f;
+    if (totdelta >= 100.0f)
+    {
+      if (fabs (last_x) > 0.0001 || fabs (last_y) > 0.0001)
+      {
+        do
+        {
+          pccamera->MovePitch ((-last_y) * vert_factor);
+          float s = pcactormove->GetRotationSpeed();
+          pcactormove->SetRotationSpeed (fabs (last_x) * hor_factor * 100.0f);
+          if (fabs (last_x) < 0.0001f)
+          {
+            pcactormove->RotateRight(false);
+            pcactormove->RotateLeft(false);
+          }
+          else if (last_x > 0)
+          {
+            pcactormove->RotateRight(true);
+            pcactormove->RotateLeft(false);
+          }
+          else
+          {
+            pcactormove->RotateLeft(true);
+            pcactormove->RotateRight(false);
+          }
+          pcactormove->SetRotationSpeed (s); // Reset setting
 
+          totdelta -= 100.0f;
+        }
+        while (totdelta >= 100.0f);
+
+        g2d->SetMousePosition (frame_width / 2, frame_height / 2);
+	last_x = last_y = 0.0f;
+      }
+      else
+      {
+        totdelta = fmod (totdelta, 100.0f);
+        pcactormove->RotateRight(false);
+        pcactormove->RotateLeft(false);
+      }
+    }
+  }
+  else if (msg_id == id_pccommandinput_mousemove)
+  {
     CEL_FETCH_FLOAT_PAR (x, params, id_x);
-    // @@@ Display resolution dependend?
-    if (x < -50) x = -50;
-    else if (x > 50) x = 50;
     CEL_FETCH_FLOAT_PAR (y, params, id_y);
-    // @@@ Display resolution dependend?
-    if (y < -50) y = -50;
-    else if (y > 50) y = 50;
-    pccamera->MovePitch (delta * (-y) * vert_factor);
-    float s = pcactormove->GetRotationSpeed();
-    pcactormove->SetRotationSpeed (delta * fabs (x) * hor_factor * 100.0f);
-    if (fabs (x) < 0.0001f)
-    {
-      pcactormove->RotateRight(false);
-      pcactormove->RotateLeft(false);
-    }
-    else if (x > 0)
-    {
-      pcactormove->RotateRight(true);
-      pcactormove->RotateLeft(false);
-    }
-    else
-    {
-      pcactormove->RotateLeft(true);
-      pcactormove->RotateRight(false);
-    }
-    pcactormove->SetRotationSpeed (s); //reset setting
-
-}
-    csRef<iGraphics3D> g3d = csQueryRegistry<iGraphics3D> (object_reg);
-    iGraphics2D* g2d = g3d->GetDriver2D ();
-            int width = g2d->GetWidth();
-            int height = g2d->GetHeight();
-            g2d->SetMousePosition (width / 2, height / 2);
-            //g2d->SetMouseCursor (csmcNone);
+    last_x = x;
+    last_y = y;
   }
   else if (msg_id == id_pccommandinput_forward1)
     pcactormove->Forward (true);

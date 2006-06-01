@@ -6,6 +6,10 @@ The history order is reversed so that new features are at the top.
 1-Jun-2006
 	- Jorrit started work on a better mouselook system that is
 	  really framerate independent. Not totally finished yet.
+	- Jorrit considerably improved mouselook:
+	    - It should now be really framerate independent.
+	    - The mouse pointer returns when exiting the game.
+	    - It no longer does a big jump when entering the game.
 31-May-2006
 	- Jorrit added the ability to preload models with a specific
 	  seperate path. To do that make a new config entry with
