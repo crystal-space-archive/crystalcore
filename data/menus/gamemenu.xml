@@ -174,7 +174,8 @@
 	    </script>
 
 	    <script name="hud_inv">
-	        <event name="createone">
+	        <event name="createempty">
+	            <destroypropclass name="pcbillboard" tag="inv+@n" />
 	            <createpropclass name="pcbillboard" tag="inv+@n" />
 		    <default propclass="pctag(pcbillboard,inv+@n)" />
 		    <property id="propid(name)" value="hud_inv+@n" />
@@ -186,17 +187,42 @@
 	            <property id="propid(height)" value="23000" />
 	            <property id="propid(x)" value="100000+@n*38000" />
 	            <property id="propid(y)" value="14000" />
+		</event>
+
+	        <event name="createone">
+	            <destroypropclass name="pcbillboard" tag="inv+@n" />
+	            <createpropclass name="pcbillboard" tag="inv+@n" />
+		    <default propclass="pctag(pcbillboard,inv+@n)" />
+		    <property id="propid(name)" value="hud_inv+@n" />
+	            <property id="propid(materialname)" value="bb+@fact" />
+	            <!--<property id="propid(materialname)" value="health_back" />-->
+	            <property id="propid(movable)" value="false" />
+	            <property id="propid(clickable)" value="false" />
+	            <property id="propid(restack)" value="false" />
+	            <property id="propid(width)" value="34000" />
+	            <property id="propid(height)" value="23000" />
+	            <property id="propid(x)" value="100000+@n*38000" />
+	            <property id="propid(y)" value="14000" />
+		    <!--
 	            <property id="propid(text_default_fg_color)" value="rgb(.3,.9,.2)" />
 	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
 	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
+		    -->
+		    <action id="actid(DrawMesh)">
+			<!--<par id="parid(materialname)" value="health_back" />-->
+			<par id="parid(materialname)" value="bb+@fact" />
+			<par id="parid(factory)" value="@fact" />
+			<par id="parid(rotate)" value="[1,.5,.5]" />
+			<par id="parid(angle)" value="-0.9" />
+		    </action>
 		</event>
 
 	        <event name="init">
-		    <expr eval="createone(n=0)" />
-		    <expr eval="createone(n=1)" />
-		    <expr eval="createone(n=2)" />
-		    <expr eval="createone(n=3)" />
-		    <expr eval="createone(n=4)" />
+		    <expr eval="createempty(n=0)" />
+		    <expr eval="createempty(n=1)" />
+		    <expr eval="createempty(n=2)" />
+		    <expr eval="createempty(n=3)" />
+		    <expr eval="createempty(n=4)" />
 		</event>
 
 	        <event name="cc_inventorychange">
@@ -204,16 +230,19 @@
 		    <lvar name="i" value="inventory_count()-1" />
 		    <lvar name="slot" value="0" />
 		    <while eval="#i>=0 && #slot<=4">
-			<default propclass="pctag(pcbillboard,inv+#slot)" />
+		        <lvar name="fact" value="property(pc(inventory_get(#i),pcmesh),propid(factory))" />
+			<print value="#fact" />
+		        <expr eval="createone(n=#slot,fact=#fact)" />
+			<!--
+		        <default propclass="pctag(pcbillboard,inv+#slot)" />
 			<property id="propid(text)" value="strsub(entname(inventory_get(#i)),0,6)" />
 			<property id="propid(text_offset)" value="[5000,9000]" />
+			-->
 			<lvar name="i" value="#i-1" />
 			<lvar name="slot" value="#slot+1" />
 		    </while>
 		    <while eval="#slot<=4">
-			<default propclass="pctag(pcbillboard,inv+#slot)" />
-			<property id="propid(text)" value="''" />
-			<property id="propid(text_offset)" value="[5000,9000]" />
+		        <expr eval="createempty(n=#slot)" />
 			<lvar name="slot" value="#slot+1" />
 		    </while>
 		</event>

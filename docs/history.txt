@@ -10,6 +10,9 @@ The history order is reversed so that new features are at the top.
 	    - It should now be really framerate independent.
 	    - The mouse pointer returns when exiting the game.
 	    - It no longer does a big jump when entering the game.
+	- Jorrit changed the inventory system so that it now uses
+	  icons. Still not perfect though as the icons have a black
+	  background which doesn't look too good.
 31-May-2006
 	- Jorrit added the ability to preload models with a specific
 	  seperate path. To do that make a new config entry with
