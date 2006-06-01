@@ -330,7 +330,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
   Bind(pcinput, "CrystalCore.Keys.clip_4", "f5", "clip_4");
 
   Bind(pcinput, "CrystalCore.Keys.teleport", "t", "teleport");
-  Bind(pcinput, "CrystalCore.Keys.pickup", "enter", "pickup");
+  Bind(pcinput, "CrystalCore.Keys.pickup", ",", "pickup");
 
   Bind(pcinput, "CrystalCore.Keys.mousemove", "MouseAxis0", "mousemove");
 

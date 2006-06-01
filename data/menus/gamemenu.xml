@@ -218,31 +218,159 @@
 		</event>
 
 	        <event name="init">
+	            <createpropclass name="pccommandinput" />
+		    <default propclass="pc(pccommandinput)" />
+		    <action id="actid(Bind)">
+		        <par id="parid(trigger)" value="'['" />
+		        <par id="parid(command)" value="left" />
+		    </action>
+		    <action id="actid(Bind)">
+		        <par id="parid(trigger)" value="']'" />
+		        <par id="parid(command)" value="right" />
+		    </action>
+		    <action id="actid(Bind)">
+		        <par id="parid(trigger)" value="enter" />
+		        <par id="parid(command)" value="use" />
+		    </action>
+		    <action id="actid(Bind)">
+		        <par id="parid(trigger)" value="backspace" />
+		        <par id="parid(command)" value="drop" />
+		    </action>
+		    <call event="clearinv" />
+		</event>
+
+	        <event name="pccommandinput_left1">
+		    <call event="select_left" />
+		</event>
+	        <event name="pccommandinput_right1">
+		    <call event="select_right" />
+		</event>
+	        <event name="pccommandinput_use1">
+		    <call event="use_item" />
+		</event>
+	        <event name="pccommandinput_drop1">
+		    <call event="drop_item" />
+		</event>
+
+	        <event name="clearinv">
 		    <expr eval="createempty(n=0)" />
 		    <expr eval="createempty(n=1)" />
 		    <expr eval="createempty(n=2)" />
 		    <expr eval="createempty(n=3)" />
 		    <expr eval="createempty(n=4)" />
+		    <var name="inv_selected" value="''" />
+		    <var name="inv_selected_idx" value="0" />
 		</event>
 
+		<!-- Only call this with a non-empty inventory! -->
+	        <event name="select_item">
+		    <inventory propclass="pc(ent_player,pcinventory)" />
+
+		    <!-- Inventory is not empty but we have no selected item. Here we
+		         select the first item -->
+		    <if eval="!?inv_selected">
+		    	<var name="inv_selected" value="inventory_get(0)" />
+		    	<var name="inv_selected_idx" value="0" />
+		    	<stop />
+		    </if>
+
+		    <!-- We still have an item selected. We try to find that
+		         item in the current inventory. If not we pick another
+			 selected entity that is near the original index
+			 (in the inventory) -->
+		    <lvar name="idx" value="inventory_find(?inv_selected)" />
+		    <if eval="#idx != -1">
+		        <!-- Yes, item is still there. We update the index -->
+		    	<var name="inv_selected_idx" value="#idx" />
+		    	<stop />
+		    </if>
+		    <!-- Item is no longer there. Find a new item to select -->
+		    <lvar name="cnt" value="inventory_count()" />
+		    <if eval="?inv_selected_idx>=#cnt">
+		        <var name="inv_selected_idx" value="0" />
+		    </if>
+		    <var name="inv_selected" value="inventory_get(?inv_selected_idx)" />
+		</event>
+
+		<!-- Drop the selected item -->
+		<event name="drop_item">
+		    <inventory propclass="pc(ent_player,pcinventory)" />
+		    <lvar name="cnt" value="inventory_count()" />
+		    <if eval="#cnt<=0 || !?inv_selected">
+		        <stop />
+		    </if>
+		    <print value="'Dropping item '+?inv_selected" />
+		</event>
+
+		<!-- Use the selected item -->
+		<event name="use_item">
+		    <inventory propclass="pc(ent_player,pcinventory)" />
+		    <lvar name="cnt" value="inventory_count()" />
+		    <if eval="#cnt<=0 || !?inv_selected">
+		        <stop />
+		    </if>
+		    <print value="'Using item '+?inv_selected" />
+		</event>
+
+		<!-- Select the item to the right of the current selected item -->
+		<event name="select_right">
+		    <inventory propclass="pc(ent_player,pcinventory)" />
+		    <lvar name="cnt" value="inventory_count()" />
+		    <if eval="#cnt<=0">
+		        <stop />
+		    </if>
+		    <var name="inv_selected_idx" value="?inv_selected_idx+1" />
+		    <if eval="?inv_selected_idx>=#cnt">
+		        <var name="inv_selected_idx" value="0" />
+		    </if>
+		    <var name="inv_selected" value="inventory_get(?inv_selected_idx)" />
+		    <call event="cc_inventorychange" />
+		</event>
+
+		<!-- Select the item to the left of the current selected item -->
+		<event name="select_left">
+		    <inventory propclass="pc(ent_player,pcinventory)" />
+		    <lvar name="cnt" value="inventory_count()" />
+		    <if eval="#cnt<=0">
+		        <stop />
+		    </if>
+		    <var name="inv_selected_idx" value="?inv_selected_idx-1" />
+		    <if eval="?inv_selected_idx<0">
+		        <var name="inv_selected_idx" value="#cnt-1" />
+		    </if>
+		    <var name="inv_selected" value="inventory_get(?inv_selected_idx)" />
+		    <call event="cc_inventorychange" />
+		</event>
+
+		<!-- Update the inventory -->
 	        <event name="cc_inventorychange">
 		    <inventory propclass="pc(ent_player,pcinventory)" />
-		    <lvar name="i" value="inventory_count()-1" />
+		    <lvar name="cnt" value="inventory_count()" />
+
+		    <!-- If inventory is empty we just clear all and init again -->
+		    <if eval="#cnt<=0">
+		        <call event="clearinv" />
+		        <stop />
+		    </if>
+
+		    <!-- Make sure that an entity is selected -->
+		    <call event="select_item" />
+
+		    <!-- First item to show -->
+		    <lvar name="i" value="?inv_selected_idx-2" />
+
 		    <lvar name="slot" value="0" />
-		    <while eval="#i>=0 && #slot<=4">
-		        <lvar name="fact" value="property(pc(inventory_get(#i),pcmesh),propid(factory))" />
-			<print value="#fact" />
-		        <expr eval="createone(n=#slot,fact=#fact)" />
-			<!--
-		        <default propclass="pctag(pcbillboard,inv+#slot)" />
-			<property id="propid(text)" value="strsub(entname(inventory_get(#i)),0,6)" />
-			<property id="propid(text_offset)" value="[5000,9000]" />
-			-->
-			<lvar name="i" value="#i-1" />
-			<lvar name="slot" value="#slot+1" />
-		    </while>
 		    <while eval="#slot<=4">
-		        <expr eval="createempty(n=#slot)" />
+		        <if eval="#i>=0 && #i<#cnt">
+			    <true>
+		                <lvar name="fact" value="property(pc(inventory_get(#i),pcmesh),propid(factory))" />
+		                <expr eval="createone(n=#slot,fact=#fact)" />
+			    </true>
+			    <false>
+				<expr eval="createempty(n=#slot)" />
+			    </false>
+			</if>
+			<lvar name="i" value="#i+1" />
 			<lvar name="slot" value="#slot+1" />
 		    </while>
 		</event>

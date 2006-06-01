@@ -15,6 +15,12 @@ The history order is reversed so that new features are at the top.
 	  background which doesn't look too good.
 	- Jorrit fixed mouselook a bit more. Now the camera *really*
 	  doesn't jump when the game starts.
+	- Jorrit changed the 'enter' key (default for pickup) to
+	  ','. The secondary binding (right mouse button) is unchanged.
+	- Jorrit improved the inventory system. You can now use '['
+	  and ']' to scroll through the items. The 'enter' key is
+	  assigned to use an item but this doesn't currently do anything.
+	  The 'backspace' key will drop an item (also not implemented yet).
 31-May-2006
 	- Jorrit added the ability to preload models with a specific
 	  seperate path. To do that make a new config entry with
