@@ -33,6 +33,8 @@
 #include "iengine/sector.h"
 #include "imesh/object.h"
 #include "imesh/spritecal3d.h"
+#include "ivideo/graph3d.h"
+#include "ivideo/graph2d.h"
 
 // CEL Includes
 #include "celtool/stdparams.h"
@@ -104,8 +106,8 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
 
   max_pickuprange = 3.0f;
   max_targetrange = 20.0f;
-  vert_factor = 0.6f;
-  hor_factor = 0.7f;
+  vert_factor = 0.1f;
+  hor_factor = 0.02f;
 
   vc = csQueryRegistry<iVirtualClock> (object_reg);
   last_ticks = (csTicks)~0;
@@ -168,8 +170,16 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
     }
     float delta = float (cur_ticks - last_ticks);
     last_ticks = cur_ticks;
-    if (delta > 50.0f) delta = 50.0f;
-    delta /= 30.0f;
+// @@@ Hack
+static float totdelta = 0.0f;
+totdelta += delta;
+
+while (totdelta >= 100.0f)
+{
+totdelta -= 100.0f;
+delta = 100.0f / 30.0f;
+    //if (delta > 50.0f) delta = 50.0f;
+    //delta /= 30.0f;
 
     CEL_FETCH_FLOAT_PAR (x, params, id_x);
     // @@@ Display resolution dependend?
@@ -198,6 +208,14 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
       pcactormove->RotateRight(false);
     }
     pcactormove->SetRotationSpeed (s); //reset setting
+
+}
+    csRef<iGraphics3D> g3d = csQueryRegistry<iGraphics3D> (object_reg);
+    iGraphics2D* g2d = g3d->GetDriver2D ();
+            int width = g2d->GetWidth();
+            int height = g2d->GetHeight();
+            g2d->SetMousePosition (width / 2, height / 2);
+            //g2d->SetMouseCursor (csmcNone);
   }
   else if (msg_id == id_pccommandinput_forward1)
     pcactormove->Forward (true);
