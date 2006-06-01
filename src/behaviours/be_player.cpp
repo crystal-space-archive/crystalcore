@@ -186,43 +186,40 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
 
     if (totdelta >= 100.0f)
     {
-      if (fabs (last_x) > 0.0001 || fabs (last_y) > 0.0001)
+      float abs_x = fabs (last_x);
+      float abs_y = fabs (last_y);
+      if ((abs_x > 0.0001 || abs_y > 0.0001) && abs_x < .4 && abs_y < .4)
       {
-        do
+        pccamera->MovePitch ((-last_y) * vert_factor);
+        float s = pcactormove->GetRotationSpeed();
+        pcactormove->SetRotationSpeed (fabs (last_x) * hor_factor * 100.0f);
+        if (fabs (last_x) < 0.0001f)
         {
-          pccamera->MovePitch ((-last_y) * vert_factor);
-          float s = pcactormove->GetRotationSpeed();
-          pcactormove->SetRotationSpeed (fabs (last_x) * hor_factor * 100.0f);
-          if (fabs (last_x) < 0.0001f)
-          {
-            pcactormove->RotateRight(false);
-            pcactormove->RotateLeft(false);
-          }
-          else if (last_x > 0)
-          {
-            pcactormove->RotateRight(true);
-            pcactormove->RotateLeft(false);
-          }
-          else
-          {
-            pcactormove->RotateLeft(true);
-            pcactormove->RotateRight(false);
-          }
-          pcactormove->SetRotationSpeed (s); // Reset setting
-
-          totdelta -= 100.0f;
+          pcactormove->RotateRight(false);
+          pcactormove->RotateLeft(false);
         }
-        while (totdelta >= 100.0f);
-
-        g2d->SetMousePosition (frame_width / 2, frame_height / 2);
-	last_x = last_y = 0.0f;
+        else if (last_x > 0)
+        {
+          pcactormove->RotateRight(true);
+          pcactormove->RotateLeft(false);
+        }
+        else
+        {
+          pcactormove->RotateLeft(true);
+          pcactormove->RotateRight(false);
+        }
+        pcactormove->SetRotationSpeed (s); // Reset setting
       }
       else
       {
-        totdelta = fmod (totdelta, 100.0f);
         pcactormove->RotateRight(false);
         pcactormove->RotateLeft(false);
       }
+
+      totdelta -= 100.0f;
+      if (totdelta >= 100.0f) totdelta = 0.0f;
+      g2d->SetMousePosition (frame_width / 2, frame_height / 2);
+      last_x = last_y = 0.0f;
     }
   }
   else if (msg_id == id_pccommandinput_mousemove)
