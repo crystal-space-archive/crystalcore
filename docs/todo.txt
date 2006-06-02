@@ -6,4 +6,5 @@
   Also for quest messages.
 - Pause button for in game.
 - When game is not focused it shouldn't attempt to center mouse.
+- Fix background of icons in inventory.
 
