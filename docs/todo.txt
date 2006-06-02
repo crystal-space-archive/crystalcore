@@ -1,5 +1,3 @@
-- Inventory system based on stackable items (i.e. show one medkit with a number
-  of how many medkits you have).
 - Add a visual indicator arround the current selected item in inventory (i.e. the
   middle inventory slot).
 - Message system for in game messages ('object to heavy', 'can't pick up', 'can't use', ...)

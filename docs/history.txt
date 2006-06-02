@@ -7,6 +7,9 @@ The history order is reversed so that new features are at the top.
 	- Jorrit added the notion of the 'cc_use' message. Using an
 	  item will send that message to the specific entity.
 	- Jorrit made it possible to drop and use items now.
+	- Jorrit made the inventory system stackable. That means
+	  that entities with the same name are grouped and a number
+	  if put next to them so that you can see how many you have.
 1-Jun-2006
 	- Jorrit started work on a better mouselook system that is
 	  really framerate independent. Not totally finished yet.

@@ -203,11 +203,14 @@
 	            <property id="propid(height)" value="23000" />
 	            <property id="propid(x)" value="100000+@n*38000" />
 	            <property id="propid(y)" value="14000" />
-		    <!--
-	            <property id="propid(text_default_fg_color)" value="rgb(.3,.9,.2)" />
-	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
-	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
-		    -->
+		    <lvar name="entcnt" value="?li_count[entname(@ent)]" />
+		    <if eval="#entcnt > 1">
+	                <property id="propid(text_default_fg_color)" value="rgb(.3,.9,.2)" />
+	                <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
+	                <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
+		        <property id="propid(text)" value="#entcnt" />
+		        <property id="propid(text_offset)" value="[1000,1000]" />
+		    </if>
 		    <action id="actid(DrawMesh)">
 			<!--<par id="parid(materialname)" value="health_back" />-->
 			<par id="parid(materialname)" value="bb+@fact" />
@@ -218,6 +221,7 @@
 		</event>
 
 	        <event name="init">
+		    <var name="li_count" value="0" />
 	            <createpropclass name="pccommandinput" />
 		    <default propclass="pc(pccommandinput)" />
 		    <action id="actid(Bind)">
@@ -264,12 +268,10 @@
 
 		<!-- Only call this with a non-empty inventory! -->
 	        <event name="select_item">
-		    <inventory propclass="pc(ent_player,pcinventory)" />
-
 		    <!-- Inventory is not empty but we have no selected item. Here we
 		         select the first item -->
 		    <if eval="!?inv_selected">
-		    	<var name="inv_selected" value="inventory_get(0)" />
+		    	<var name="inv_selected" value="?li_ent[0]" />
 		    	<var name="inv_selected_idx" value="0" />
 		    	<stop />
 		    </if>
@@ -278,30 +280,39 @@
 		         item in the current inventory. If not we pick another
 			 selected entity that is near the original index
 			 (in the inventory) -->
-		    <lvar name="idx" value="inventory_find(?inv_selected)" />
-		    <if eval="#idx != -1">
-		        <!-- Yes, item is still there. We update the index -->
-		    	<var name="inv_selected_idx" value="#idx" />
+		    <inventory propclass="pc(ent_player,pcinventory)" />
+		    <lvar name="entname" value="entname(?inv_selected)" />
+		    <if eval="inventory_inname(#entname)">
+		        <!-- Yes, an item with same name is still there. We update the index -->
+			<lvar name="i" value="0" />
+			<while eval="#i<?li_count">
+			    <if eval="#entname==entname(?li_ent[#i])">
+		    	        <var name="inv_selected" value="?li_ent[#i]" />
+		    	        <var name="inv_selected_idx" value="#i" />
+				<stop />
+			    </if>
+			    <lvar name="i" value="#i+1" />
+			</while>
+			<print value="'The impossible happened in select_item!'" />
 		    	<stop />
 		    </if>
 		    <!-- Item is no longer there. Find a new item to select -->
-		    <lvar name="cnt" value="inventory_count()" />
+		    <lvar name="cnt" value="?li_count" />
 		    <if eval="?inv_selected_idx>=#cnt">
 		        <var name="inv_selected_idx" value="0" />
 		    </if>
-		    <var name="inv_selected" value="inventory_get(?inv_selected_idx)" />
+		    <var name="inv_selected" value="?li_ent[?inv_selected_idx]" />
 		</event>
 
 		<!-- Drop the selected item -->
 		<event name="drop_item">
-		    <inventory propclass="pc(ent_player,pcinventory)" />
-		    <lvar name="cnt" value="inventory_count()" />
-		    <if eval="#cnt<=0 || !?inv_selected">
-		        <stop />
-		    </if>
+		    <if eval="?li_count==0"> <call event="update_local_inventory" /> </if>
+		    <lvar name="cnt" value="?li_count" />
+		    <if eval="#cnt<=0 || !?inv_selected"> <stop /> </if>
 
 		    <!-- Remove item from inventory and select a new item -->
 		    <lvar name="dropent" value="?inv_selected" />
+		    <inventory propclass="pc(ent_player,pcinventory)" />
 		    <inventory_rem child="#dropent" />
 
 		    <!-- Make the item reappear -->
@@ -324,11 +335,9 @@
 
 		<!-- Use the selected item -->
 		<event name="use_item">
-		    <inventory propclass="pc(ent_player,pcinventory)" />
-		    <lvar name="cnt" value="inventory_count()" />
-		    <if eval="#cnt<=0 || !?inv_selected">
-		        <stop />
-		    </if>
+		    <if eval="?li_count==0"> <call event="update_local_inventory" /> </if>
+		    <lvar name="cnt" value="?li_count" />
+		    <if eval="#cnt<=0 || !?inv_selected"> <stop /> </if>
 		    <print value="'Using item '+?inv_selected" />
 		    <lvar name="rc" value="(?inv_selected)::cc_use()" />
 		    <if eval="#rc==1">
@@ -336,45 +345,72 @@
 
 		        <!-- Remove item from inventory and select a new item -->
 		        <lvar name="dropent" value="?inv_selected" />
+		        <inventory propclass="pc(ent_player,pcinventory)" />
 		        <inventory_rem child="#dropent" />
+			<call event="cc_inventorychange" />
 			<destroyentity name="#dropent" />
 		    </if>
 		</event>
 
 		<!-- Select the item to the right of the current selected item -->
 		<event name="select_right">
-		    <inventory propclass="pc(ent_player,pcinventory)" />
-		    <lvar name="cnt" value="inventory_count()" />
-		    <if eval="#cnt<=0">
-		        <stop />
-		    </if>
+		    <if eval="?li_count==0"> <call event="update_local_inventory" /> </if>
+		    <lvar name="cnt" value="?li_count" />
+		    <if eval="#cnt<=0"> <stop /> </if>
 		    <var name="inv_selected_idx" value="?inv_selected_idx+1" />
 		    <if eval="?inv_selected_idx>=#cnt">
 		        <var name="inv_selected_idx" value="0" />
 		    </if>
-		    <var name="inv_selected" value="inventory_get(?inv_selected_idx)" />
-		    <call event="cc_inventorychange" />
+		    <var name="inv_selected" value="?li_ent[?inv_selected_idx]" />
+		    <call event="show_inventory" />
 		</event>
 
 		<!-- Select the item to the left of the current selected item -->
 		<event name="select_left">
-		    <inventory propclass="pc(ent_player,pcinventory)" />
-		    <lvar name="cnt" value="inventory_count()" />
-		    <if eval="#cnt<=0">
-		        <stop />
-		    </if>
+		    <if eval="?li_count==0"> <call event="update_local_inventory" /> </if>
+		    <lvar name="cnt" value="?li_count" />
+		    <if eval="#cnt<=0"> <stop /> </if>
 		    <var name="inv_selected_idx" value="?inv_selected_idx-1" />
 		    <if eval="?inv_selected_idx<0">
 		        <var name="inv_selected_idx" value="#cnt-1" />
 		    </if>
-		    <var name="inv_selected" value="inventory_get(?inv_selected_idx)" />
-		    <call event="cc_inventorychange" />
+		    <var name="inv_selected" value="?li_ent[?inv_selected_idx]" />
+		    <call event="show_inventory" />
 		</event>
 
-		<!-- Update the inventory -->
-	        <event name="cc_inventorychange">
+		<!-- Make a copy of the inventory to a local array. This local array will keep
+		     track of stackable items -->
+	        <event name="update_local_inventory">
+		    <var name="li_count" value="0" />
 		    <inventory propclass="pc(ent_player,pcinventory)" />
 		    <lvar name="cnt" value="inventory_count()" />
+		    <if eval="#cnt<=0">
+			<stop />
+		    </if>
+		    <lvar name="i" value="0" />
+		    <while eval="#i<#cnt">
+			<lvar name="ent" value="inventory_get(#i)" />
+		    	<var name="li_count_+entname(#ent)" value="0" />
+		        <lvar name="i" value="#i+1" />
+		    </while>
+		    <lvar name="i" value="0" />
+		    <while eval="#i<#cnt">
+			<lvar name="ent" value="inventory_get(#i)" />
+			<lvar name="entname" value="entname(#ent)" />
+			<lvar name="oldcnt" value="?li_count[#entname]" />
+			<if eval="#oldcnt==0">
+			    <var name="li_ent_+?li_count" value="#ent" />
+			    <var name="li_count" value="?li_count+1" />
+			</if>
+		    	<var name="li_count_+#entname" value="#oldcnt+1" />
+		        <lvar name="i" value="#i+1" />
+		    </while>
+
+		</event>
+
+		<!-- Show the inventory -->
+	        <event name="show_inventory">
+		    <lvar name="cnt" value="?li_count" />
 
 		    <!-- If inventory is empty we just clear all and init again -->
 		    <if eval="#cnt<=0">
@@ -392,8 +428,9 @@
 		    <while eval="#slot<=4">
 		        <if eval="#i>=0 && #i<#cnt">
 			    <true>
-		                <lvar name="fact" value="property(pc(inventory_get(#i),pcmesh),propid(factory))" />
-		                <expr eval="createone(n=#slot,fact=#fact)" />
+			        <lvar name="ent" value="?li_ent[#i]" />
+		                <lvar name="fact" value="property(pc(#ent,pcmesh),propid(factory))" />
+		                <expr eval="createone(n=#slot,fact=#fact,ent=#ent)" />
 			    </true>
 			    <false>
 				<expr eval="createempty(n=#slot)" />
@@ -403,8 +440,15 @@
 			<lvar name="slot" value="#slot+1" />
 		    </while>
 		</event>
+
+		<!-- Update the inventory -->
+	        <event name="cc_inventorychange">
+		    <call event="update_local_inventory" />
+		    <call event="show_inventory" />
+		</event>
 	    </script>
 	</addon>
+
     	<addon plugin="cel.addons.celentity" entityname="exit_watcher" >
 	    <behaviour layer="blxml" name="exit_watcher" />
 	</addon>
