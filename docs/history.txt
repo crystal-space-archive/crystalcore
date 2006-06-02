@@ -10,6 +10,7 @@ The history order is reversed so that new features are at the top.
 	- Jorrit made the inventory system stackable. That means
 	  that entities with the same name are grouped and a number
 	  if put next to them so that you can see how many you have.
+	- Jorrit added the ammo model.
 1-Jun-2006
 	- Jorrit started work on a better mouselook system that is
 	  really framerate independent. Not totally finished yet.
