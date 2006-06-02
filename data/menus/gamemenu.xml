@@ -299,7 +299,27 @@
 		    <if eval="#cnt<=0 || !?inv_selected">
 		        <stop />
 		    </if>
-		    <print value="'Dropping item '+?inv_selected" />
+
+		    <!-- Remove item from inventory and select a new item -->
+		    <lvar name="dropent" value="?inv_selected" />
+		    <inventory_rem child="#dropent" />
+
+		    <!-- Make the item reappear -->
+		    <lvar name="sector" value="property(pc(ent_player,pcmesh),propid(sector))" />
+		    <lvar name="position" value="property(pc(ent_player,pcmesh),propid(position))" />
+		    <default propclass="pc(#dropent,pcmesh)" />
+		    <action id="actid(SetVisible)">
+		        <par id="parid(visible)" value="true" />
+		    </action>
+		    <default propclass="pc(#dropent,pclinearmovement)" />
+		    <action id="actid(SetPosition)">
+		        <par id="parid(sector)" value="#sector" />
+		        <par id="parid(position)" value="#position+[0,.5,0]" />
+		        <par id="parid(yrot)" value="0.0" />
+		    </action>
+		    <action id="actid(AddVelocity)">
+		        <par id="parid(velocity)" value="[0,-.1,0]" />
+		    </action>
 		</event>
 
 		<!-- Use the selected item -->
@@ -310,7 +330,15 @@
 		        <stop />
 		    </if>
 		    <print value="'Using item '+?inv_selected" />
-		    <call entity="?inv_selected" event="cc_use" />
+		    <lvar name="rc" value="(?inv_selected)::cc_use()" />
+		    <if eval="#rc==1">
+		        <print value="'Removing item '+?inv_selected" />
+
+		        <!-- Remove item from inventory and select a new item -->
+		        <lvar name="dropent" value="?inv_selected" />
+		        <inventory_rem child="#dropent" />
+			<destroyentity name="#dropent" />
+		    </if>
 		</event>
 
 		<!-- Select the item to the right of the current selected item -->
