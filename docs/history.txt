@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+2-Jun-2006
+	- Jorrit added the notion of the 'cc_use' message. Using an
+	  item will send that message to the specific entity.
 1-Jun-2006
 	- Jorrit started work on a better mouselook system that is
 	  really framerate independent. Not totally finished yet.

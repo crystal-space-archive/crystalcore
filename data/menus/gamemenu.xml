@@ -310,6 +310,7 @@
 		        <stop />
 		    </if>
 		    <print value="'Using item '+?inv_selected" />
+		    <call entity="?inv_selected" event="cc_use" />
 		</event>
 
 		<!-- Select the item to the right of the current selected item -->
