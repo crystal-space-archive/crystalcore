@@ -604,6 +604,8 @@ bool CrystalCore::ProcessPreLoads ()
 {
   csRef<iConfigIterator> it = app_cfg->Enumerate ("CrystalCore.Preload.");
   if (it)
+  {
+    iRegion* preload_region = engine->CreateRegion ("cc_preloads");
     while (it->Next ())
     {
       csString key = it->GetKey (true);
@@ -615,7 +617,7 @@ bool CrystalCore::ProcessPreLoads ()
       {
         vfs->PushDir (path);
       }
-      if (!loader->Load (filename, result))
+      if (!loader->Load (filename, result, preload_region, false, true))
       {
 	return ReportError ("Error loading '%s'!", (const char*)filename);
       }
@@ -624,6 +626,8 @@ bool CrystalCore::ProcessPreLoads ()
         vfs->PopDir ();
       }
     }
+    engine->PrecacheDraw (preload_region);
+  }
 
   return true;
 }

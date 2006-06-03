@@ -404,6 +404,12 @@ void ccBehaviourPlayer::Pickup ()
 
 void ccBehaviourPlayer::FireWeapon ()
 {
+  csRef<iPcProperties> pcprop = CEL_QUERY_PROPCLASS_ENT (entity, iPcProperties);
+  size_t idx = pcprop->GetPropertyIndex ("ammo");
+  long ammo = pcprop->GetPropertyLong (idx);
+  if (ammo <= 0) return;
+  pcprop->SetPropertyIndex (idx, ammo-1);
+
   iCelEntityTemplate* lasertpl = pl->FindEntityTemplate ("bluelasertpl");
   if (!lasertpl)
   {
