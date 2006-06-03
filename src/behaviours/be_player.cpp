@@ -326,7 +326,7 @@ void ccBehaviourPlayer::Damage (iCelParameterBlock* params)
     return;
   }
   csRef<iPcProperties> pcprop = CEL_QUERY_PROPCLASS_ENT (entity, iPcProperties);
-  size_t idx = pcprop->GetPropertyIndex ("health");
+  size_t idx = pcprop->GetPropertyIndex ("cc_health");
   if (idx != csArrayItemNotFound)
   {
     long health = pcprop->GetPropertyLong (idx);
@@ -405,7 +405,7 @@ void ccBehaviourPlayer::Pickup ()
 void ccBehaviourPlayer::FireWeapon ()
 {
   csRef<iPcProperties> pcprop = CEL_QUERY_PROPCLASS_ENT (entity, iPcProperties);
-  size_t idx = pcprop->GetPropertyIndex ("ammo");
+  size_t idx = pcprop->GetPropertyIndex ("cc_ammo");
   long ammo = pcprop->GetPropertyLong (idx);
   if (ammo <= 0) return;
   pcprop->SetPropertyIndex (idx, ammo-1);

@@ -191,8 +191,8 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
 
   // Set up player properties.
   csRef<iPcProperties> pcprop = CEL_QUERY_PROPCLASS_ENT (player, iPcProperties);
-  pcprop->SetProperty ("health", (long)100);
-  pcprop->SetProperty ("ammo", (long)25);
+  pcprop->SetProperty ("cc_health", (long)100);
+  pcprop->SetProperty ("cc_ammo", (long)25);
 
   // Get the iPcCamera interface so that we can set the camera.
   csRef<iPcDefaultCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (

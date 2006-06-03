@@ -170,7 +170,7 @@
 
 		<event name="showhealth">
 		    <default propclass="pctag(pcbillboard,score)" />
-		    <lvar name="h" value="?ent_player.health" />
+		    <lvar name="h" value="?ent_player.cc_health" />
 		    <lvar name="col" value="1.0 - (float(#h)/100.0)" />
 		    <property id="propid(text_fg_color)" value="rgb(.3+#col,.9-#col,.2-#col/8.0)" />
 		    <property id="propid(text)" value="#h" />
@@ -216,7 +216,7 @@
 
 		<event name="showammo">
 		    <default propclass="pctag(pcbillboard,score)" />
-		    <lvar name="h" value="?ent_player.ammo" />
+		    <lvar name="h" value="?ent_player.cc_ammo" />
 		    <lvar name="col" value="0.0" />
 		    <property id="propid(text_fg_color)" value="rgb(.3+#col,.9-#col,.2-#col/8.0)" />
 		    <property id="propid(text)" value="#h" />
@@ -508,7 +508,7 @@
 		<action name="NewQuest">
 		    <par name="name" string="listenproperty" />
 		    <par name="entity" string="ent_player" />
-		    <par name="prop" string="health" />
+		    <par name="prop" string="cc_health" />
 		    <par name="message_ent" string="hud_health" />
 		    <par name="message" string="showhealth" />
 		</action>
@@ -518,7 +518,7 @@
 		<action name="NewQuest">
 		    <par name="name" string="listenproperty" />
 		    <par name="entity" string="ent_player" />
-		    <par name="prop" string="ammo" />
+		    <par name="prop" string="cc_ammo" />
 		    <par name="message_ent" string="hud_ammo" />
 		    <par name="message" string="showammo" />
 		</action>

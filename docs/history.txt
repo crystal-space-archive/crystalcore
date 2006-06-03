@@ -10,6 +10,8 @@ The history order is reversed so that new features are at the top.
 	- Jorrit implemented the ammo hud element, including
 	  the ammo pack (using it will give extra ammo) and the
 	  weapon (firing it will decrease ammo).
+	- Jorrit renamed 'ammo' and 'health' properties to 'cc_ammo'
+	  and 'cc_health'.
 2-Jun-2006
 	- Jorrit added the notion of the 'cc_use' message. Using an
 	  item will send that message to the specific entity.
