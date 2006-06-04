@@ -3,6 +3,10 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+4-Jun-2006
+	- Jorrit implemented a three-line message system. This
+	  can show normal messages and errors from entities in
+	  the game.
 3-Jun-2006
 	- Jorrit implemented precaching for the preloaded model.
 	  That greatly improves perceived 'lagging' the first time

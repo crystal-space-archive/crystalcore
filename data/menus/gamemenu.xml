@@ -66,9 +66,6 @@
 		    <default propclass="pc(pcbillboard)" />
 		    <property id="propid(name)" value="crosshair" />
 	            <property id="propid(materialname)" value="crosshair" />
-	            <property id="propid(movable)" value="false" />
-	            <property id="propid(clickable)" value="false" />
-	            <property id="propid(restack)" value="false" />
 	            <property id="propid(width)" value="10000" />
 	            <property id="propid(height)" value="12000" />
 	            <property id="propid(x)" value="153600-5000" />
@@ -127,8 +124,146 @@
 		    <createentity name="hud_health" layer="blxml" behaviour="hud_health" />
 		    <createentity name="hud_ammo" layer="blxml" behaviour="hud_ammo" />
 		    <createentity name="hud_inv" layer="blxml" behaviour="hud_inv" />
+		    <createentity name="hud_msg" layer="blxml" behaviour="hud_msg" />
 		    <!-- <sound name="wind_flute" loop="true" />-->
 		</event>
+	    </script>
+
+	    <script name="hud_msg">
+	        <event name="init">
+		    <var name="msgcol" value="rgb(.3,.9,.2)" />
+		    <var name="errcol" value="rgb(1.0,0.0,0.0)" />
+
+	            <createpropclass name="pcbillboard" tag="line0" />
+		    <default propclass="pctag(pcbillboard,line0)" />
+		    <property id="propid(name)" value="hud_health" />
+	            <property id="propid(visible)" value="false" />
+	            <property id="propid(width)" value="65000" />
+	            <property id="propid(height)" value="10000" />
+	            <property id="propid(x)" value="15000" />
+	            <property id="propid(y)" value="45000" />
+	            <property id="propid(text_default_fg_color)" value="?msgcol" />
+	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
+	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
+
+	            <createpropclass name="pcbillboard" tag="line1" />
+		    <default propclass="pctag(pcbillboard,line1)" />
+		    <property id="propid(name)" value="hud_health" />
+	            <property id="propid(visible)" value="false" />
+	            <property id="propid(width)" value="65000" />
+	            <property id="propid(height)" value="10000" />
+	            <property id="propid(x)" value="15000" />
+	            <property id="propid(y)" value="55000" />
+	            <property id="propid(text_default_fg_color)" value="?msgcol" />
+	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
+	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
+
+	            <createpropclass name="pcbillboard" tag="line2" />
+		    <default propclass="pctag(pcbillboard,line2)" />
+		    <property id="propid(name)" value="hud_health" />
+	            <property id="propid(visible)" value="false" />
+	            <property id="propid(width)" value="65000" />
+	            <property id="propid(height)" value="10000" />
+	            <property id="propid(x)" value="15000" />
+	            <property id="propid(y)" value="65000" />
+	            <property id="propid(text_default_fg_color)" value="?msgcol" />
+	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
+	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
+
+	            <createpropclass name="pctimer" />
+		    <var name="msg_0" value="''" />
+		    <var name="color_0" value="?msgcol" />
+		    <var name="time_0" value="0" />
+		    <var name="msg_1" value="''" />
+		    <var name="color_1" value="?msgcol" />
+		    <var name="time_1" value="0" />
+		    <var name="msg_2" value="''" />
+		    <var name="color_2" value="?msgcol" />
+		    <var name="time_2" value="0" />
+		</event>
+
+		<!-- Find a empty message slot, or create one if all slots all full -->
+		<event name="find_msg_slot">
+		    <if eval="?msg[0]==''"> <return value="0" /> </if>
+		    <if eval="?msg[1]==''"> <return value="1" /> </if>
+		    <if eval="?msg[2]==''"> <return value="2" /> </if>
+		    <!-- No empty slots. Shift things up -->
+		    <var name="msg_0" value="?msg[1]" />
+		    <var name="color_0" value="?color[1]" />
+		    <var name="time_0" value="?time[1]" />
+		    <var name="msg_1" value="?msg[2]" />
+		    <var name="color_1" value="?color[2]" />
+		    <var name="time_1" value="?time[2]" />
+		    <return value="2" />
+		</event>
+
+		<!-- Show the messages -->
+		<event name="show_message">
+		    <default propclass="pctag(pcbillboard,line+@idx)" />
+		    <if eval="?msg[@idx]!=''">
+		        <property id="propid(text_fg_color)" value="?color[@idx]" />
+		        <property id="propid(text)" value="?msg[@idx]" />
+	                <property id="propid(visible)" value="true" />
+		        <action propclass="pc(pctimer)" id="actid(WakeUp)">
+			    <par id="parid(time)" value="100" />
+			    <par id="parid(repeat)" value="true" />
+		        </action>
+		    	<stop />
+		    </if>
+	            <property id="propid(visible)" value="false" />
+		</event>
+
+		<event name="show_messages">
+		    <action propclass="pc(pctimer)" id="actid(Clear)" />
+		    <expr eval="show_message(idx=0)" />
+		    <expr eval="show_message(idx=1)" />
+		    <expr eval="show_message(idx=2)" />
+		</event>
+
+		<!-- Remove a single message -->
+		<event name="remove_message">
+		    <lvar name="idx" value="@idx" />
+		    <while eval="#idx<2">
+		        <var name="msg_+#idx" value="?msg[#idx+1]" />
+		        <var name="color_+#idx" value="?color[#idx+1]" />
+		        <var name="time_+#idx" value="?time[#idx+1]" />
+			<lvar name="idx" value="#idx+1" />
+		    </while>
+		    <var name="msg_2" value="''" />
+		    <var name="color_2" value="?msgcol" />
+		    <var name="time_2" value="0" />
+		</event>
+
+		<event name="pctimer_wakeup">
+		    <lvar name="idx" value="0" />
+		    <while eval="#idx<3">
+		        <if eval="?msg[#idx]!=''">
+			    <var name="time_+#idx" value="?time[#idx]-1" />
+			    <if eval="?time[#idx]<=0">
+			        <expr eval="remove_message(idx=#idx)" />
+				<lvar name="idx" value="#idx-1" />
+			    </if>
+			</if>
+			<lvar name="idx" value="#idx+1" />
+		    </while>
+		    <call event="show_messages" />
+		</event>
+
+		<event name="cc_showmsg">
+		    <lvar name="idx" value="find_msg_slot()" />
+		    <var name="msg_+#idx" value="@msg" />
+		    <var name="color_+#idx" value="?msgcol" />
+		    <var name="time_+#idx" value="@time" />
+		    <call event="show_messages" />
+	        </event>
+
+		<event name="cc_showerror">
+		    <lvar name="idx" value="find_msg_slot()" />
+		    <var name="msg_+#idx" value="@msg" />
+		    <var name="color_+#idx" value="?errcol" />
+		    <var name="time_+#idx" value="@time" />
+		    <call event="show_messages" />
+	        </event>
 	    </script>
 
 	    <script name="hud_health">
@@ -137,9 +272,6 @@
 		    <default propclass="pc(pcbillboard)" />
 		    <property id="propid(name)" value="hud_health" />
 	            <property id="propid(materialname)" value="health_back" />
-	            <property id="propid(movable)" value="false" />
-	            <property id="propid(clickable)" value="false" />
-	            <property id="propid(restack)" value="false" />
 	            <property id="propid(width)" value="65000" />
 	            <property id="propid(height)" value="24000" />
 	            <property id="propid(x)" value="15000" />
@@ -154,9 +286,6 @@
 	            <createpropclass name="pcbillboard" tag="score" />
 		    <default propclass="pctag(pcbillboard,score)" />
 		    <property id="propid(name)" value="hud_health_score" />
-	            <property id="propid(movable)" value="false" />
-	            <property id="propid(clickable)" value="false" />
-	            <property id="propid(restack)" value="false" />
 	            <property id="propid(width)" value="65000" />
 	            <property id="propid(height)" value="24000" />
 	            <property id="propid(x)" value="15000" />
@@ -183,9 +312,6 @@
 		    <default propclass="pc(pcbillboard)" />
 		    <property id="propid(name)" value="hud_ammo" />
 	            <property id="propid(materialname)" value="health_back" />
-	            <property id="propid(movable)" value="false" />
-	            <property id="propid(clickable)" value="false" />
-	            <property id="propid(restack)" value="false" />
 	            <property id="propid(width)" value="65000" />
 	            <property id="propid(height)" value="24000" />
 	            <property id="propid(x)" value="307200-65000-15000" />
@@ -200,9 +326,6 @@
 	            <createpropclass name="pcbillboard" tag="score" />
 		    <default propclass="pctag(pcbillboard,score)" />
 		    <property id="propid(name)" value="hud_ammo_score" />
-	            <property id="propid(movable)" value="false" />
-	            <property id="propid(clickable)" value="false" />
-	            <property id="propid(restack)" value="false" />
 	            <property id="propid(width)" value="65000" />
 	            <property id="propid(height)" value="24000" />
 	            <property id="propid(x)" value="307200-65000-15000" />
@@ -230,9 +353,6 @@
 		    <default propclass="pctag(pcbillboard,inv+@n)" />
 		    <property id="propid(name)" value="hud_inv+@n" />
 	            <property id="propid(materialname)" value="health_back" />
-	            <property id="propid(movable)" value="false" />
-	            <property id="propid(clickable)" value="false" />
-	            <property id="propid(restack)" value="false" />
 	            <property id="propid(width)" value="34000" />
 	            <property id="propid(height)" value="23000" />
 	            <property id="propid(x)" value="100000+@n*38000" />
@@ -246,9 +366,6 @@
 		    <property id="propid(name)" value="hud_inv+@n" />
 	            <property id="propid(materialname)" value="bb+@fact" />
 	            <!--<property id="propid(materialname)" value="health_back" />-->
-	            <property id="propid(movable)" value="false" />
-	            <property id="propid(clickable)" value="false" />
-	            <property id="propid(restack)" value="false" />
 	            <property id="propid(width)" value="34000" />
 	            <property id="propid(height)" value="23000" />
 	            <property id="propid(x)" value="100000+@n*38000" />
@@ -343,7 +460,7 @@
 			    </if>
 			    <lvar name="i" value="#i+1" />
 			</while>
-			<print value="'The impossible happened in select_item!'" />
+			<expr eval="hud_msg::cc_showerror(msg='The impossible happened in select_item!',time=100)" />
 		    	<stop />
 		    </if>
 		    <!-- Item is no longer there. Find a new item to select -->
@@ -381,6 +498,8 @@
 		    <action id="actid(AddVelocity)">
 		        <par id="parid(velocity)" value="[0,-.1,0]" />
 		    </action>
+
+		    <expr eval="hud_msg::cc_showmsg(msg='Dropped item '+entname(#dropent),time=20)" />
 		</event>
 
 		<!-- Use the selected item -->
@@ -388,8 +507,10 @@
 		    <if eval="?li_count==0"> <call event="update_local_inventory" /> </if>
 		    <lvar name="cnt" value="?li_count" />
 		    <if eval="#cnt<=0 || !?inv_selected"> <stop /> </if>
-		    <print value="'Using item '+?inv_selected" />
 		    <lvar name="rc" value="(?inv_selected)::cc_use()" />
+		    <if eval="#rc==-1">
+		        <expr eval="hud_msg::cc_showerror(msg='You cannot use '+entname(?inv_selected)+' here!',time=20)" />
+		    </if>
 		    <if eval="#rc==1">
 		        <print value="'Removing item '+?inv_selected" />
 
