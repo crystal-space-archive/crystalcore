@@ -3,6 +3,8 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+5-Jun-2006
+	- Jorrit decreased the volume of the intro sounds.
 4-Jun-2006
 	- Jorrit implemented a three-line message system. This
 	  can show normal messages and errors from entities in
