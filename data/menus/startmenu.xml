@@ -46,7 +46,7 @@
 
 	    <script name="menu">
 	        <event name="init">
-		    <sound name="ccintro" loop="false" volume=".5" />
+		    <sound name="ccintro" loop="false" volume=".3" />
 		    <createentity name="background" layer="blxml" behaviour="menu_bg" />
 		    <createentity name="start_menu" layer="blxml" behaviour="start_menu" />
 		</event>
@@ -83,7 +83,7 @@
 		    <expr eval="(?container)::selectmenu(item=ent())" />
 		</event>
 	        <event name="pcbillboard_select">
-		    <sound name="slideout" loop="false" volume=".4" />
+		    <sound name="slideout" loop="false" volume=".3" />
 		    <expr eval="(?container)::closemenu(event=?event)" />
 		</event>
 	    </script>

@@ -85,10 +85,12 @@
 		        <par id="parid(trigger)" value="minus" />
 		        <par id="parid(command)" value="damage" />
 		    </action>
+		    <!--<var name="cc_ambientsound" value="sound(wind_flute,true,1.0)" />-->
 		</event>
 
 	        <event name="pccommandinput_escape1">
 		    <print value="escape" />
+		    <!--<sound_stop source="?cc_ambientsound" />-->
 		    <call entity="ent_gamemanager" event="cc_exitgame" />
 		</event>
 		<!-- @@@ For damage testing purposes -->
@@ -125,7 +127,6 @@
 		    <createentity name="hud_ammo" layer="blxml" behaviour="hud_ammo" />
 		    <createentity name="hud_inv" layer="blxml" behaviour="hud_inv" />
 		    <createentity name="hud_msg" layer="blxml" behaviour="hud_msg" />
-		    <!-- <sound name="wind_flute" loop="true" />-->
 		</event>
 	    </script>
 
