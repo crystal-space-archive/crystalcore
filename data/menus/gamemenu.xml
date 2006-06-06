@@ -85,12 +85,12 @@
 		        <par id="parid(trigger)" value="minus" />
 		        <par id="parid(command)" value="damage" />
 		    </action>
-		    <!--<var name="cc_ambientsound" value="sound(wind_flute,true,1.0)" />-->
+		    <var name="cc_ambientsound" value="sound(wind_flute,true,1.0)" />
 		</event>
 
 	        <event name="pccommandinput_escape1">
 		    <print value="escape" />
-		    <!--<sound_stop source="?cc_ambientsound" />-->
+		    <sound_stop source="?cc_ambientsound" />
 		    <call entity="ent_gamemanager" event="cc_exitgame" />
 		</event>
 		<!-- @@@ For damage testing purposes -->
