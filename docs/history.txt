@@ -9,6 +9,9 @@ The history order is reversed so that new features are at the top.
 	- Jorrit changed the inventory system so that when you
 	  return 2 from cc_use the object will be removed from the
 	  inventory but not destroyed.
+	- Jorrit added a 'notimplemented' menu in the start menu
+	  and also started work on a credits screen. This is not
+	  100% finished yet.
 6-Jun-2006
 	- Jorrit added ambient sound to the outdoor level.
 5-Jun-2006
