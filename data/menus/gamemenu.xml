@@ -509,15 +509,15 @@
 		    <if eval="#rc==-1">
 		        <expr eval="hud_msg::cc_showerror(msg='You cannot use '+entname(?inv_selected)+' here!',time=0)" />
 		    </if>
-		    <if eval="#rc==1">
-		        <print value="'Removing item '+?inv_selected" />
-
+		    <if eval="#rc>=1">
 		        <!-- Remove item from inventory and select a new item -->
 		        <lvar name="dropent" value="?inv_selected" />
 		        <inventory propclass="pc(ent_player,pcinventory)" />
 		        <inventory_rem child="#dropent" />
 			<call event="cc_inventorychange" />
-			<destroyentity name="#dropent" />
+			<if eval="#rc==1">
+			    <destroyentity name="#dropent" />
+		        </if>
 		    </if>
 		</event>
 
