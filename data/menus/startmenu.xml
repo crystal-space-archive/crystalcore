@@ -365,21 +365,24 @@
 
 		<event name="page1">
 		    <expr eval="msg(idx=0,msg='Credits Page 1')" />
-		    <expr eval="msg(idx=1,msg='    Jorrit Tyberghein: original creator and project manager')" />
-		    <expr eval="msg(idx=2,msg='        Responsible for CS, CEL, and main coding of')" />
-		    <expr eval="msg(idx=3,msg='        game logic. Main input on story and concepts.')" />
-		    <expr eval="msg(idx=4,msg='')" />
-		    <expr eval="msg(idx=5,msg='    Anders Wisur: art directory and main level creator.')" />
-		    <expr eval="msg(idx=6,msg='        Big input on story and concepts.')" />
-		    <expr eval="msg(idx=7,msg='        Created several in-game non-animated models.')" />
+		    <expr eval="msg(idx=1,msg='    Jorrit Tyberghein: original creator and project')" />
+		    <expr eval="msg(idx=2,msg='        manager of Crystal Core.')" />
+		    <expr eval="msg(idx=3,msg='        Responsible for CS, CEL, and main coding of')" />
+		    <expr eval="msg(idx=4,msg='        game logic. Main input on story and concepts.')" />
+		    <expr eval="msg(idx=5,msg='')" />
+		    <expr eval="msg(idx=6,msg='    Anders Wisur: art director and main level creator.')" />
+		    <expr eval="msg(idx=7,msg='        Big input on story and concepts.')" />
+		    <expr eval="msg(idx=8,msg='        Created several in-game non-animated models.')" />
 		</event>
 		<event name="page2">
 		    <expr eval="msg(idx=0,msg='Credits Page 2')" />
-		    <expr eval="msg(idx=1,msg='    Hakim Achterberg: many story contributions and ideas')" />
-		    <expr eval="msg(idx=2,msg='    Raymond Geerts: textures and sound effects')" />
-		    <expr eval="msg(idx=3,msg='    Alessandro Garosi: animated creastures')" />
-		    <expr eval="msg(idx=4,msg='    Amir Taaki: animated creastures')" />
-		    <expr eval="msg(idx=4,msg='    Arcane Falcon: concept art, weapons, animals and ship')" />
+		    <expr eval="msg(idx=1,msg='    Hakim Achterberg: many story contributions and')" />
+		    <expr eval="msg(idx=2,msg='        ideas.')" />
+		    <expr eval="msg(idx=3,msg='    Raymond Geerts: textures and sound effects')" />
+		    <expr eval="msg(idx=4,msg='    Alessandro Garosi: animated creastures')" />
+		    <expr eval="msg(idx=5,msg='    Amir Taaki: animated creastures')" />
+		    <expr eval="msg(idx=6,msg='    Arcane Falcon: concept art, weapons, animals')" />
+		    <expr eval="msg(idx=7,msg='        and ship')" />
 		</event>
 		<event name="page3">
 		    <expr eval="msg(idx=0,msg='Credits Page 3')" />
@@ -391,12 +394,13 @@
 		    <expr eval="msg(idx=1,msg='    Blender Team: creators of the wonderful Blender')" />
 		    <expr eval="msg(idx=2,msg='        modeller. Most models and levels were created')" />
 		    <expr eval="msg(idx=3,msg='        with Blender.')" />
-		    <expr eval="msg(idx=4,msg='    Pablo Martin: creator of the essential blender2crystal.')" />
-		    <expr eval="msg(idx=5,msg='        This gives us the all important connection between')" />
-		    <expr eval="msg(idx=6,msg='        Blender and Crystal Space.')" />
-		    <expr eval="msg(idx=7,msg='    Crystal Space Team: without Crystal Space this game')" />
-		    <expr eval="msg(idx=8,msg='         would simply not exist.')" />
-		    <expr eval="msg(idx=9,msg='    CEL Team')" />
+		    <expr eval="msg(idx=4,msg='    Pablo Martin: creator of the essential')" />
+		    <expr eval="msg(idx=5,msg='        blender2crystal exporter tool. This gives us the')" />
+		    <expr eval="msg(idx=6,msg='        all important connection between Blender and')" />
+		    <expr eval="msg(idx=7,msg='        Crystal Space.')" />
+		    <expr eval="msg(idx=8,msg='    Crystal Space Team: without Crystal Space this game')" />
+		    <expr eval="msg(idx=9,msg='         would simply not exist.')" />
+		    <expr eval="msg(idx=10,msg='    CEL Team')" />
 		</event>
 
 	        <event name="pctimer_wakeup">
