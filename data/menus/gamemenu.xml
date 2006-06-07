@@ -81,10 +81,6 @@
 		        <par id="parid(trigger)" value="esc" />
 		        <par id="parid(command)" value="escape" />
 		    </action>
-		    <action id="actid(Bind)">
-		        <par id="parid(trigger)" value="minus" />
-		        <par id="parid(command)" value="damage" />
-		    </action>
 		    <var name="cc_ambientsound" value="sound(wind_flute,true,1.0)" />
 		</event>
 
@@ -92,13 +88,6 @@
 		    <print value="escape" />
 		    <sound_stop source="?cc_ambientsound" />
 		    <call entity="ent_gamemanager" event="cc_exitgame" />
-		</event>
-		<!-- @@@ For damage testing purposes -->
-	        <event name="pccommandinput_damage1">
-		    <print value="damage" />
-		    <call entity="ent_player" event="cc_damage">
-		    	<par id="parid(amount)" value="3" />
-		    </call>
 		</event>
 	    </script>
 
@@ -132,8 +121,10 @@
 
 	    <script name="hud_msg">
 	        <event name="init">
-		    <var name="msgcol" value="rgb(.3,.9,.2)" />
-		    <var name="errcol" value="rgb(1.0,0.0,0.0)" />
+		    <var name="cc_msgcol" value="rgb(.3,.9,.2)" />
+		    <var name="cc_errcol" value="rgb(1.0,0.0,0.0)" />
+		    <var name="cc_defaultmsgtime" value="int(config('CrystalCore.Message.MessageTime','20'))" />
+		    <var name="cc_defaulterrortime" value="int(config('CrystalCore.Message.ErrorTime','50'))" />
 
 	            <createpropclass name="pcbillboard" tag="line0" />
 		    <default propclass="pctag(pcbillboard,line0)" />
@@ -143,7 +134,7 @@
 	            <property id="propid(height)" value="10000" />
 	            <property id="propid(x)" value="15000" />
 	            <property id="propid(y)" value="45000" />
-	            <property id="propid(text_default_fg_color)" value="?msgcol" />
+	            <property id="propid(text_default_fg_color)" value="?cc_msgcol" />
 	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
 	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
 
@@ -155,7 +146,7 @@
 	            <property id="propid(height)" value="10000" />
 	            <property id="propid(x)" value="15000" />
 	            <property id="propid(y)" value="55000" />
-	            <property id="propid(text_default_fg_color)" value="?msgcol" />
+	            <property id="propid(text_default_fg_color)" value="?cc_msgcol" />
 	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
 	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
 
@@ -167,19 +158,19 @@
 	            <property id="propid(height)" value="10000" />
 	            <property id="propid(x)" value="15000" />
 	            <property id="propid(y)" value="65000" />
-	            <property id="propid(text_default_fg_color)" value="?msgcol" />
+	            <property id="propid(text_default_fg_color)" value="?cc_msgcol" />
 	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
 	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
 
 	            <createpropclass name="pctimer" />
 		    <var name="msg_0" value="''" />
-		    <var name="color_0" value="?msgcol" />
+		    <var name="color_0" value="?cc_msgcol" />
 		    <var name="time_0" value="0" />
 		    <var name="msg_1" value="''" />
-		    <var name="color_1" value="?msgcol" />
+		    <var name="color_1" value="?cc_msgcol" />
 		    <var name="time_1" value="0" />
 		    <var name="msg_2" value="''" />
-		    <var name="color_2" value="?msgcol" />
+		    <var name="color_2" value="?cc_msgcol" />
 		    <var name="time_2" value="0" />
 		</event>
 
@@ -231,7 +222,7 @@
 			<lvar name="idx" value="#idx+1" />
 		    </while>
 		    <var name="msg_2" value="''" />
-		    <var name="color_2" value="?msgcol" />
+		    <var name="color_2" value="?cc_msgcol" />
 		    <var name="time_2" value="0" />
 		</event>
 
@@ -253,16 +244,22 @@
 		<event name="cc_showmsg">
 		    <lvar name="idx" value="find_msg_slot()" />
 		    <var name="msg_+#idx" value="@msg" />
-		    <var name="color_+#idx" value="?msgcol" />
-		    <var name="time_+#idx" value="@time" />
+		    <var name="color_+#idx" value="?cc_msgcol" />
+		    <if eval="@time==0">
+		        <true> <var name="time_+#idx" value="?cc_defaultmsgtime" /> </true>
+		        <false> <var name="time_+#idx" value="@time" /> </false>
+		    </if>
 		    <call event="show_messages" />
 	        </event>
 
 		<event name="cc_showerror">
 		    <lvar name="idx" value="find_msg_slot()" />
 		    <var name="msg_+#idx" value="@msg" />
-		    <var name="color_+#idx" value="?errcol" />
-		    <var name="time_+#idx" value="@time" />
+		    <var name="color_+#idx" value="?cc_errcol" />
+		    <if eval="@time==0">
+		        <true> <var name="time_+#idx" value="?cc_defaulterrortime" /> </true>
+		        <false> <var name="time_+#idx" value="@time" /> </false>
+		    </if>
 		    <call event="show_messages" />
 	        </event>
 	    </script>
@@ -500,7 +497,7 @@
 		        <par id="parid(velocity)" value="[0,-.1,0]" />
 		    </action>
 
-		    <expr eval="hud_msg::cc_showmsg(msg='Dropped item '+entname(#dropent),time=20)" />
+		    <expr eval="hud_msg::cc_showmsg(msg='Dropped item '+entname(#dropent),time=0)" />
 		</event>
 
 		<!-- Use the selected item -->
@@ -510,7 +507,7 @@
 		    <if eval="#cnt<=0 || !?inv_selected"> <stop /> </if>
 		    <lvar name="rc" value="(?inv_selected)::cc_use()" />
 		    <if eval="#rc==-1">
-		        <expr eval="hud_msg::cc_showerror(msg='You cannot use '+entname(?inv_selected)+' here!',time=20)" />
+		        <expr eval="hud_msg::cc_showerror(msg='You cannot use '+entname(?inv_selected)+' here!',time=0)" />
 		    </if>
 		    <if eval="#rc==1">
 		        <print value="'Removing item '+?inv_selected" />

@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+7-Jun-2006
+	- Jorrit made the default message and default error timeout
+	  configurable in crystalcore.cfg.
 6-Jun-2006
 	- Jorrit added ambient sound to the outdoor level.
 5-Jun-2006
