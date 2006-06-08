@@ -46,7 +46,10 @@
 
 	    <script name="menu">
 	        <event name="init">
-		    <sound name="ccintro" loop="false" volume=".3" />
+		    <var name="cc_uivol" value="float(config('CrystalCore.Sound.UserInterface.Volume', '0.3'))" />
+		    <if eval="?cc_uivol>0.01">
+		        <sound name="ccintro" loop="false" volume="?cc_uivol" />
+		    </if>
 		    <createentity name="background" layer="blxml" behaviour="menu_bg" />
 		    <createentity name="start_menu" layer="blxml" behaviour="start_menu" />
 		</event>
@@ -83,7 +86,9 @@
 		    <expr eval="(?container)::selectmenu(item=ent())" />
 		</event>
 	        <event name="pcbillboard_select">
-		    <sound name="slideout" loop="false" volume=".3" />
+		    <if eval="?menu.cc_uivol>0.01">
+		      <sound name="slideout" loop="false" volume="?menu.cc_uivol" />
+		    </if>
 		    <expr eval="(?container)::closemenu(event=?event)" />
 		</event>
 	    </script>

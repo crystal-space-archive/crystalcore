@@ -5,6 +5,14 @@ The history order is reversed so that new features are at the top.
 
 8-Jun-2006
 	- Jorrit added loading of pcprojectile property class.
+	- Jorrit added four configuration values for sound volume
+	  to crystalcore.cfg:
+		Music.Volume for music volume.
+		UserInterface.Volume for user interface elements.
+		GameEffects.Volume for game effects.
+		GameAmbient.Volume for in game ambient.
+	  If the volume is very low the sound will not be played
+	  to save processing power.
 7-Jun-2006
 	- Jorrit made the default message and default error timeout
 	  configurable in crystalcore.cfg.
