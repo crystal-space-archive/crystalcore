@@ -3,6 +3,8 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+8-Jun-2006
+	- Jorrit added loading of pcprojectile property class.
 7-Jun-2006
 	- Jorrit made the default message and default error timeout
 	  configurable in crystalcore.cfg.

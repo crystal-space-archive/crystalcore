@@ -710,6 +710,8 @@ bool CrystalCore::Application ()
     return ReportError ("Error loading inventory factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.characteristics"))
     return ReportError ("Error loading characteristics factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.projectile"))
+    return ReportError ("Error loading projectile factory!");
 
   // Here we create an instance of our own behaviour layer and register
   // that to the physical layer.
