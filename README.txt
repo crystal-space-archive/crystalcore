@@ -70,22 +70,7 @@ in the crystalcore/mk/msvc directory.
 
 3. Usage
 
-Before running Crystal Core you need to get the data files from:
-
-  http://www.crystalspace3d.org/support/crystalcore/
-
-The following files must be downloaded and placed in the appropriate folder:
-
-         textures.zip -> crystalcore/data/levels
-  cc_comcenter_in.zip -> crystalcore/data/levels
-        cc_ground.zip -> crystalcore/data/levels
-   cc_ground_terr.zip -> crystalcore/data/levels
-           cc_lab.zip -> crystalcore/data/levels
-         entities.zip -> crystalcore/data
-           models.zip -> crystalcore/data
-    game_textures.zip -> crystalcore/data
-
-In addition to that you must also check out the SVN repository from
+Before running Crystal Core you need to get the data files from
 https://www.crystalspace3d.org/svn/cc and then point the environment
 variable CCDATA to the cc/trunk/art directory. Use this command
 to check out the SVN repository:
