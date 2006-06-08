@@ -275,6 +275,7 @@
 	        <event name="init">
 		    <super />
 		    <expr eval="createitem(text='START',event=cc_startgame)" />
+		    <expr eval="createitem(text='TEST',event=cc_starttest)" />
 		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
 		</event>
 	    </script>

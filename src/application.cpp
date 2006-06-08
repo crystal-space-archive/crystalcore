@@ -75,6 +75,7 @@
 #include "screens/screen.h"
 #include "screens/startscreen.h"
 #include "screens/gamescreen.h"
+#include "screens/testscreen.h"
 
 //------------------------------------------------------------------------
 
@@ -757,6 +758,9 @@ bool CrystalCore::Application ()
   ccGameScreen* game_screen = new ccGameScreen (this);
   screenmanager->RegisterScreen (game_screen);
   game_screen->DecRef ();
+  ccTestScreen* test_screen = new ccTestScreen (this);
+  screenmanager->RegisterScreen (test_screen);
+  test_screen->DecRef ();
 
   // Activate the start menu.
   if (!screenmanager->ActivateScreen ("ccStartScreen"))

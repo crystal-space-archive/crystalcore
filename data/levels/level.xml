@@ -1,75 +1,16 @@
 <level name="test" description="Crystal Core Game Level">
-    <mount vfs="/cc/comcenter_in" real="$*data$/levels$/cc_comcenter_in.zip" />
-    <mount vfs="/cc/ground" real="$*data$/levels$/cc_ground.zip" />
-    <mount vfs="/cc/ground_terr" real="$*data$/levels$/cc_ground_terr.zip" />
-    <mount vfs="/cc/lab" real="$*data$/levels$/cc_lab.zip" />
-    <mount vfs="/cc/textures" real="$*data$/levels$/textures.zip" />
-    <region name="test">
+    <region name="lab_in1">
     	<map
-		name="test"
-		path="/cc/testlevel"
-		file="world" />
-    	<map
-		name="entities"
-		path="/cc/testlevel"
-		file="entities" />
-    </region>
-    <region name="terrainf">
-    	<map
-		name="terrainf"
-		path="/lev/terrainf"
+		name="lab_in1"
+		path="/cc/lab_in1"
 		file="world" />
     </region>
-    <region name="comcenter_in">
-    	<map
-		name="entities_comcenter_in"
-		path="/cc/entities"
-		file="cc_comcenter_in_entities.xml" />
-    	<map
-		name="world_comcenter_in"
-		path="/cc/comcenter_in"
-		file="world" />
-    </region>
-    <region name="ground">
-    	<map
-		name="entities_ground"
-		path="/cc/entities"
-		file="cc_ground_entities.xml" />
-    	<map
-		name="world_ground_terr"
-		path="/cc/ground_terr"
-		file="world" />
-    	<map
-		name="world_ground"
-		path="/cc/ground"
-		file="world" />
-    </region>
-    <region name="lab">
-    	<map
-		name="entities_lab"
-		path="/cc/entities"
-		file="cc_lab_entities.xml" />
-    	<map
-		name="world_lab"
-		path="/cc/lab"
-		file="world" />
-    </region>
-    <zone name="zone_out">
-    	<region>ground</region>
-    	<region>lab</region>
-    </zone>
-    <zone name="zone_comcenter">
-    	<region>comcenter_in</region>
-    </zone>
-    <zone name="zone_test">
-    	<region>test</region>
-    </zone>
-    <zone name="zone_terrainf">
-    	<region>terrainf</region>
+    <zone name="zone_lab_in1">
+    	<region>lab_in1</region>
     </zone>
     <start>
-    	<region>test</region>
-	<name>Camera</name>
+    	<region>lab_in1</region>
+	<name>Camera.002</name>
     </start>
     <!--<start>
     	<region>comcenter_in</region>

@@ -48,6 +48,7 @@ ccBehaviourGameManager::ccBehaviourGameManager (
 	ccBehaviourBase (bl, entity)
 {
   id_cc_startgame = pl->FetchStringID ("cc_startgame");
+  id_cc_starttest = pl->FetchStringID ("cc_starttest");
   id_cc_exitgame = pl->FetchStringID ("cc_exitgame");
   id_cc_exit = pl->FetchStringID ("cc_exit");
   id_cc_areadamage = pl->FetchStringID ("cc_areadamage");
@@ -83,6 +84,13 @@ bool ccBehaviourGameManager::SendMessage (csStringID msg_id,
     printf ("################ Activating Game Screen #################\n");
     fflush (stdout);
     app->GetScreenManager ()->ActivateScreen ("ccGameScreen");
+    return true;
+  }
+  else if (msg_id == id_cc_starttest)
+  {
+    printf ("################ Activating Game Test Screen #################\n");
+    fflush (stdout);
+    app->GetScreenManager ()->ActivateScreen ("ccTestScreen");
     return true;
   }
   else if (msg_id == id_cc_exitgame)

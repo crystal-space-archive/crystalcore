@@ -13,6 +13,9 @@ The history order is reversed so that new features are at the top.
 		GameAmbient.Volume for in game ambient.
 	  If the volume is very low the sound will not be played
 	  to save processing power.
+	- Jorrit extended the start menu with a 'TEST' and 'START'
+	  game option. 'TEST' will load the current test level while
+	  'START' will load the real game data.
 7-Jun-2006
 	- Jorrit made the default message and default error timeout
 	  configurable in crystalcore.cfg.
