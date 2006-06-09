@@ -11,6 +11,13 @@ The history order is reversed so that new features are at the top.
 	      - Hardware shadows
 	  This corresponds to the CrystalCore.LevelQuality
 	  setting in crystalcore.cfg.
+	- Jorrit made the quality setting actually work (at least
+	  for low and moderate quality). It requires the following
+	  construction in all maps:
+		<renderloop variable="renderloop">
+		    <condition value="low">std_rloop_standard</condition>
+		    <default>std_rloop_diffuse</default>
+	        </renderloop>
 8-Jun-2006
 	- Jorrit added loading of pcprojectile property class.
 	- Jorrit added four configuration values for sound volume

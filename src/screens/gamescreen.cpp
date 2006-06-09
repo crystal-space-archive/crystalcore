@@ -23,6 +23,7 @@
 // CS Includes
 #include "iutil/cmdline.h"
 #include "iutil/cfgmgr.h"
+#include "iengine/sharevar.h"
 
 // CEL Includes
 
@@ -31,6 +32,19 @@
 
 bool ccGameScreen::Activate ()
 {
+  // Set level quality in the 'renderloop' variable.
+  iSharedVariableList* vars = cc->GetEngine ()->GetVariableList ();
+  csRef<iSharedVariable> var_renderloop = vars->FindByName ("renderloop");
+  if (!var_renderloop)
+  {
+    var_renderloop = vars->New ();
+    vars->Add (var_renderloop);
+    var_renderloop->SetName ("renderloop");
+  }
+  csString quality = cc->GetAppCfg ()->GetStr ("CrystalCore.LevelQuality", "moderate");
+  var_renderloop->SetString (quality);
+  printf ("Using quality '%s'\n", quality.GetData ()); fflush (stdout);
+
   // First we check if there is a level file given on the commandline. If
   // yes then we use that. Otherwise we use the level file as given
   // in the 'CrystalCore.DefaultLevel' config. Note that the default level
