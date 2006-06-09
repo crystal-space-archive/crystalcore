@@ -28,6 +28,26 @@
 	    <file>/cc/menu_textures/led_green_on.png</file>
 	    <keepimage />
         </texture>
+        <texture name="input_left">
+	    <file>/cc/menu_textures/input_left.png</file>
+	    <keepimage />
+        </texture>
+        <texture name="input_right">
+	    <file>/cc/menu_textures/input_right.png</file>
+	    <keepimage />
+        </texture>
+        <texture name="input_mid">
+	    <file>/cc/menu_textures/input_mid.png</file>
+	    <keepimage />
+        </texture>
+        <texture name="input_mid_slider_off">
+	    <file>/cc/menu_textures/input_mid_slider_off.png</file>
+	    <keepimage />
+        </texture>
+        <texture name="input_mid_slider_on">
+	    <file>/cc/menu_textures/input_mid_slider_on.png</file>
+	    <keepimage />
+        </texture>
     </textures>
     <materials>
         <material name="menu_outside"> <texture>menu_outside</texture> </material>
@@ -37,6 +57,11 @@
         <material name="menu_item_hit"> <texture>menu_item_hit</texture> </material>
         <material name="hitbutton_def"> <texture>hitbutton_def</texture> </material>
         <material name="hitbutton_hit"> <texture>hitbutton_hit</texture> </material>
+        <material name="input_left"> <texture>input_left</texture> </material>
+        <material name="input_right"> <texture>input_right</texture> </material>
+        <material name="input_mid"> <texture>input_mid</texture> </material>
+        <material name="input_mid_slider_off"> <texture>input_mid_slider_off</texture> </material>
+        <material name="input_mid_slider_on"> <texture>input_mid_slider_on</texture> </material>
     </materials>
     <sounds>
     	<sound name="ccintro" file="/cc/menu_sounds/cclogo_sfx.ogg" mode3d="disable" />
@@ -102,6 +127,152 @@
 		      <sound name="slideout" loop="false" volume="?menu.cc_uivol" />
 		    </if>
 		    <expr eval="(?container)::closemenu(event=?event)" />
+		</event>
+	    </script>
+
+	    <!-- A slider on the right side -->
+	    <script name="menu_slider">
+	        <event name="init">
+		    <lvar name="x1" value="95000" />
+		    <lvar name="x2" value="#x1+30000" />
+		    <lvar name="x3" value="#x2+14000" />
+		    <lvar name="x4" value="#x3+90000" />
+		    <lvar name="x5" value="#x4+20000" />
+		    <var name="slideleft" value="#x2+5000" />
+		    <var name="slideright" value="#x5-23000" />
+
+	            <createpropclass name="pcbillboard" tag="text" />
+		    <default propclass="pctag(pcbillboard,text)" />
+		    <property id="propid(name)" value="item" />
+	            <property id="propid(x)" value="#x1" />
+	            <property id="propid(width)" value="30000" />
+	            <property id="propid(height)" value="14000" />
+
+	            <createpropclass name="pcbillboard" tag="mid" />
+		    <default propclass="pctag(pcbillboard,mid)" />
+		    <property id="propid(name)" value="item" />
+	            <property id="propid(materialname)" value="input_mid" />
+	            <property id="propid(x)" value="#x3" />
+	            <property id="propid(width)" value="91000" />
+	            <property id="propid(height)" value="14000" />
+
+	            <createpropclass name="pcbillboard" tag="left" />
+		    <default propclass="pctag(pcbillboard,left)" />
+		    <property id="propid(name)" value="item" />
+	            <property id="propid(materialname)" value="input_left" />
+	            <property id="propid(x)" value="#x2" />
+	            <property id="propid(width)" value="14400" />
+	            <property id="propid(height)" value="14000" />
+
+	            <createpropclass name="pcbillboard" tag="right" />
+		    <default propclass="pctag(pcbillboard,right)" />
+		    <property id="propid(name)" value="item" />
+	            <property id="propid(materialname)" value="input_right" />
+	            <property id="propid(x)" value="#x4" />
+	            <property id="propid(width)" value="14400" />
+	            <property id="propid(height)" value="14000" />
+
+	            <createpropclass name="pcbillboard" tag="slider" />
+		    <default propclass="pctag(pcbillboard,slider)" />
+		    <property id="propid(name)" value="item" />
+		    <property id="propid(movable)" value="true" />
+		    <property id="propid(clickable)" value="true" />
+		    <property id="propid(sendmove)" value="true" />
+	            <property id="propid(materialname)" value="input_mid_slider_off" />
+	            <property id="propid(x)" value="?slideleft" />
+	            <property id="propid(width)" value="10000" />
+	            <property id="propid(height)" value="14000" />
+
+	            <createpropclass name="pcbillboard" tag="value" />
+		    <default propclass="pctag(pcbillboard,value)" />
+		    <property id="propid(name)" value="item" />
+	            <property id="propid(x)" value="#x5" />
+	            <property id="propid(width)" value="30000" />
+	            <property id="propid(height)" value="14000" />
+	            <property id="propid(text_font_size)" value="background::calc_font_size_bigger()" />
+	            <property id="propid(text_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
+		    <property id="propid(text_offset)" value="[1000,1000]" />
+		</event>
+
+		<!--
+		  Setup this item:
+		    @y is the y location of the menu item.
+		    @text the text to show on the left
+		    @config is the name of the config option that is controlled with this.
+		    @min minimum value for slider
+		    @max maximum value for slider
+		    @scale is how much to scale the value next to slider
+		  -->
+	        <event name="setup">
+		    <default propclass="pctag(pcbillboard,text)" />
+	            <property id="propid(y)" value="@y" />
+		    <default propclass="pctag(pcbillboard,left)" />
+	            <property id="propid(y)" value="@y" />
+		    <default propclass="pctag(pcbillboard,mid)" />
+	            <property id="propid(y)" value="@y" />
+		    <default propclass="pctag(pcbillboard,right)" />
+	            <property id="propid(y)" value="@y" />
+		    <default propclass="pctag(pcbillboard,value)" />
+	            <property id="propid(y)" value="@y" />
+		    <default propclass="pctag(pcbillboard,slider)" />
+	            <property id="propid(y)" value="@y" />
+
+		    <var name="y" value="@y" />
+		    <var name="config" value="@config" />
+		    <var name="min" value="@min" />
+		    <var name="max" value="@max" />
+		    <var name="scale" value="@scale" />
+
+		    <default propclass="pctag(pcbillboard,text)" />
+		    <property id="propid(text)" value="@text" />
+		    <property id="propid(text_offset)" value="[2000,1000]" />
+		    <lvar name="value" value="float(config(@config,'0.0'))" />
+
+		    <default propclass="pctag(pcbillboard,value)" />
+		    <lvar name="showval" value="#value*?scale" />
+		    <if eval="#showval<0"> <lvar name="showval" value="#showval-1" /> </if>
+		    <property id="propid(text)" value="int(#showval+.5)" />
+
+		    <default propclass="pctag(pcbillboard,slider)" />
+		    <var name="factor" value="(?slideright-?slideleft) / (?max-?min)" />
+	            <property id="propid(x)" value="?slideleft+(#value-?min)*?factor" />
+		</event>
+
+		<event name="calcvalue">
+		    <default propclass="pctag(pcbillboard,slider)" />
+	            <property id="propid(y)" value="?y" />
+		    <lvar name="x" value="property(propid(x))" />
+		    <if eval="#x<?slideleft"> <lvar name="x" value="?slideleft" /> </if>
+		    <if eval="#x>?slideright"> <lvar name="x" value="?slideright" /> </if>
+	            <property id="propid(x)" value="#x" />
+		    <lvar name="value" value="(float(#x-?slideleft)) / ?factor + ?min" />
+		    <default propclass="pctag(pcbillboard,value)" />
+		    <lvar name="showval" value="#value*?scale" />
+		    <if eval="#showval<0"> <lvar name="showval" value="#showval-1" /> </if>
+		    <property id="propid(text)" value="int(#showval+.5)" />
+		    <config_set key="?config" value="#value" />
+		    <config_save />
+		</event>
+
+	        <event name="pcbillboard_select">
+		    <default propclass="pctag(pcbillboard,slider)" />
+		    <property id="propid(materialnamefast)" value="input_mid_slider_on" />
+		    <call event="calcvalue" />
+		</event>
+	        <event name="pcbillboard_move">
+		    <default propclass="pctag(pcbillboard,slider)" />
+		    <property id="propid(materialnamefast)" value="input_mid_slider_on" />
+		    <call event="calcvalue" />
+		</event>
+	        <event name="pcbillboard_unselect">
+		    <default propclass="pctag(pcbillboard,slider)" />
+		    <property id="propid(materialnamefast)" value="input_mid_slider_off" />
+		    <call event="calcvalue" />
+		</event>
+	        <event name="pcbillboard_moveaway">
+		    <default propclass="pctag(pcbillboard,slider)" />
+		    <property id="propid(materialnamefast)" value="input_mid_slider_off" />
+		    <call event="calcvalue" />
 		</event>
 	    </script>
 
@@ -238,12 +409,31 @@
 		</event>
 
 		<!--
+		  Create a slider.
+		      @config is the name of the config item
+		      @text is the text
+		      @min is the minimum value
+		      @max is the maximum value
+		      @scale is the value scale
+		  -->
+		<event name="createslider">
+		    <lvar name="ent" value="'s'+?menu_ent" />
+		    <createentity name="#ent" layer="blxml" behaviour="menu_slider" />
+		    <expr eval="(#ent)::setup(y=?rightmenu_y,config=@config,text=@text,min=@min,max=@max,scale=@scale)" />
+		    <var name="rightmenu_y" value="?rightmenu_y+15000" />
+		    <var name="menu_ent" value="?menu_ent+1" />
+		    <inventory propclass="pc(ent(),pcinventory)" />
+		    <inventory_add child="#ent" />
+		    <var entity="#ent" name="container" value="ent()" />
+		</event>
+
+		<!--
 		  Create a push button with several options.
 		  Returns the entity.
 		      @config is the name of the config item
 		  -->
 		<event name="createoptionbutton">
-		    <lvar name="ent" value="'m'+?menu_ent" />
+		    <lvar name="ent" value="'o'+?menu_ent" />
 		    <createentity name="#ent" layer="blxml" behaviour="menu_optionbutton" />
 		    <expr eval="(#ent)::setup(y=?rightmenu_y,config=@config)" />
 		    <var name="rightmenu_y" value="?rightmenu_y+15000" />
@@ -295,7 +485,9 @@
 		        <lvar name="child" value="inventory_get(#c)" />
 			<lvar name="pcbb" value="pc(#child,pcbillboard)" />
 			<lvar name="y" value="property(#pcbb,propid(y))" />
-			<bb_move pc="#pcbb" x="-75000" y="#y" delta="500" />
+			<if eval="strsub(entname(#child),0,1)=='m'">
+			    <bb_move pc="#pcbb" x="-75000" y="#y" delta="500" />
+			</if>
 		    </while>
 		    <!-- If we have a MENU_ event then we also slide away the background -->
 		    <if eval="strsub(@event,0,5)=='MENU_'">
@@ -401,9 +593,9 @@
 	        <event name="init">
 		    <super />
 		    <expr eval="createitem(text='SYSTEM',event=MENU_notimplemented_menu)" />
-		    <expr eval="createitem(text='CONTROLS',event=MENU_notimplemented_menu)" />
+		    <expr eval="createitem(text='CONTROLS',event=MENU_controls_menu)" />
 		    <expr eval="createitem(text='DISPLAY',event=MENU_display_menu)" />
-		    <expr eval="createitem(text='SOUND',event=MENU_notimplemented_menu)" />
+		    <expr eval="createitem(text='SOUND',event=MENU_sound_menu)" />
 		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
 		</event>
 	    </script>
@@ -422,19 +614,39 @@
 		</event>
 	    </script>
 
+	    <script name="controls_menu">
+		<superscript name="menu_container" />
+	        <event name="init">
+		    <super />
+		    <expr eval="createitem(text='BACK',event=MENU_settings_menu)" />
+		    <expr eval="createslider(config='CrystalCore.MalePlayer.firstperson.SpringCoef',text='Spring',min=0.0,max=30.0,scale=1.0)" />
+		    <expr eval="createslider(config='CrystalCore.MalePlayer.firstperson.DampeningCoef',text='Dampen',min=0.0,max=1.0,scale=10.0)" />
+		    <expr eval="createslider(config='CrystalCore.MalePlayer.firstperson.SpringLength',text='SprLen',min=0.0,max=0.1,scale=100.0)" />
+		    <expr eval="createslider(config='CrystalCore.MalePlayer.firstperson.Pitch',text='Pitch',min=-1.0,max=1.0,scale=10.0)" />
+		</event>
+	    </script>
+
+	    <script name="sound_menu">
+		<superscript name="menu_container" />
+	        <event name="init">
+		    <super />
+		    <expr eval="createitem(text='BACK',event=MENU_settings_menu)" />
+		    <expr eval="createslider(config='CrystalCore.Sound.Music.Volume',text='Music',min=0.0,max=1.0,scale=10.0)" />
+		    <expr eval="createslider(config='CrystalCore.Sound.UserInterface.Volume',text='UI',min=0.0,max=1.0,scale=10.0)" />
+		    <expr eval="createslider(config='CrystalCore.Sound.GameEffects.Volume',text='FX',min=0.0,max=1.0,scale=10.0)" />
+		    <expr eval="createslider(config='CrystalCore.Sound.GameAmbient.Volume',text='Ambient',min=0.0,max=1.0,scale=10.0)" />
+		</event>
+	    </script>
+
 	    <script name="display_menu">
 		<superscript name="menu_container" />
 	        <event name="init">
 		    <super />
-		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='BACK',event=MENU_settings_menu)" />
 		    <lvar name="ent" value="createoptionbutton(config='CrystalCore.LevelQuality')" />
 		    <expr eval="(#ent)::addoption(text='Software lighting, low requirements',value='low')" />
 		    <expr eval="(#ent)::addoption(text='Hardware lighting, moderate requirements',value='moderate')" />
 		    <expr eval="(#ent)::addoption(text='Hardware shadows, high requirements',value='high')" />
-		</event>
-
-		<event name="destroymenu">
-		    <super />
 		</event>
 	    </script>
 
@@ -568,22 +780,21 @@
 	    <script name="menu_bg">
 		<event name="calc_font_size">
 		    <lvar name="sw" value="scr_width()" />
-		    <if eval="#sw<=640">
-		    	<return value="12.0" />
-		    </if>
-		    <if eval="#sw<=800">
-		    	<return value="15.0" />
-		    </if>
-		    <if eval="#sw<=1024">
-		    	<return value="20.0" />
-		    </if>
-		    <if eval="#sw<=1280">
-		    	<return value="25.0" />
-		    </if>
-		    <if eval="#sw<=1600">
-		    	<return value="30.0" />
-		    </if>
+		    <if eval="#sw<=640"> <return value="12.0" /> </if>
+		    <if eval="#sw<=800"> <return value="15.0" /> </if>
+		    <if eval="#sw<=1024"> <return value="20.0" /> </if>
+		    <if eval="#sw<=1280"> <return value="25.0" /> </if>
+		    <if eval="#sw<=1600"> <return value="30.0" /> </if>
 		    <return value="35.0" />
+		</event>
+		<event name="calc_font_size_bigger">
+		    <lvar name="sw" value="scr_width()" />
+		    <if eval="#sw<=640"> <return value="18.0" /> </if>
+		    <if eval="#sw<=800"> <return value="20.0" /> </if>
+		    <if eval="#sw<=1024"> <return value="25.0" /> </if>
+		    <if eval="#sw<=1280"> <return value="30.0" /> </if>
+		    <if eval="#sw<=1600"> <return value="35.0" /> </if>
+		    <return value="40.0" />
 		</event>
 
 	        <event name="init">

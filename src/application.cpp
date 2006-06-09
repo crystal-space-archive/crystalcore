@@ -92,7 +92,7 @@ CrystalCore::~CrystalCore ()
 }
 
 // Convenience function to get a csVector3 from a config file.
-static csVector3 GetConfigVector (csConfigAccess& config,
+static csVector3 GetConfigVector (iConfigManager* config,
 	const char* key, const char* def)
 {
   csVector3 v;
@@ -153,14 +153,9 @@ void CrystalCore::Bind (iPcCommandInput* pcinput, const char* cfg,
   }
 }
 
-bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
+bool CrystalCore::CreatePlayer (const char* playername,
 	const char* level_entityname)
 {
-  // First we add our configuration file to the system.
-  // After doing this we can get the values from that file.
-  csConfigAccess config;
-  config.AddConfig (object_reg, configname);
-
   // Now we construct the first part of our config name which is based
   // on the playername.
   csString cfgkey = "CrystalCore.";
@@ -169,7 +164,7 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
 
   // Create our player entity.
   player = pl->CreateEntity ("ent_player", bl,
-  	config->GetStr (cfgkey+"Behaviour", "cc_player"),
+  	app_cfg->GetStr (cfgkey+"Behaviour", "cc_player"),
 	"pcdefaultcamera",	// The player has a camera.
 	"pcmesh",		// This is the mesh for the player.
 	"pclinearmovement",	// Movement system property class.
@@ -183,10 +178,10 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
 
   // Set some settings.
   ccBehaviourPlayer* bbplay = (ccBehaviourPlayer*)(player->GetBehaviour ());
-  float max_pickuprange = config->GetFloat (cfgkey+"MaxPickupRange", 3.0f);
-  float max_targetrange = config->GetFloat (cfgkey+"MaxTargetRange", 20.0f);
-  float hor_factor = config->GetFloat (cfgkey+"HorizontalMouseFactor", 0.7f);
-  float vert_factor = config->GetFloat (cfgkey+"VerticalMouseFactor", 0.6f);
+  float max_pickuprange = app_cfg->GetFloat (cfgkey+"MaxPickupRange", 3.0f);
+  float max_targetrange = app_cfg->GetFloat (cfgkey+"MaxTargetRange", 20.0f);
+  float hor_factor = app_cfg->GetFloat (cfgkey+"HorizontalMouseFactor", 0.7f);
+  float vert_factor = app_cfg->GetFloat (cfgkey+"VerticalMouseFactor", 0.6f);
   bbplay->SetPlayerSettings (max_pickuprange, max_targetrange,
   	hor_factor, vert_factor);
 
@@ -214,68 +209,68 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
 
   pccamera->SetMode (iPcDefaultCamera::firstperson);
   pccamera->SetSpringParameters (
-  	config->GetFloat (cfgkey+"firstperson.SpringCoef", 10.0f),
-  	config->GetFloat (cfgkey+"firstperson.DampeningCoef", 0.1f),
-  	config->GetFloat (cfgkey+"firstperson.SpringLength", 0.01f));
-  pccamera->SetPitch (config->GetFloat (cfgkey+"firstperson.Pitch", -0.4f));
+  	app_cfg->GetFloat (cfgkey+"firstperson.SpringCoef", 10.0f),
+  	app_cfg->GetFloat (cfgkey+"firstperson.DampeningCoef", 0.1f),
+  	app_cfg->GetFloat (cfgkey+"firstperson.SpringLength", 0.01f));
+  pccamera->SetPitch (app_cfg->GetFloat (cfgkey+"firstperson.Pitch", -0.4f));
 
   pccamera->SetMode (iPcDefaultCamera::thirdperson);
   pccamera->SetSpringParameters (
-  	config->GetFloat (cfgkey+"thirdperson.SpringCoef", 3.5f),
-  	config->GetFloat (cfgkey+"thirdperson.DampeningCoef", 0.25f),
-  	config->GetFloat (cfgkey+"thirdperson.SpringLength", 0.01f));
-  pccamera->SetPitch (config->GetFloat (cfgkey+"thirdperson.Pitch", -0.4f));
+  	app_cfg->GetFloat (cfgkey+"thirdperson.SpringCoef", 3.5f),
+  	app_cfg->GetFloat (cfgkey+"thirdperson.DampeningCoef", 0.25f),
+  	app_cfg->GetFloat (cfgkey+"thirdperson.SpringLength", 0.01f));
+  pccamera->SetPitch (app_cfg->GetFloat (cfgkey+"thirdperson.Pitch", -0.4f));
 
   pccamera->SetMode (iPcDefaultCamera::m64_thirdperson);
   pccamera->SetSpringParameters (
-  	config->GetFloat (cfgkey+"m64_thirdperson.SpringCoef", 3.5f),
-  	config->GetFloat (cfgkey+"m64_thirdperson.DampeningCoef", 0.25f),
-  	config->GetFloat (cfgkey+"m64_thirdperson.SpringLength", 0.01f));
+  	app_cfg->GetFloat (cfgkey+"m64_thirdperson.SpringCoef", 3.5f),
+  	app_cfg->GetFloat (cfgkey+"m64_thirdperson.DampeningCoef", 0.25f),
+  	app_cfg->GetFloat (cfgkey+"m64_thirdperson.SpringLength", 0.01f));
   pccamera->SetMinMaxCameraDistance (
-  	config->GetFloat (cfgkey+"m64_thirdperson.MinDistance", 2.0f),
-  	config->GetFloat (cfgkey+"m64_thirdperson.MaxDistance", 6.0f));
+  	app_cfg->GetFloat (cfgkey+"m64_thirdperson.MinDistance", 2.0f),
+  	app_cfg->GetFloat (cfgkey+"m64_thirdperson.MaxDistance", 6.0f));
   pccamera->SetTurnSpeed (
-  	config->GetFloat (cfgkey+"m64_thirdperson.TurnSpeed", 1.0f));
-  pccamera->SetPitch (config->GetFloat (cfgkey+"m64_thirdperson.Pitch", -0.4f));
+  	app_cfg->GetFloat (cfgkey+"m64_thirdperson.TurnSpeed", 1.0f));
+  pccamera->SetPitch (app_cfg->GetFloat (cfgkey+"m64_thirdperson.Pitch", -0.4f));
 
   pccamera->SetMode (iPcDefaultCamera::lara_thirdperson);
   pccamera->SetSpringParameters (
-  	config->GetFloat (cfgkey+"lara_thirdperson.SpringCoef", 3.5f),
-  	config->GetFloat (cfgkey+"lara_thirdperson.DampeningCoef", 0.25f),
-  	config->GetFloat (cfgkey+"lara_thirdperson.SpringLength", 0.01f));
+  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.SpringCoef", 3.5f),
+  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.DampeningCoef", 0.25f),
+  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.SpringLength", 0.01f));
   pccamera->SetMinMaxCameraDistance (
-  	config->GetFloat (cfgkey+"lara_thirdperson.MinDistance", 2.0f),
-  	config->GetFloat (cfgkey+"lara_thirdperson.MaxDistance", 6.0f));
+  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.MinDistance", 2.0f),
+  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.MaxDistance", 6.0f));
   pccamera->SetTurnSpeed (
-  	config->GetFloat (cfgkey+"lara_thirdperson.TurnSpeed", 1.0f));
+  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.TurnSpeed", 1.0f));
   pccamera->SetSwingCoef (
-  	config->GetFloat (cfgkey+"lara_thirdperson.SwingCoef", 0.7f));
-  pccamera->SetPitch (config->GetFloat (cfgkey+"lara_thirdperson.Pitch", -0.4f));
+  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.SwingCoef", 0.7f));
+  pccamera->SetPitch (app_cfg->GetFloat (cfgkey+"lara_thirdperson.Pitch", -0.4f));
 
   pccamera->SetMode (iPcDefaultCamera::freelook);
   pccamera->SetSpringParameters (
-  	config->GetFloat (cfgkey+"freelook.SpringCoef", 3.5f),
-  	config->GetFloat (cfgkey+"freelook.DampeningCoef", 0.25f),
-  	config->GetFloat (cfgkey+"freelook.SpringLength", 0.01f));
+  	app_cfg->GetFloat (cfgkey+"freelook.SpringCoef", 3.5f),
+  	app_cfg->GetFloat (cfgkey+"freelook.DampeningCoef", 0.25f),
+  	app_cfg->GetFloat (cfgkey+"freelook.SpringLength", 0.01f));
   pccamera->SetMinMaxCameraDistance (
-  	config->GetFloat (cfgkey+"freelook.MinDistance", 2.0f),
-  	config->GetFloat (cfgkey+"freelook.MaxDistance", 16.0f));
-  pccamera->SetPitch (config->GetFloat (cfgkey+"freelook.Pitch", -0.4f));
+  	app_cfg->GetFloat (cfgkey+"freelook.MinDistance", 2.0f),
+  	app_cfg->GetFloat (cfgkey+"freelook.MaxDistance", 16.0f));
+  pccamera->SetPitch (app_cfg->GetFloat (cfgkey+"freelook.Pitch", -0.4f));
 
   pccamera->SetFirstPersonOffset (
-  	GetConfigVector (config, cfgkey+"FirstPersonOffset", "0,1,0"));
+  	GetConfigVector (app_cfg, cfgkey+"FirstPersonOffset", "0,1,0"));
   pccamera->SetThirdPersonOffset (
-  	GetConfigVector (config, cfgkey+"ThirdPersonOffset", "0,1,3"));
+  	GetConfigVector (app_cfg, cfgkey+"ThirdPersonOffset", "0,1,3"));
 
-  pccamera->SetModeName (config->GetStr (cfgkey+"CameraMode", "thirdperson"));
+  pccamera->SetModeName (app_cfg->GetStr (cfgkey+"CameraMode", "thirdperson"));
 
   // Get the iPcMesh interface so we can load the right mesh
   // for our player.
   csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (player, iPcMesh);
-  pcmesh->SetPath (config->GetStr (cfgkey+"ModelPath", 0));
+  pcmesh->SetPath (app_cfg->GetStr (cfgkey+"ModelPath", 0));
   pcmesh->SetMesh (
-	config->GetStr (cfgkey+"ModelName", "box"),
-	config->GetStr (cfgkey+"ModelFile", "/cc/models/box"));
+	app_cfg->GetStr (cfgkey+"ModelName", "box"),
+	app_cfg->GetStr (cfgkey+"ModelFile", "/cc/models/box"));
   if (!pcmesh->GetMesh ())
     return ReportError (
     	"Error loading model! You can download the models from:\n"
@@ -290,25 +285,25 @@ bool CrystalCore::CreatePlayer (const char* playername, const char* configname,
   csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (player,
   	iPcLinearMovement);
   pclinmove->InitCD (
-  	GetConfigVector (config, cfgkey+"Body", "0.5,0.8,0.5"),
-  	GetConfigVector (config, cfgkey+"Legs", "0.5,0.4,0.5"),
-  	GetConfigVector (config, cfgkey+"Offset", "0,0,0"));
+  	GetConfigVector (app_cfg, cfgkey+"Body", "0.5,0.8,0.5"),
+  	GetConfigVector (app_cfg, cfgkey+"Legs", "0.5,0.4,0.5"),
+  	GetConfigVector (app_cfg, cfgkey+"Offset", "0,0,0"));
 
   // Get the iPcActorMove interface so that we can set movement speed.
   csRef<iPcActorMove> pcactormove =
     CEL_QUERY_PROPCLASS_ENT (player, iPcActorMove);
-  pcactormove->SetMovementSpeed (config->GetFloat (cfgkey+"MoveSpeed", 2.0f));
-  pcactormove->SetRunningSpeed (config->GetFloat (cfgkey+"RunSpeed", 5.0f));
-  pcactormove->SetRotationSpeed (config->GetFloat (
+  pcactormove->SetMovementSpeed (app_cfg->GetFloat (cfgkey+"MoveSpeed", 2.0f));
+  pcactormove->SetRunningSpeed (app_cfg->GetFloat (cfgkey+"RunSpeed", 5.0f));
+  pcactormove->SetRotationSpeed (app_cfg->GetFloat (
     cfgkey+"RotationSpeed", 1.75f));
-  pcactormove->SetJumpingVelocity (config->GetFloat (
+  pcactormove->SetJumpingVelocity (app_cfg->GetFloat (
     cfgkey+"JumpingVelocity", 6.31f));
 
   // Get iPcCommandInput so we can do key bindings. The behaviour layer
   // will interprete the commands so the actor can move.
   csRef<iPcCommandInput> pcinput = CEL_QUERY_PROPCLASS_ENT (player,
   	iPcCommandInput);
-  // We read the key bindings from the standard config file.
+  // We read the key bindings from the standard app_cfg file.
   pcinput->ScreenCoordinates (false);
   Bind(pcinput, "CrystalCore.Keys.forward", "up", "forward");
   Bind(pcinput, "CrystalCore.Keys.backward", "down", "backward");

@@ -285,11 +285,8 @@ public:
 
   /**
    * Create the player entity.
-   * The 'configname' is the name of the configuration file used to
-   * setup this player.
    */
-  bool CreatePlayer (const char* playername, const char* configname,
-  	const char* level_entityname);
+  bool CreatePlayer (const char* playername, const char* level_entityname);
 
   /**
    * Stop a game: remove the player and all levels.

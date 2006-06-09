@@ -19,6 +19,10 @@ The history order is reversed so that new features are at the top.
 		    <default>std_rloop_diffuse</default>
 	        </renderloop>
 	- Jorrit increased default walk/run speed.
+	- Jorrit added operational sliders in the sound setup for
+	  the four different sound volumes.
+	- Jorrit moved data/config/male_player.cfg into crystalcore.cfg.
+	- Jorrit added operational sliders for the camera controls.
 8-Jun-2006
 	- Jorrit added loading of pcprojectile property class.
 	- Jorrit added four configuration values for sound volume

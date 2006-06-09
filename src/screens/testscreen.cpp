@@ -47,7 +47,6 @@ bool ccTestScreen::Activate ()
   // Create our player.
   if (!cc->CreatePlayer (
   	cc->GetAppCfg ()->GetStr ("CrystalCore.Player.Name"),
-	cc->GetAppCfg ()->GetStr ("CrystalCore.Player.Config"),
 	"ent_level"))
     return cc->ReportError ("Could not create our hero!");
 
