@@ -20,6 +20,14 @@
 	    <file>/cc/menu_textures/menu_item_hit.png</file>
 	    <keepimage />
         </texture>
+        <texture name="hitbutton_def">
+	    <file>/cc/menu_textures/led_green_off.png</file>
+	    <keepimage />
+        </texture>
+        <texture name="hitbutton_hit">
+	    <file>/cc/menu_textures/led_green_on.png</file>
+	    <keepimage />
+        </texture>
     </textures>
     <materials>
         <material name="menu_outside"> <texture>menu_outside</texture> </material>
@@ -27,6 +35,8 @@
         <material name="menu_container"> <texture>menu_container</texture> </material>
         <material name="menu_item_def"> <texture>menu_item_def</texture> </material>
         <material name="menu_item_hit"> <texture>menu_item_hit</texture> </material>
+        <material name="hitbutton_def"> <texture>hitbutton_def</texture> </material>
+        <material name="hitbutton_hit"> <texture>hitbutton_hit</texture> </material>
     </materials>
     <sounds>
     	<sound name="ccintro" file="/cc/menu_sounds/cclogo_sfx.ogg" mode3d="disable" />
@@ -55,6 +65,7 @@
 		</event>
 	    </script>
 
+	    <!-- A menu item on the left side -->
 	    <script name="menu_item">
 	        <event name="init">
 	            <createpropclass name="pcbillboard" />
@@ -64,6 +75,7 @@
 	            <property id="propid(movable)" value="false" />
 	            <property id="propid(clickable)" value="true" />
 	            <property id="propid(restack)" value="false" />
+	            <property id="propid(sendmove)" value="true" />
 	            <property id="propid(width)" value="67000" />
 	            <property id="propid(height)" value="20000" />
 		</event>
@@ -90,6 +102,82 @@
 		      <sound name="slideout" loop="false" volume="?menu.cc_uivol" />
 		    </if>
 		    <expr eval="(?container)::closemenu(event=?event)" />
+		</event>
+	    </script>
+
+	    <!-- An option button on the right side -->
+	    <script name="menu_optionbutton">
+	        <event name="init">
+	            <createpropclass name="pcbillboard" />
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(name)" value="item" />
+	            <property id="propid(materialname)" value="hitbutton_def" />
+	            <property id="propid(movable)" value="false" />
+	            <property id="propid(clickable)" value="true" />
+	            <property id="propid(restack)" value="false" />
+	            <property id="propid(sendmove)" value="true" />
+	            <property id="propid(width)" value="14000" />
+	            <property id="propid(height)" value="14000" />
+
+		    <var name="numoptions" value="0" />
+		    <var name="curoption" value="0" />
+		</event>
+
+		<!--
+		  Setup this item:
+		    @y is the y location of the menu item.
+		    @config is the name of the config option that is controlled with this.
+		  -->
+	        <event name="setup">
+		    <bb_move x="95000" y="@y" delta="0" />
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(text_offset)" value="[20000,1000]" />
+		    <var name="config" value="@config" />
+		</event>
+
+		<!--
+		  Add an option
+		    @text is the description
+		    @value is the config value
+		  -->
+		<event name="addoption">
+		    <if eval="@value==config(?config,'moderate')">
+		    	<var name="curoption" value="?numoptions" />
+		    </if>
+		    <var name="optdesc_+?numoptions" value="@text" />
+		    <var name="optval_+?numoptions" value="@value" />
+		    <var name="numoptions" value="?numoptions+1" />
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(text)" value="?optdesc[?curoption]" />
+		</event>
+
+	        <event name="pcbillboard_move">
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(materialnamefast)" value="hitbutton_hit" />
+		</event>
+	        <event name="pcbillboard_moveaway">
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(materialnamefast)" value="hitbutton_def" />
+		</event>
+
+	        <event name="pcbillboard_select">
+		</event>
+
+	        <event name="pcbillboard_unselect">
+		    <default propclass="pc(pcbillboard)" />
+		    <property id="propid(materialnamefast)" value="hitbutton_def" />
+		    <!--
+		    <if eval="?menu.cc_uivol>0.01">
+		      <sound name="slideout" loop="false" volume="?menu.cc_uivol" />
+		    </if>
+		    -->
+		    <var name="curoption" value="?curoption+1" />
+		    <if eval="?curoption>=?numoptions">
+		        <var name="curoption" value="0" />
+		    </if>
+		    <property id="propid(text)" value="?optdesc[?curoption]" />
+		    <config_set key="?config" value="?optval[?curoption]" />
+		    <config_save />
 		</event>
 	    </script>
 
@@ -146,6 +234,24 @@
 		<event name="resetmenu">
 		    <var name="menu_y" value="117000" />
 		    <var name="menu_ent" value="1" />
+		    <var name="rightmenu_y" value="110000" />
+		</event>
+
+		<!--
+		  Create a push button with several options.
+		  Returns the entity.
+		      @config is the name of the config item
+		  -->
+		<event name="createoptionbutton">
+		    <lvar name="ent" value="'m'+?menu_ent" />
+		    <createentity name="#ent" layer="blxml" behaviour="menu_optionbutton" />
+		    <expr eval="(#ent)::setup(y=?rightmenu_y,config=@config)" />
+		    <var name="rightmenu_y" value="?rightmenu_y+15000" />
+		    <var name="menu_ent" value="?menu_ent+1" />
+		    <inventory propclass="pc(ent(),pcinventory)" />
+		    <inventory_add child="#ent" />
+		    <var entity="#ent" name="container" value="ent()" />
+		    <return value="#ent" />
 		</event>
 
 		<!--
@@ -296,7 +402,7 @@
 		    <super />
 		    <expr eval="createitem(text='SYSTEM',event=MENU_notimplemented_menu)" />
 		    <expr eval="createitem(text='CONTROLS',event=MENU_notimplemented_menu)" />
-		    <expr eval="createitem(text='DISPLAY',event=MENU_notimplemented_menu)" />
+		    <expr eval="createitem(text='DISPLAY',event=MENU_display_menu)" />
 		    <expr eval="createitem(text='SOUND',event=MENU_notimplemented_menu)" />
 		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
 		</event>
@@ -313,6 +419,22 @@
 		<event name="destroymenu">
 		    <super />
 		    <destroyentity name="credits" />
+		</event>
+	    </script>
+
+	    <script name="display_menu">
+		<superscript name="menu_container" />
+	        <event name="init">
+		    <super />
+		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		    <lvar name="ent" value="createoptionbutton(config='CrystalCore.LevelQuality')" />
+		    <expr eval="(#ent)::addoption(text='Software lighting, low requirements',value='low')" />
+		    <expr eval="(#ent)::addoption(text='Hardware lighting, moderate requirements',value='moderate')" />
+		    <expr eval="(#ent)::addoption(text='Hardware shadows, high requirements',value='high')" />
+		</event>
+
+		<event name="destroymenu">
+		    <super />
 		</event>
 	    </script>
 

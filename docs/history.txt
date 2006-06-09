@@ -3,6 +3,14 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+9-Jun-2006
+	- Jorrit implemented the first real option in the settings
+	  menu. You can now select three types of level quality:
+	      - Software lighting
+	      - Hardware lighting (default)
+	      - Hardware shadows
+	  This corresponds to the CrystalCore.LevelQuality
+	  setting in crystalcore.cfg.
 8-Jun-2006
 	- Jorrit added loading of pcprojectile property class.
 	- Jorrit added four configuration values for sound volume
