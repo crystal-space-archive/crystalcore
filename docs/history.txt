@@ -18,6 +18,7 @@ The history order is reversed so that new features are at the top.
 		    <condition value="low">std_rloop_standard</condition>
 		    <default>std_rloop_diffuse</default>
 	        </renderloop>
+	- Jorrit increased default walk/run speed.
 8-Jun-2006
 	- Jorrit added loading of pcprojectile property class.
 	- Jorrit added four configuration values for sound volume
