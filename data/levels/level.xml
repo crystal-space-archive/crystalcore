@@ -4,6 +4,10 @@
 		name="lab_in1"
 		path="/cc/lab_in1"
 		file="world" />
+    	<map
+		name="lab_in1_entities"
+		path="/cc/lab_in1"
+		file="entities_world" />
     </region>
     <zone name="zone_lab_in1">
     	<region>lab_in1</region>
