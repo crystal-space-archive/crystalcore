@@ -6,6 +6,8 @@ The history order is reversed so that new features are at the top.
 16-Jun-2006
 	- Jorrit fixed the new map location for the lab.
 	- Jorrit added pcsoundsource to CC.
+	- Jorrit moved the entities file for the level out of the zip
+	  file.
 9-Jun-2006
 	- Jorrit implemented the first real option in the settings
 	  menu. You can now select three types of level quality:
