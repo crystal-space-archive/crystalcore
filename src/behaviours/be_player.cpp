@@ -110,6 +110,7 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   max_targetrange = 20.0f;
   hor_factor = 0.4f;
   vert_factor = 2.4f;
+  inverted = false;
 
   vc = csQueryRegistry<iVirtualClock> (object_reg);
   last_ticks = (csTicks)~0;
@@ -186,6 +187,11 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
 
     if (totdelta >= 100.0f)
     {
+      if (inverted)
+      {
+	last_x = -last_x;
+	last_y = -last_y;
+      }
       float abs_x = fabs (last_x);
       float abs_y = fabs (last_y);
       if ((abs_x > 0.0001 || abs_y > 0.0001) && abs_x < .4 && abs_y < .4)
@@ -340,12 +346,14 @@ void ccBehaviourPlayer::SetPlayerSettings (
   	float max_pickuprange,
 	float max_targetrange,
 	float hor_factor,
-	float vert_factor)
+	float vert_factor,
+	bool inverted)
 {
   ccBehaviourPlayer::max_pickuprange = max_pickuprange;
   ccBehaviourPlayer::max_targetrange = max_targetrange;
   ccBehaviourPlayer::hor_factor = hor_factor;
   ccBehaviourPlayer::vert_factor = vert_factor;
+  ccBehaviourPlayer::inverted = inverted;
 }
 
 void ccBehaviourPlayer::Pickup ()

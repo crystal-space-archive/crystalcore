@@ -6,6 +6,8 @@ The history order is reversed so that new features are at the top.
 20-Jun-2006
 	- Jorrit fixed level.xml so that it now correctly loads the
 	  lightmaps out of the map file in case of low quality setting.
+	- Jorrit added an option in crystalcore.cfg for inverted mouse
+	  movement (not yet in the GUI).
 16-Jun-2006
 	- Jorrit fixed the new map location for the lab.
 	- Jorrit added pcsoundsource to CC.

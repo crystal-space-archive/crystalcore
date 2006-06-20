@@ -114,6 +114,7 @@ private:
   float max_targetrange;	// Maximum range for accurate weapon target.
   float vert_factor;		// Factor for vertical camera handling.
   float hor_factor;		// Factor for horizontal camera handling.
+  bool inverted;		// If true then use inverted mouse movement.
 
   // Number to generate unique entity names for laser entities.
   int laser_number;
@@ -145,7 +146,8 @@ public:
   	float max_pickuprange,
 	float max_targetrange,
 	float hor_factor,
-	float vert_factor);
+	float vert_factor,
+	bool inverted);
 
   virtual const char* GetName () const { return "cc_player"; }
   virtual bool SendMessage (csStringID msg_id,

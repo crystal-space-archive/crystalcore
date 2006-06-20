@@ -182,8 +182,9 @@ bool CrystalCore::CreatePlayer (const char* playername,
   float max_targetrange = app_cfg->GetFloat (cfgkey+"MaxTargetRange", 20.0f);
   float hor_factor = app_cfg->GetFloat (cfgkey+"HorizontalMouseFactor", 0.7f);
   float vert_factor = app_cfg->GetFloat (cfgkey+"VerticalMouseFactor", 0.6f);
+  float inverted = app_cfg->GetBool (cfgkey+"Inverted", false);
   bbplay->SetPlayerSettings (max_pickuprange, max_targetrange,
-  	hor_factor, vert_factor);
+  	hor_factor, vert_factor, inverted);
 
   // Set up player properties.
   csRef<iPcProperties> pcprop = CEL_QUERY_PROPCLASS_ENT (player, iPcProperties);
