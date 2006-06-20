@@ -1,5 +1,6 @@
 <level name="test" description="Crystal Core Game Level">
     <region name="lab_in1">
+	<cache path="/cc/lab_in1" />
     	<map
 		name="lab_in1"
 		path="/cc/lab_in1"
