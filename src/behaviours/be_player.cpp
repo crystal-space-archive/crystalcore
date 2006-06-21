@@ -187,11 +187,7 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
 
     if (totdelta >= 100.0f)
     {
-      if (inverted)
-      {
-	last_x = -last_x;
-	last_y = -last_y;
-      }
+      if (inverted) last_y = -last_y;
       float abs_x = fabs (last_x);
       float abs_y = fabs (last_y);
       if ((abs_x > 0.0001 || abs_y > 0.0001) && abs_x < .4 && abs_y < .4)
