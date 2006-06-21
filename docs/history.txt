@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+21-Jun-2006
+        - Arianna fixed msvc 71 project files.
+
 20-Jun-2006
 	- Jorrit fixed level.xml so that it now correctly loads the
 	  lightmaps out of the map file in case of low quality setting.
