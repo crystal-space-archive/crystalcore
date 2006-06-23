@@ -185,6 +185,9 @@ bool CrystalCore::CreatePlayer (const char* playername,
   float inverted = app_cfg->GetBool (cfgkey+"Inverted", false);
   bbplay->SetPlayerSettings (max_pickuprange, max_targetrange,
   	hor_factor, vert_factor, inverted);
+  csString pickup_sound = app_cfg->GetStr (cfgkey+"PickupSound", "");
+  csString drop_sound = app_cfg->GetStr (cfgkey+"DropSound", "");
+  bbplay->SetSoundSettings (pickup_sound, drop_sound);
 
   // Set up player properties.
   csRef<iPcProperties> pcprop = CEL_QUERY_PROPCLASS_ENT (player, iPcProperties);

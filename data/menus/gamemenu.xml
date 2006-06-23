@@ -503,6 +503,7 @@
 		    </action>
 
 		    <expr eval="hud_msg::cc_showmsg(msg='Dropped item '+entname(#dropent),time=0)" />
+		    <call event="ent_player::cc_drop()" />
 		</event>
 
 		<!-- Use the selected item -->

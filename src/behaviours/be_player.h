@@ -34,6 +34,7 @@ struct iPcMesh;
 struct iPcInventory;
 struct iVirtualClock;
 struct iGraphics2D;
+struct iSndSysSource;
 
 /**
  * This is the main behaviour for a player.
@@ -82,6 +83,7 @@ private:
   csStringID id_pctimer_wakeupframe;
 
   csStringID id_cc_damage;
+  csStringID id_cc_drop;
   csStringID id_damage_amount;
   csStringID id_damage_source;
   csStringID id_damage_sector;
@@ -109,6 +111,10 @@ private:
   int frame_width, frame_height;
   float totdelta;
 
+  // Sounds.
+  csRef<iSndSysSource> pickup_source;
+  csRef<iSndSysSource> drop_source;
+
   // Settings.
   float max_pickuprange;	// Maximum range for allowing pickup.
   float max_targetrange;	// Maximum range for accurate weapon target.
@@ -127,6 +133,8 @@ private:
 
   // Pick up targetted item.
   void Pickup ();
+  // Drop item. This only plays a sound. The rest of the dropping is handled in hud entity.
+  void Drop ();
 
   /**
    * Damage the player.
@@ -148,6 +156,10 @@ public:
 	float hor_factor,
 	float vert_factor,
 	bool inverted);
+  // Set sound settings.
+  void SetSoundSettings (
+        const char* pickup_sound,
+        const char* drop_sound);
 
   virtual const char* GetName () const { return "cc_player"; }
   virtual bool SendMessage (csStringID msg_id,

@@ -27,6 +27,7 @@
 #include "csutil/scfstringarray.h"
 #include "iutil/object.h"
 #include "iutil/virtclk.h"
+#include "iutil/cfgmgr.h"
 
 #include "iengine/mesh.h"
 #include "iengine/movable.h"
@@ -35,6 +36,10 @@
 #include "imesh/spritecal3d.h"
 #include "ivideo/graph3d.h"
 #include "ivideo/graph2d.h"
+#include "isndsys/ss_stream.h"
+#include "isndsys/ss_source.h"
+#include "isndsys/ss_manager.h"
+#include "isndsys/ss_renderer.h"
 
 // CEL Includes
 #include "celtool/stdparams.h"
@@ -95,6 +100,7 @@ ccBehaviourPlayer::ccBehaviourPlayer (ccBehaviourLayer* bl, iCelEntity* entity)
   id_pctimer_wakeupframe = pl->FetchStringID ("pctimer_wakeupframe");
 
   id_cc_damage = pl->FetchStringID ("cc_damage");
+  id_cc_drop = pl->FetchStringID ("cc_drop");
   id_damage_amount = pl->FetchStringID ("cel.parameter.amount");
   id_damage_source = pl->FetchStringID ("cel.parameter.source");
   id_damage_sector = pl->FetchStringID ("cel.parameter.sector");
@@ -311,6 +317,8 @@ bool ccBehaviourPlayer::SendMessage (csStringID msg_id,
     Pickup ();
   else if (msg_id == id_cc_damage)
     Damage (params);
+  else if (msg_id == id_cc_drop)
+    Drop ();
   else
     return false;
 
@@ -350,6 +358,47 @@ void ccBehaviourPlayer::SetPlayerSettings (
   ccBehaviourPlayer::hor_factor = hor_factor;
   ccBehaviourPlayer::vert_factor = vert_factor;
   ccBehaviourPlayer::inverted = inverted;
+}
+
+void ccBehaviourPlayer::SetSoundSettings (
+        const char* pickup_sound,
+        const char* drop_sound)
+{
+  csRef<iSndSysManager> sndmngr = csQueryRegistry<iSndSysManager> (
+      object_reg);
+  if (!sndmngr) return;
+  if (pickup_sound && *pickup_sound)
+  {
+    csRef<iLoader> loader = csQueryRegistry<iLoader> (object_reg);
+    iSndSysWrapper* w = loader->LoadSoundWrapper ("pickup_sound",
+	pickup_sound, CS_SND3D_DISABLE);
+    if (w)
+    {
+      csRef<iSndSysRenderer> renderer = csQueryRegistryOrLoad<
+	iSndSysRenderer> (object_reg, "crystalspace.sndsys.renderer.software");
+      if (!renderer) return;
+      pickup_source = renderer->CreateSource (w->GetStream());
+      pickup_source->SetVolume (bl->GetApplication ()->GetAppCfg ()->GetFloat (
+	    "CrystalCore.Sound.UserInterface.Volume", 1.0f));
+      pickup_source->GetStream ()->SetLoopState (false);
+    }
+  }
+  if (drop_sound && *drop_sound)
+  {
+    csRef<iLoader> loader = csQueryRegistry<iLoader> (object_reg);
+    iSndSysWrapper* w = loader->LoadSoundWrapper ("drop_sound",
+	drop_sound, CS_SND3D_DISABLE);
+    if (w)
+    {
+      csRef<iSndSysRenderer> renderer = csQueryRegistryOrLoad<
+	iSndSysRenderer> (object_reg, "crystalspace.sndsys.renderer.software");
+      if (!renderer) return;
+      drop_source = renderer->CreateSource (w->GetStream());
+      drop_source->SetVolume (bl->GetApplication ()->GetAppCfg ()->GetFloat (
+	    "CrystalCore.Sound.UserInterface.Volume", 1.0f));
+      drop_source->GetStream ()->SetLoopState (false);
+    }
+  }
 }
 
 void ccBehaviourPlayer::Pickup ()
@@ -395,6 +444,11 @@ void ccBehaviourPlayer::Pickup ()
       {
 	target_mesh->GetMovable ()->ClearSectors ();
 	target_mesh->GetMovable ()->UpdateMove ();
+	if (pickup_source)
+	{
+          pickup_source->GetStream ()->ResetPosition ();
+          pickup_source->GetStream ()->Unpause ();
+	}
       }
       else
       {
@@ -403,6 +457,15 @@ void ccBehaviourPlayer::Pickup ()
 	fflush (stdout);
       }
     }
+  }
+}
+
+void ccBehaviourPlayer::Drop ()
+{
+  if (drop_source)
+  {
+    drop_source->GetStream ()->ResetPosition ();
+    drop_source->GetStream ()->Unpause ();
   }
 }
 
