@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+27-Jun-2006
+        - Arianna fixed some deprecated function and a warning 
+          concerning the misusage of a float instead of a bool.
 23-Jun-2006
 	- Jorrit changed the default player model to a box since
 	  that loads faster and we're not using 3rd person anyway.

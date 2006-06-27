@@ -182,7 +182,7 @@ bool CrystalCore::CreatePlayer (const char* playername,
   float max_targetrange = app_cfg->GetFloat (cfgkey+"MaxTargetRange", 20.0f);
   float hor_factor = app_cfg->GetFloat (cfgkey+"HorizontalMouseFactor", 0.7f);
   float vert_factor = app_cfg->GetFloat (cfgkey+"VerticalMouseFactor", 0.6f);
-  float inverted = app_cfg->GetBool (cfgkey+"Inverted", false);
+  bool inverted = app_cfg->GetBool (cfgkey+"Inverted", false);
   bbplay->SetPlayerSettings (max_pickuprange, max_targetrange,
   	hor_factor, vert_factor, inverted);
   csString pickup_sound = app_cfg->GetStr (cfgkey+"PickupSound", "");
@@ -422,8 +422,8 @@ iMeshWrapper* CrystalCore::FindMouseTarget (csVector3& isect,
   // Setup perspective vertex, invert mouse Y axis.
   csVector2 p (mouse_driver->GetLastX (), camera->GetShiftY() * 2
   	- mouse_driver->GetLastY ());
-
-  camera->InvPerspective (p, targetlimit, v);
+  
+  v =  camera->InvPerspective (p, targetlimit);
   csVector3 end = camera->GetTransform ().This2Other (v);
 
   iSector* sector = camera->GetSector ();
@@ -431,10 +431,11 @@ iMeshWrapper* CrystalCore::FindMouseTarget (csVector3& isect,
   csVector3 origin = camera->GetTransform ().GetO2TTranslation ();
   origin = origin + (end-origin) * 0.02;
 
-  iMeshWrapper* sel = sector->HitBeamPortals (origin, end, isect, 0);
+  csSectorHitBeamResult result = sector->HitBeamPortals (origin, end);
+  iMeshWrapper* sel = result.mesh;
   if (sel == 0)
   {
-    isect = end;
+    result.isect = end;
   }
   return sel;
 }
@@ -442,14 +443,13 @@ iMeshWrapper* CrystalCore::FindMouseTarget (csVector3& isect,
 iMeshWrapper* CrystalCore::TraceBeam (iSector* sector, const csVector3& start,
 	const csVector3& end)
 {
-  csIntersectingTriangle closest_tri;
-  iMeshWrapper* sel;
-  csVector3 isect;
-  sel = sector->HitBeamPortals (start, end, isect, 0);
+  //csIntersectingTriangle closest_tri;
+    
+  csSectorHitBeamResult result = sector->HitBeamPortals (start, end);
   //(void)csColliderHelper::TraceBeam (cdsys, sector,
 	//start, end, true,
 	//closest_tri, isect, &sel);
-  return sel;
+  return result.mesh;
 }
 
 void CrystalCore::ProcessFrame ()
