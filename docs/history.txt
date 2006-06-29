@@ -2,7 +2,9 @@ Crystal Core detailed change log.
 http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
-
+29-Jun-2006
+        - Arianna fixed a bug that she introduced trying to fix
+          a deprecated function!
 27-Jun-2006
         - Arianna fixed some deprecated function and a warning 
           concerning the misusage of a float instead of a bool.

@@ -54,6 +54,7 @@
 
 // CEL Includes
 #include "celtool/initapp.h"
+#include "celtool/stdparams.h"
 #include "physicallayer/persist.h"
 #include "physicallayer/propclas.h"
 #include "propclass/defcam.h"
@@ -435,7 +436,11 @@ iMeshWrapper* CrystalCore::FindMouseTarget (csVector3& isect,
   iMeshWrapper* sel = result.mesh;
   if (sel == 0)
   {
-    result.isect = end;
+      isect = end;
+  }
+  else
+  {
+      isect = result.isect;
   }
   return sel;
 }
@@ -773,3 +778,4 @@ bool CrystalCore::Application ()
 
   return true;
 }
+
