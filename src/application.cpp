@@ -80,10 +80,10 @@
 
 //------------------------------------------------------------------------
 
-CrystalCore::CrystalCore () : csApplicationFramework()
+CrystalCore::CrystalCore () : csApplicationFramework(), levelloader (0),
+  screenmanager (0)
 {
   SetApplicationName ("crystalcore");
-  levelloader = 0;
 }
 
 CrystalCore::~CrystalCore ()
