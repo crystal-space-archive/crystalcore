@@ -28,7 +28,7 @@
 				RuntimeLibrary="2"
 				DebugInformationFormat="3"
 				BufferSecurityCheck="FALSE"
-				PreprocessorDefinitions="NDEBUG;_WINDOWS;USE_CEL;WIN32;CS_WIN32_CSCONFIG;__CRYSTAL_SPACE__"
+				PreprocessorDefinitions="NDEBUG;_WINDOWS;CS_STATIC_LINKED;USE_CEL;WIN32;CS_WIN32_CSCONFIG;__CRYSTAL_SPACE__"
 				OptimizeForProcessor="1"
 				AdditionalOptions="/D CS_HAVE_CAL3D "
 				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace"
@@ -64,7 +64,7 @@
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCMIDLTool"
-				PreprocessorDefinitions="NDEBUG;_WINDOWS;USE_CEL"
+				PreprocessorDefinitions="NDEBUG;_WINDOWS;CS_STATIC_LINKED;USE_CEL"
 				MkTypLibCompatible="TRUE"
 				SuppressStartupBanner="TRUE"
 				TargetEnvironment="1"
@@ -78,7 +78,7 @@
 				Name="VCPreLinkEventTool"/>
 			<Tool
 				Name="VCResourceCompilerTool"
-				PreprocessorDefinitions="NDEBUG;_WINDOWS;USE_CEL;CS_PROJECTGEN_VERSION=8"
+				PreprocessorDefinitions="NDEBUG;_WINDOWS;CS_STATIC_LINKED;USE_CEL;CS_PROJECTGEN_VERSION=8"
 				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace"
 				Culture="1033"/>
 			<Tool
@@ -101,7 +101,7 @@
 				DebugInformationFormat="4"
 				RuntimeTypeInfo="TRUE"
 				RuntimeLibrary="3"
-				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;USE_CEL;WIN32;CS_WIN32_CSCONFIG;__CRYSTAL_SPACE__"
+				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;CS_STATIC_LINKED;USE_CEL;WIN32;CS_WIN32_CSCONFIG;__CRYSTAL_SPACE__"
 				OptimizeForProcessor="1"
 				AdditionalOptions="/D CS_HAVE_CAL3D "
 				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace"
@@ -135,7 +135,7 @@
 				SuppressStartupBanner="TRUE"/>
 			<Tool
 				Name="VCMIDLTool"
-				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;USE_CEL"
+				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;CS_STATIC_LINKED;USE_CEL"
 				MkTypLibCompatible="TRUE"
 				SuppressStartupBanner="TRUE"
 				TargetEnvironment="1"
@@ -149,7 +149,7 @@
 				Name="VCPreLinkEventTool"/>
 			<Tool
 				Name="VCResourceCompilerTool"
-				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;USE_CEL;CS_PROJECTGEN_VERSION=8"
+				PreprocessorDefinitions="_DEBUG;CS_DEBUG;_WINDOWS;CS_STATIC_LINKED;USE_CEL;CS_PROJECTGEN_VERSION=8"
 				AdditionalIncludeDirectories=".;..\..;..\..\src;..\..\src\behaviours;..\..\..\cel\include;$(CEL)\include;$(CEL)\include\cel;..\..\..\CS\include;$(CRYSTAL)\include;$(CRYSTAL)\include\crystalspace"
 				Culture="1033"/>
 			<Tool
@@ -187,9 +187,6 @@
 				RelativePath="..\..\src\behaviours\be_gamemgr.cpp">
 			</File>
 			<File
-				RelativePath="..\..\src\behaviours\be_laserbeam.cpp">
-			</File>
-			<File
 				RelativePath="..\..\src\behaviours\be_level.cpp">
 			</File>
 			<File
@@ -197,9 +194,6 @@
 			</File>
 			<File
 				RelativePath="..\..\src\behaviours\be_teleport.cpp">
-			</File>
-			<File
-				RelativePath="..\..\src\behaviours\be_weaponeffect.cpp">
 			</File>
 			<File
 				RelativePath="..\..\src\levelloader.cpp">
@@ -215,6 +209,9 @@
 			</File>
 			<File
 				RelativePath="..\..\src\screens\startscreen.cpp">
+			</File>
+			<File
+				RelativePath="..\..\src\screens\testscreen.cpp">
 			</File>
 		</Filter>
 		<Filter
@@ -239,9 +236,6 @@
 				RelativePath="..\..\src\behaviours\be_gamemgr.h">
 			</File>
 			<File
-				RelativePath="..\..\src\behaviours\be_laserbeam.h">
-			</File>
-			<File
 				RelativePath="..\..\src\behaviours\be_level.h">
 			</File>
 			<File
@@ -249,9 +243,6 @@
 			</File>
 			<File
 				RelativePath="..\..\src\behaviours\be_teleport.h">
-			</File>
-			<File
-				RelativePath="..\..\src\behaviours\be_weaponeffect.h">
 			</File>
 			<File
 				RelativePath="..\..\src\crystalcore.h">
@@ -267,6 +258,9 @@
 			</File>
 			<File
 				RelativePath="..\..\src\screens\startscreen.h">
+			</File>
+			<File
+				RelativePath="..\..\src\screens\testscreen.h">
 			</File>
 		</Filter>
 		<Filter
