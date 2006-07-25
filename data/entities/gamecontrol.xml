@@ -1,0 +1,234 @@
+<world>
+    <addon plugin="cel.addons.xmlscripts">
+	<layer>blxml</layer>
+
+	<script name="cc_screenmanager">
+	  <event name="init">
+	    <createentity name="cc_screen_start" behaviour="cc_screen_start" />
+	    <createentity name="cc_screen_game" behaviour="cc_screen_game" />
+	    <createentity name="cc_screen_test" behaviour="cc_screen_test" />
+	    <var name="cc_currentscreen" value="start" />
+	    <expr eval="('cc_screen_'+?cc_currentscreen)::activate()" />
+	  </event>
+
+	  <!-- Parameter: screen -->
+	  <event name="cc_switchscreen">
+	    <expr eval="('cc_screen_'+?cc_currentscreen)::deactivate()" />
+	    <var name="cc_currentscreen" value="?screen" />
+	    <expr eval="('cc_screen_'+?cc_currentscreen)::activate()" />
+	  </event>
+	</script>
+
+	<script name="cc_screen">
+
+	  <!--
+	    - Parse a config vector3.
+	    - Parameters:
+	    -    key = key name
+	    -    def = default value
+	    -->
+	  <event name="getcfgvector">
+	    <lvar name="vec" value="config(@key,@def)" />
+	    <strsplit string="#vec" left="x" delimiter="','" right="rem" />
+	    <strsplit string="?rem" left="y" delimiter="','" right="z" />
+	    <return value="[?x,?y,?z]" />
+	  </event>
+
+	  <!--
+	    - Bind a key based on config.
+	    -   cfg = config key name
+	    -   def = default
+	    -   action = action name
+	    -   doalt = true or false to do alternate
+	    -->
+	  <event name="bind">
+	    <lvar name="event" value="config('CrystalCore.Keys'+@cfg,@def)" />
+	    <if eval="#event==''">
+	      <return />
+	    </if>
+	    <default propclass="pc(pccommandinput)" />
+	    <expr eval="Bind{trigger=#event,command=@action}" />
+	    <if eval="@doalt">
+	      <expr eval="bind(cfg=@cfg+'.alt',def='',action=@action,doalt=false)" />
+	    </if>
+	  </event>
+
+	  <!--
+	    - Parameters
+	    -   dir = directory
+	    -   file = file
+	    -   ent = entity name
+	    -   behaviour = behaviour name
+	    -   mode = loading mode
+	    -->
+	  <event name="addlevel">
+	    <lvar name="leveldir" value="config('CrystalCore.StartMenuLevel','')" />
+	    <lvar name="levelfile" value="config('CrystalCore.StartMenuLevelFile','')" />
+	    <if eval="!chdirauto(@dir,@file)">
+	      <reporterror message="'Cannot find '+@file+' at '+@dir+'!'" />
+	    </if>
+	    <createentity name="@ent" behaviour="@behaviour" />
+	    <createpropclass name="pczonemanager" />
+	    <default propclass="pc(pczonemanager)" />
+	    <expr eval="SetLoadingMode{mode=@mode}" />
+	    <lvar name="success" value="Load{file=@file}" />
+	    <if eval="!#success">
+	      <reporterror message="'Cannot load '+@file+' at '+@dir+'!'" />
+	    </if>
+	  </event>
+
+	  <!--
+	    - Start a game
+	    - Parameters:
+	    -   dir = directory for game level (level.xml)
+	    -->
+	  <event name="startgame">
+	    <lvar name="dir" value="@dir" />
+	    <lvar name="file" value="'level.xml'" />
+	    <expr eval="addlevel(dir=#dir,file=#file,ent=ent_level,behaviour=cc_level,mode=normal)" />
+
+	    <lvar name="playername" value="config('CrystalCore.Player.Name','ent_player')" />
+	    <expr eval="createplayer(name=#playername)" />
+
+	    <lvar name="dir" value="config('CrystalCore.GameMenuLevel','')" />
+	    <lvar name="file" value="config('CrystalCore.GameMenuLevelFile','')" />
+	    <expr eval="addlevel(dir=#dir,file=#file,ent=hud_level,behaviour=cc_level,mode=loadall)" />
+	  </event>
+
+	  <!--
+	    - Parameters
+	    -   name = player name
+	    -->
+	  <event name="createplayer">
+	    <lvar name="cfgkey" value="'CrystalCore.'+@name+'.'" />
+	    <createentity name="ent_player" behaviour="config(#cfgkey+Behaviour,cc_player)" />
+	    <createpropclass name="pcdefaultcamera" />
+	    <createpropclass name="pcmesh" />
+	    <createpropclass name="pclinearmovement" />
+	    <createpropclass name="pcactormove" />
+	    <createpropclass name="pccommandinput" />
+	    <createpropclass name="pcproperties" />
+	    <createpropclass name="pcinventory" />
+	    <createpropclass name="pctimer" />
+	    <!-- @@@ Do player and sound settings! -->
+
+	    <var entity="ent_player" name="cc_health" value="100" />
+	    <var entity="ent_player" name="cc_ammo" value="25" />
+
+	    <default propclass="pc(pcdefaultcamera)" />
+	    <lvar name="region" value="property(pc(ent_level,pczonemanager),propid(lastregion))" />
+	    <lvar name="start" value="property(pc(ent_level,pczonemanager),propid(laststart))" />
+	    <expr eval="SetZoneManager{entity=ent(ent_level,region=#region,start=#start)}" />
+	    <lvar name="spr1" value="float(config(#cfgkey+SpringCoef,'10.0'))" />
+	    <lvar name="spr2" value="float(config(#cfgkey+DampeningCoef,'0.1'))" />
+	    <lvar name="spr3" value="float(config(#cfgkey+SpringLength,'0.01'))" />
+	    <lvar name="spr" value="[#spr1,#spr2,#spr3]" />
+	    <lvar name="pitch" value="float(config(#cfgkey+Pitch,'-0.4'))" />
+	    <!-- @@@ Better config! -->
+	    <expr eval="SetCamera{modename=firstperson,spring=#spr,fpoffset=[0,1,0],tpoffset=[0,1,3]}" />
+
+	    <default propclass="pc(pcmesh)" />
+	    <lvar name="path" value="config(#cfgkey+ModelPath,'')" />
+	    <lvar name="file" value="config(#cfgkey+ModelFile,'/cc/models/box')" />
+	    <lvar name="fact" value="config(#cfgkey+ModelName,box)" />
+	    <if eval="!LoadMeshPath{path=#path,filename=#file,factoryname=#fact}">
+	      <stop />
+	    </if>
+
+	    <default propclass="pc(pczonemanager)" />
+	    <expr eval="PointMesh{entity=ent_player,#region=region,start=#start}" />
+
+	    <default propclass="pc(pclinearmovement)" />
+	    <lvar name="body" value="getcfgvector(#cfgkey+Body,'0.5,0.8,0.5')" />
+	    <lvar name="legs" value="getcfgvector(#cfgkey+Legs,'0.5,0.4,0.5')" />
+	    <lvar name="offset" value="getcfgvector(#cfgkey+Offset,'0,0,0')" />
+	    <expr eval="InitCD{body=#body,legs=#legs,offset=#offset}" />
+
+	    <default propclass="pc(pcactormove)" />
+	    <lvar name="movespeed" value="float(config(#cfgkey+MoveSpeed,'2.0'))" />
+	    <lvar name="runspeed" value="float(config(#cfgkey+RunSpeed,'5.0'))" />
+	    <lvar name="rotspeed" value="float(config(#cfgkey+RotationSpeed,'1.75'))" />
+	    <lvar name="jumpspeed" value="float(config(#cfgkey+JumpingVelocity,'6.31'))" />
+	    <expr eval="SetSpeed{movement=#movespeed,running=#runspeed,rotation=#rotspeed,jumping=#jumpspeed}" />
+
+	    <default propclass="pc(pccommandinput)" />
+	    <property id="propid(screenspace)" value="false" />
+	    <expr eval="bind(cfg=forward,def=up,action=forward,doalt=true)" />
+	    <expr eval="bind(cfg=backward,def=down,action=backward,doalt=true)" />
+	    <expr eval="bind(cfg=rotateleft,def=left,action=rotateleft,doalt=true)" />
+	    <expr eval="bind(cfg=rotateright,def=right,action=rotateright,doalt=true)" />
+	    <expr eval="bind(cfg=strafeleft,def=a,action=strafeleft,doalt=true)" />
+	    <expr eval="bind(cfg=straferight,def=d,action=straferight,doalt=true)" />
+	    <expr eval="bind(cfg=run,def=shift,action=run,doalt=true)" />
+	    <expr eval="bind(cfg=cammode,def=m,action=cammode,doalt=true)" />
+	    <expr eval="bind(cfg=jump,def=space,action=jump,doalt=true)" />
+	    <expr eval="bind(cfg=center,def=x,action=center,doalt=true)" />
+	    <expr eval="bind(cfg=lookup,def=pgup,action=lookup,doalt=true)" />
+	    <expr eval="bind(cfg=lookdown,def=pgdn,action=lookdown,doalt=true)" />
+	    <expr eval="bind(cfg=fire,def=ctrl,action=fire,doalt=true)" />
+
+	    <expr eval="bind(cfg=clip_no,def=f1,action=clip_no,doalt=true)" />
+	    <expr eval="bind(cfg=clip_1,def=f2,action=clip_1,doalt=true)" />
+	    <expr eval="bind(cfg=clip_2,def=f3,action=clip_2,doalt=true)" />
+	    <expr eval="bind(cfg=clip_3,def=f4,action=clip_3,doalt=true)" />
+	    <expr eval="bind(cfg=clip_4,def=f5,action=clip_4,doalt=true)" />
+
+	    <expr eval="bind(cfg=teleport,def=t,action=teleport,doalt=true)" />
+	    <expr eval="bind(cfg=pickup,def=,,action=pickup,doalt=true)" />
+
+	    <expr eval="bind(cfg=mousemove,def=MouseAxis0,action=mousemove,doalt=true)" />
+
+	    <action propclass="pc(pctimer)" id="actid(WakeUpFrame)" />
+	  </event>
+	</script>
+
+	<script name="cc_screen_start">
+	  <superscript name="cc_screen" />
+
+	  <event name="activate">
+	    <lvar name="dir" value="config('CrystalCore.StartMenuLevel','')" />
+	    <lvar name="evelfile" value="config('CrystalCore.StartMenuLevelFile','')" />
+	    <expr eval="addlevel(dir=#dir,file=#file,ent=menu_level,behaviour=cc_level,mode=loadall)" />
+	  </event>
+
+	  <event name="deactivate">
+	    <destroyentity name="menu_level" />
+	  </event>
+	</script>
+
+	<script name="cc_screen_test">
+	  <superscript name="cc_screen" />
+
+	  <event name="activate">
+	    <lvar name="dir" value="config('CrystalCore.TestLevel','')" />
+	    <expr eval="startgame(dir=#dir)" />
+	  </event>
+
+	  <event name="deactivate">
+	    <destroyentity name="ent_level" />
+	    <destroyentity name="hud_level" />
+	    <destroyentity name="ent_player" />
+	  </event>
+	</script>
+
+	<script name="cc_screen_game">
+	  <superscript name="cc_screen" />
+
+	  <event name="activate">
+	    <lvar name="dir" value="config('CrystalCore.DefaultLevel','')" />
+	    <expr eval="startgame(dir=#dir)" />
+	  </event>
+
+	  <event name="deactivate">
+	    <destroyentity name="ent_level" />
+	    <destroyentity name="hud_level" />
+	    <destroyentity name="ent_player" />
+	  </event>
+	</script>
+    </addon>
+
+    <addon plugin="cel.addons.celentity" entityname="cc_screenmanager">
+        <behaviour name="cc_screenmanager" layer="blxml" />
+    </addon>
+
+</world>

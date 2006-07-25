@@ -2,6 +2,12 @@ Crystal Core detailed change log.
 http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
+
+25-Jul-2006
+	- Jorrit started work on a new gamecontrol entity which is written
+	  in XML. The plan is that entire CC code will be removed and
+	  rewritten either as CEL code or else XML. This new entity
+	  is not yet functional and not used either.
 29-Jun-2006
         - Arianna fixed a bug that she introduced trying to fix
           a deprecated function!
