@@ -3,6 +3,12 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+26-Jul-2006
+	- Jorrit completed the first phase of the new gamecontrol
+	  entity. It works more or less. There is still a bug that it
+	  tries to delete the player entity twice when exiting a game
+	  but other then that it works fine. I have now removed creation
+	  of player from code and also the entire screen system.
 25-Jul-2006
 	- Jorrit started work on a new gamecontrol entity which is written
 	  in XML. The plan is that entire CC code will be removed and

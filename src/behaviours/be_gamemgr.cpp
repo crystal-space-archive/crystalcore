@@ -39,7 +39,6 @@
 
 // CC Includes
 #include "be_gamemgr.h"
-#include "../screens/screen.h"
 #include "../behaviourlayer.h"
 #include "../application.h"
 
@@ -83,21 +82,54 @@ bool ccBehaviourGameManager::SendMessage (csStringID msg_id,
   {
     printf ("################ Activating Game Screen #################\n");
     fflush (stdout);
-    app->GetScreenManager ()->ActivateScreen ("ccGameScreen");
+    iCelEntity* ent = pl->FindEntity ("cc_screenmanager");
+    if (!ent)
+    {
+      printf ("Can't find 'cc_screenmanager'!\n");
+      fflush (stdout);
+    }
+    celData ret;
+    celOneParameterBlock* params = new celOneParameterBlock ();
+    params->SetParameterDef (pl->FetchStringID ("cel.parameter.screen"), "screen");
+    params->GetParameter (0).Set ("game");
+    ent->GetBehaviour ()->SendMessage ("cc_switchscreen", 0, ret, params);
+    params->DecRef ();
     return true;
   }
   else if (msg_id == id_cc_starttest)
   {
     printf ("################ Activating Game Test Screen #################\n");
     fflush (stdout);
-    app->GetScreenManager ()->ActivateScreen ("ccTestScreen");
+    iCelEntity* ent = pl->FindEntity ("cc_screenmanager");
+    if (!ent)
+    {
+      printf ("Can't find 'cc_screenmanager'!\n");
+      fflush (stdout);
+    }
+    celData ret;
+    celOneParameterBlock* params = new celOneParameterBlock ();
+    params->SetParameterDef (pl->FetchStringID ("cel.parameter.screen"), "screen");
+    params->GetParameter (0).Set ("test");
+    ent->GetBehaviour ()->SendMessage ("cc_switchscreen", 0, ret, params);
+    params->DecRef ();
     return true;
   }
   else if (msg_id == id_cc_exitgame)
   {
     printf ("################ Activating Start Screen #################\n");
     fflush (stdout);
-    app->GetScreenManager ()->ActivateScreen ("ccStartScreen");
+    iCelEntity* ent = pl->FindEntity ("cc_screenmanager");
+    if (!ent)
+    {
+      printf ("Can't find 'cc_screenmanager'!\n");
+      fflush (stdout);
+    }
+    celData ret;
+    celOneParameterBlock* params = new celOneParameterBlock ();
+    params->SetParameterDef (pl->FetchStringID ("cel.parameter.screen"), "screen");
+    params->GetParameter (0).Set ("start");
+    ent->GetBehaviour ()->SendMessage ("cc_switchscreen", 0, ret, params);
+    params->DecRef ();
     return true;
   }
   else if (msg_id == id_cc_exit)

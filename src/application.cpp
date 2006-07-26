@@ -73,15 +73,10 @@
 #include "levelloader.h"
 #include "behaviours/be_base.h"
 #include "behaviours/be_player.h"
-#include "screens/screen.h"
-#include "screens/startscreen.h"
-#include "screens/gamescreen.h"
-#include "screens/testscreen.h"
 
 //------------------------------------------------------------------------
 
-CrystalCore::CrystalCore () : csApplicationFramework(), levelloader (0),
-  screenmanager (0)
+CrystalCore::CrystalCore () : csApplicationFramework(), levelloader (0)
 {
   SetApplicationName ("crystalcore");
 }
@@ -89,7 +84,6 @@ CrystalCore::CrystalCore () : csApplicationFramework(), levelloader (0),
 CrystalCore::~CrystalCore ()
 {
   delete levelloader;
-  delete screenmanager;
 }
 
 // Convenience function to get a csVector3 from a config file.
@@ -106,6 +100,12 @@ bool CrystalCore::CreateGameManager ()
   gamemanager = pl->CreateEntity ("ent_gamemanager", bl, "cc_gamemanager",
 	(const char*)0);
   if (!gamemanager) return false;
+
+  // @@@ Use celentity addon directly!
+  if (!AddLevel ("/cc/gamectrl", "gamecontrol.xml", "cc_gamectrlholder",
+	"cc_level", CEL_ZONE_LOADALL))
+    return false;
+
   return true;
 }
 
@@ -138,224 +138,6 @@ bool CrystalCore::AddLevel (const char* leveldir, const char* levelfile,
     return false;
 
   return true;
-}
-
-void CrystalCore::Bind (iPcCommandInput* pcinput, const char* cfg,
-    const char* def, const char* action, bool do_alt)
-{
-  csString event = app_cfg->GetStr (cfg, def);
-  if (event.Length () == 0) return;
-  pcinput->Bind (event, action);
-  if (do_alt)
-  {
-    csString cfg_alt = cfg;
-    cfg_alt += ".alt";
-    Bind (pcinput, cfg_alt, 0, action, false);
-  }
-}
-
-bool CrystalCore::CreatePlayer (const char* playername,
-	const char* level_entityname)
-{
-  // Now we construct the first part of our config name which is based
-  // on the playername.
-  csString cfgkey = "CrystalCore.";
-  cfgkey += playername;
-  cfgkey += ".";
-
-  // Create our player entity.
-  player = pl->CreateEntity ("ent_player", bl,
-  	app_cfg->GetStr (cfgkey+"Behaviour", "cc_player"),
-	"pcdefaultcamera",	// The player has a camera.
-	"pcmesh",		// This is the mesh for the player.
-	"pclinearmovement",	// Movement system property class.
-	"pcactormove",		// Actor movement control.
-	"pccommandinput",	// Keyboard movement.
-	"pcproperties",		// Attributes for player (health, ammo, ...).
-	"pcinventory",		// The inventory.
-	"pctimer",		// For mousemove.
-  	(const char*)0);
-  if (!player) return false;
-
-  // Set some settings.
-  ccBehaviourPlayer* bbplay = (ccBehaviourPlayer*)(player->GetBehaviour ());
-  float max_pickuprange = app_cfg->GetFloat (cfgkey+"MaxPickupRange", 3.0f);
-  float max_targetrange = app_cfg->GetFloat (cfgkey+"MaxTargetRange", 20.0f);
-  float hor_factor = app_cfg->GetFloat (cfgkey+"HorizontalMouseFactor", 0.7f);
-  float vert_factor = app_cfg->GetFloat (cfgkey+"VerticalMouseFactor", 0.6f);
-  bool inverted = app_cfg->GetBool (cfgkey+"Inverted", false);
-  bbplay->SetPlayerSettings (max_pickuprange, max_targetrange,
-  	hor_factor, vert_factor, inverted);
-  csString pickup_sound = app_cfg->GetStr (cfgkey+"PickupSound", "");
-  csString drop_sound = app_cfg->GetStr (cfgkey+"DropSound", "");
-  bbplay->SetSoundSettings (pickup_sound, drop_sound);
-
-  // Set up player properties.
-  csRef<iPcProperties> pcprop = CEL_QUERY_PROPCLASS_ENT (player, iPcProperties);
-  pcprop->SetProperty ("cc_health", (long)100);
-  pcprop->SetProperty ("cc_ammo", (long)25);
-
-  // Get the iPcCamera interface so that we can set the camera.
-  csRef<iPcDefaultCamera> pccamera = CEL_QUERY_PROPCLASS_ENT (
-  	player, iPcDefaultCamera);
-  // Get the zone manager from the level entity which should have been created
-  // by now.
-  iCelEntity* level = pl->FindEntity (level_entityname);
-  if (level == 0)
-  {
-    return ReportError (
-    	"Can't find level '%s' for creating the player!", level_entityname);
-  }
-
-  csRef<iPcZoneManager> pczonemgr = CEL_QUERY_PROPCLASS_ENT (level,
-  	iPcZoneManager);
-  pccamera->SetZoneManager (pczonemgr, true, levelloader->GetStartRegion (),
-  	levelloader->GetStartName ());
-
-  pccamera->SetMode (iPcDefaultCamera::firstperson);
-  pccamera->SetSpringParameters (
-  	app_cfg->GetFloat (cfgkey+"firstperson.SpringCoef", 10.0f),
-  	app_cfg->GetFloat (cfgkey+"firstperson.DampeningCoef", 0.1f),
-  	app_cfg->GetFloat (cfgkey+"firstperson.SpringLength", 0.01f));
-  pccamera->SetPitch (app_cfg->GetFloat (cfgkey+"firstperson.Pitch", -0.4f));
-
-  pccamera->SetMode (iPcDefaultCamera::thirdperson);
-  pccamera->SetSpringParameters (
-  	app_cfg->GetFloat (cfgkey+"thirdperson.SpringCoef", 3.5f),
-  	app_cfg->GetFloat (cfgkey+"thirdperson.DampeningCoef", 0.25f),
-  	app_cfg->GetFloat (cfgkey+"thirdperson.SpringLength", 0.01f));
-  pccamera->SetPitch (app_cfg->GetFloat (cfgkey+"thirdperson.Pitch", -0.4f));
-
-  pccamera->SetMode (iPcDefaultCamera::m64_thirdperson);
-  pccamera->SetSpringParameters (
-  	app_cfg->GetFloat (cfgkey+"m64_thirdperson.SpringCoef", 3.5f),
-  	app_cfg->GetFloat (cfgkey+"m64_thirdperson.DampeningCoef", 0.25f),
-  	app_cfg->GetFloat (cfgkey+"m64_thirdperson.SpringLength", 0.01f));
-  pccamera->SetMinMaxCameraDistance (
-  	app_cfg->GetFloat (cfgkey+"m64_thirdperson.MinDistance", 2.0f),
-  	app_cfg->GetFloat (cfgkey+"m64_thirdperson.MaxDistance", 6.0f));
-  pccamera->SetTurnSpeed (
-  	app_cfg->GetFloat (cfgkey+"m64_thirdperson.TurnSpeed", 1.0f));
-  pccamera->SetPitch (app_cfg->GetFloat (cfgkey+"m64_thirdperson.Pitch", -0.4f));
-
-  pccamera->SetMode (iPcDefaultCamera::lara_thirdperson);
-  pccamera->SetSpringParameters (
-  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.SpringCoef", 3.5f),
-  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.DampeningCoef", 0.25f),
-  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.SpringLength", 0.01f));
-  pccamera->SetMinMaxCameraDistance (
-  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.MinDistance", 2.0f),
-  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.MaxDistance", 6.0f));
-  pccamera->SetTurnSpeed (
-  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.TurnSpeed", 1.0f));
-  pccamera->SetSwingCoef (
-  	app_cfg->GetFloat (cfgkey+"lara_thirdperson.SwingCoef", 0.7f));
-  pccamera->SetPitch (app_cfg->GetFloat (cfgkey+"lara_thirdperson.Pitch", -0.4f));
-
-  pccamera->SetMode (iPcDefaultCamera::freelook);
-  pccamera->SetSpringParameters (
-  	app_cfg->GetFloat (cfgkey+"freelook.SpringCoef", 3.5f),
-  	app_cfg->GetFloat (cfgkey+"freelook.DampeningCoef", 0.25f),
-  	app_cfg->GetFloat (cfgkey+"freelook.SpringLength", 0.01f));
-  pccamera->SetMinMaxCameraDistance (
-  	app_cfg->GetFloat (cfgkey+"freelook.MinDistance", 2.0f),
-  	app_cfg->GetFloat (cfgkey+"freelook.MaxDistance", 16.0f));
-  pccamera->SetPitch (app_cfg->GetFloat (cfgkey+"freelook.Pitch", -0.4f));
-
-  pccamera->SetFirstPersonOffset (
-  	GetConfigVector (app_cfg, cfgkey+"FirstPersonOffset", "0,1,0"));
-  pccamera->SetThirdPersonOffset (
-  	GetConfigVector (app_cfg, cfgkey+"ThirdPersonOffset", "0,1,3"));
-
-  pccamera->SetModeName (app_cfg->GetStr (cfgkey+"CameraMode", "thirdperson"));
-
-  // Get the iPcMesh interface so we can load the right mesh
-  // for our player.
-  csRef<iPcMesh> pcmesh = CEL_QUERY_PROPCLASS_ENT (player, iPcMesh);
-  pcmesh->SetPath (app_cfg->GetStr (cfgkey+"ModelPath", 0));
-  pcmesh->SetMesh (
-	app_cfg->GetStr (cfgkey+"ModelName", "box"),
-	app_cfg->GetStr (cfgkey+"ModelFile", "/cc/models/box"));
-  if (!pcmesh->GetMesh ())
-    return ReportError (
-    	"Error loading model! You can download the models from:\n"
-	"http://www.crystalspace3d.org/support/crystalcore/\n"
-	"See instructions in README.TXT.");
-
-  if (pczonemgr->PointMesh (player->GetName (), levelloader->GetStartRegion (),
-  	levelloader->GetStartName ()))
-    return ReportError ("Can't find region or start position in region!");
-
-  // Get iPcLinearMovement so we can setup the movement system.
-  csRef<iPcLinearMovement> pclinmove = CEL_QUERY_PROPCLASS_ENT (player,
-  	iPcLinearMovement);
-  pclinmove->InitCD (
-  	GetConfigVector (app_cfg, cfgkey+"Body", "0.5,0.8,0.5"),
-  	GetConfigVector (app_cfg, cfgkey+"Legs", "0.5,0.4,0.5"),
-  	GetConfigVector (app_cfg, cfgkey+"Offset", "0,0,0"));
-
-  // Get the iPcActorMove interface so that we can set movement speed.
-  csRef<iPcActorMove> pcactormove =
-    CEL_QUERY_PROPCLASS_ENT (player, iPcActorMove);
-  pcactormove->SetMovementSpeed (app_cfg->GetFloat (cfgkey+"MoveSpeed", 2.0f));
-  pcactormove->SetRunningSpeed (app_cfg->GetFloat (cfgkey+"RunSpeed", 5.0f));
-  pcactormove->SetRotationSpeed (app_cfg->GetFloat (
-    cfgkey+"RotationSpeed", 1.75f));
-  pcactormove->SetJumpingVelocity (app_cfg->GetFloat (
-    cfgkey+"JumpingVelocity", 6.31f));
-
-  // Get iPcCommandInput so we can do key bindings. The behaviour layer
-  // will interprete the commands so the actor can move.
-  csRef<iPcCommandInput> pcinput = CEL_QUERY_PROPCLASS_ENT (player,
-  	iPcCommandInput);
-  // We read the key bindings from the standard app_cfg file.
-  pcinput->ScreenCoordinates (false);
-  Bind(pcinput, "CrystalCore.Keys.forward", "up", "forward");
-  Bind(pcinput, "CrystalCore.Keys.backward", "down", "backward");
-  Bind(pcinput, "CrystalCore.Keys.rotateleft", "left", "rotateleft");
-  Bind(pcinput, "CrystalCore.Keys.rotateright", "right", "rotateright");
-  Bind(pcinput, "CrystalCore.Keys.strafeleft", "a", "strafeleft");
-  Bind(pcinput, "CrystalCore.Keys.straferight", "d", "straferight");
-  Bind(pcinput, "CrystalCore.Keys.run", "shift", "run");
-  Bind(pcinput, "CrystalCore.Keys.cammode", "m", "cammode");
-  Bind(pcinput, "CrystalCore.Keys.jump", "space", "jump");
-  Bind(pcinput, "CrystalCore.Keys.center", "x", "center");
-  Bind(pcinput, "CrystalCore.Keys.lookup", "pgup", "lookup");
-  Bind(pcinput, "CrystalCore.Keys.lookdown", "pgdn", "lookdown");
-  Bind(pcinput, "CrystalCore.Keys.fire", "ctrl", "fire");
-
-  Bind(pcinput, "CrystalCore.Keys.clip_no", "f1", "clip_no");
-  Bind(pcinput, "CrystalCore.Keys.clip_1", "f2", "clip_1");
-  Bind(pcinput, "CrystalCore.Keys.clip_2", "f3", "clip_2");
-  Bind(pcinput, "CrystalCore.Keys.clip_3", "f4", "clip_3");
-  Bind(pcinput, "CrystalCore.Keys.clip_4", "f5", "clip_4");
-
-  Bind(pcinput, "CrystalCore.Keys.teleport", "t", "teleport");
-  Bind(pcinput, "CrystalCore.Keys.pickup", ",", "pickup");
-
-  Bind(pcinput, "CrystalCore.Keys.mousemove", "MouseAxis0", "mousemove");
-
-  // We use a timer for mouse movement.
-  csRef<iPcTimer> pctimer = CEL_QUERY_PROPCLASS_ENT (player, iPcTimer);
-  pctimer->WakeUpFrame (CEL_EVENT_PRE);
-
-  return true;
-}
-
-void CrystalCore::StopLevels ()
-{
-  if (player)
-  {
-    pl->RemoveEntity (player);
-    player = 0;
-  }
-  size_t i = levels.Length ();
-  while (i > 0)
-  {
-    i--;
-    pl->RemoveEntity (levels[i]);
-  }
-  levels.Empty ();
 }
 
 bool CrystalCore::CreateEntityFromMap (const char* entityname, iSector* sector,
@@ -416,6 +198,16 @@ bool CrystalCore::CreateEntitiesFromMap (iSector* sector, iCelRegion* region)
 iMeshWrapper* CrystalCore::FindMouseTarget (csVector3& isect,
 	float targetlimit)
 {
+  if (!player)
+  {
+    player = pl->FindEntity ("ent_player");
+    if (!player)
+    {
+      ReportError ("Can't find player!");
+      return 0;
+    }
+  }
+
   if (!player_camera)
     player_camera = CEL_QUERY_PROPCLASS_ENT (player, iPcCamera);
   csVector3 v;
@@ -754,22 +546,6 @@ bool CrystalCore::Application ()
 
   // Create the game manager entity.
   if (!CreateGameManager ())
-    return false;
-
-  // The screen manager.
-  screenmanager = new ccScreenManager ();
-  ccStartScreen* start_screen = new ccStartScreen (this);
-  screenmanager->RegisterScreen (start_screen);
-  start_screen->DecRef ();
-  ccGameScreen* game_screen = new ccGameScreen (this);
-  screenmanager->RegisterScreen (game_screen);
-  game_screen->DecRef ();
-  ccTestScreen* test_screen = new ccTestScreen (this);
-  screenmanager->RegisterScreen (test_screen);
-  test_screen->DecRef ();
-
-  // Activate the start menu.
-  if (!screenmanager->ActivateScreen ("ccStartScreen"))
     return false;
 
   // This calls the default runloop. This will basically just keep

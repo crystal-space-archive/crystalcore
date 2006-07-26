@@ -131,11 +131,6 @@ private:
   ccLevelLoader* levelloader;
 
   /**
-   * Screen manager.
-   */
-  ccScreenManager* screenmanager;
-
-  /**
    * The entity loader.
    */
   csRef<iEntityLoader> entityloader;
@@ -143,7 +138,7 @@ private:
   /**
    * The reference to our player entity. This is created by CreatePlayer().
    */
-  csRef<iCelEntity> player;
+  csWeakRef<iCelEntity> player;
 
   /**
    * Also keep a reference to the camera property class in the player
@@ -188,13 +183,6 @@ private:
    */
   bool ProcessPreLoads ();
 
-  /**
-   * Do a bind and make sure lower/upper case chars are also bound to the
-   * other case. Also support an '.alt' variant.
-   */
-  void Bind (iPcCommandInput* pcinput, const char* cfg, const char* def,
-	const char* action, bool do_alt = true);
-
 public:
   /**
    * Construct our game. This will do nothing yet, just set the application 
@@ -226,11 +214,6 @@ public:
    * Get application config.
    */
   iConfigManager* GetAppCfg () const { return app_cfg; }
-
-  /**
-   * Get the screen manager.
-   */
-  ccScreenManager* GetScreenManager () { return screenmanager; }
 
   /**
    * Exit the game.
@@ -282,16 +265,6 @@ public:
   bool AddLevel (const char* leveldir, const char* levelfile,
       const char* entityname, const char* behaviour,
       int loadingmode = CEL_ZONE_NORMAL);
-
-  /**
-   * Create the player entity.
-   */
-  bool CreatePlayer (const char* playername, const char* level_entityname);
-
-  /**
-   * Stop a game: remove the player and all levels.
-   */
-  void StopLevels ();
 
   /**
    * Create the game manager entity.
