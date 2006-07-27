@@ -70,29 +70,18 @@
 // CC Includes
 #include "application.h"
 #include "behaviourlayer.h"
-#include "levelloader.h"
 #include "behaviours/be_base.h"
 #include "behaviours/be_player.h"
 
 //------------------------------------------------------------------------
 
-CrystalCore::CrystalCore () : csApplicationFramework(), levelloader (0)
+CrystalCore::CrystalCore () : csApplicationFramework()
 {
   SetApplicationName ("crystalcore");
 }
 
 CrystalCore::~CrystalCore ()
 {
-  delete levelloader;
-}
-
-// Convenience function to get a csVector3 from a config file.
-static csVector3 GetConfigVector (iConfigManager* config,
-	const char* key, const char* def)
-{
-  csVector3 v;
-  sscanf (config->GetStr (key, def), "%f,%f,%f", &v.x, &v.y, &v.z);
-  return v;
 }
 
 bool CrystalCore::CreateGameManager ()
@@ -101,98 +90,13 @@ bool CrystalCore::CreateGameManager ()
 	(const char*)0);
   if (!gamemanager) return false;
 
-  // @@@ Use celentity addon directly!
-  if (!AddLevel ("/cc/gamectrl", "gamecontrol.xml", "cc_gamectrlholder",
-	"cc_level", CEL_ZONE_LOADALL))
-    return false;
-
-  return true;
-}
-
-bool CrystalCore::AddLevel (const char* leveldir, const char* levelfile,
-    const char* entityname, const char* behaviour, int loadingmode)
-{
+  // @@@ Configure!
+  const char* leveldir = "/cc/gamectrl";
+  const char* levelfile = "gamecontrol.xml";
   // Make 'leveldir' current vfs directory.
   if (!vfs->ChDirAuto (leveldir, 0, 0, levelfile))
     return false;
-
-  // To start a level we basically create the level entity,
-  // assign it the cc_level behaviour and then setup the pczonemanager
-  // property class which will load the actual levels.
-  csRef<iCelEntity> lev;
-  lev = pl->CreateEntity (entityname, bl, behaviour,
-  	"pczonemanager",	// Keep level data in this property class.
-	(const char*)0);
-  if (!lev) return false;
-
-  levels.Push (lev);
-
-  // Now get the iPcZoneManager interface so we can setup the level.
-  csRef<iPcZoneManager> zonemgr = CEL_QUERY_PROPCLASS_ENT (lev,
-  	iPcZoneManager);
-  
-  zonemgr->SetLoadingMode (loadingmode);
-
-  // Create the levelloader to load our level.
-  if (!levelloader->ParseLevel (levelfile, zonemgr))
-    return false;
-
-  return true;
-}
-
-bool CrystalCore::CreateEntityFromMap (const char* entityname, iSector* sector,
-  	iKeyValuePair* kvp, iCelRegion* region)
-{
-  // Get the document node that will load our entity.
-  iDocumentNode* ent_loader_node = levelloader->LoadEntityLoader (entityname);
-  if (!ent_loader_node) return false;
-
-  // Use it to create an entity.
-  iCelEntity* entity = entityloader->Load (ent_loader_node);
-  if (!entity) return false;
-
-  // Associate this entity with the region so that it will be removed
-  // later when the region is unloaded.
-  region->AssociateEntity (entity);
-
-  // Now get our CC specific behaviour interface so that we can further
-  // initialize the entity through our behaviour.
-  csRef<iCCBehaviour> ccbehaviour = SCF_QUERY_INTERFACE (
-  	entity->GetBehaviour (), iCCBehaviour);
-  // If the behaviour doesn't implement iCCBehaviour it is probably created
-  // by another behaviour layer. We leave it alone then.
-  if (ccbehaviour)
-  {
-    if (!ccbehaviour->InitEntity (sector, kvp))
-      return false;
-  }
-
-  return true;
-}
-
-bool CrystalCore::CreateEntitiesFromMap (iSector* sector, iCelRegion* region)
-{
-  // We use the iObject system here to find all the key/value pairs
-  // in this sector. That way we can find the entities to create.
-  csRef<iObjectIterator> it = sector->QueryObject ()->GetIterator ();
-  while (it->HasNext ())
-  {
-    csRef<iKeyValuePair> kp = SCF_QUERY_INTERFACE (it->Next (), iKeyValuePair);
-    if (kp)
-    {
-      // We found a key/value pair. Check if it is the one we need.
-      // @@@ In future consider using a string hash for this.
-      if (!strcmp (kp->GetKey (), "CrystalCore.Entity"))
-      {
-	const char* entityname = kp->GetValue ("type");
-        if (!CreateEntityFromMap (entityname, sector, kp, region))
-	  return ReportError ("Error creating entity '%s' in sector '%s'!",
-	  	entityname, sector->QueryObject ()->GetName ());
-      }
-    }
-  }
-
-  return true;
+  return loader->LoadMapFile (levelfile, false);
 }
 
 iMeshWrapper* CrystalCore::FindMouseTarget (csVector3& isect,
@@ -539,10 +443,6 @@ bool CrystalCore::Application ()
   // Preload all models.
   if (!ProcessPreLoads ())
     return false;
-
-  // Here we create our class that is responsible for loading
-  // levels and entities in Crystal Core.
-  levelloader = new ccLevelLoader (this);
 
   // Create the game manager entity.
   if (!CreateGameManager ())

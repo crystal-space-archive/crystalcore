@@ -59,7 +59,6 @@
 	    -   dir = directory
 	    -   file = file
 	    -   ent = entity name
-	    -   behaviour = behaviour name
 	    -   mode = loading mode
 	    -->
 	  <event name="addlevel">
@@ -68,7 +67,7 @@
 	    <if eval="!chdirauto(@dir,@file)">
 	      <reporterror message="'Cannot find '+@file+' at '+@dir+'!'" />
 	    </if>
-	    <createentity name="@ent" behaviour="@behaviour" />
+	    <createentity name="@ent" />
 	    <createpropclass entity="@ent" name="pczonemanager" />
 	    <default propclass="pc(@ent,pczonemanager)" />
 	    <expr eval="SetLoadingMode{mode=@mode}" />
@@ -86,14 +85,14 @@
 	  <event name="startgame">
 	    <lvar name="dir" value="@dir" />
 	    <lvar name="file" value="'level.xml'" />
-	    <expr eval="addlevel(dir=#dir,file=#file,ent=ent_level,behaviour=cc_level,mode=normal)" />
+	    <expr eval="addlevel(dir=#dir,file=#file,ent=ent_level,mode=normal)" />
 
 	    <lvar name="playername" value="config('CrystalCore.Player.Name','ent_player')" />
 	    <expr eval="createplayer(name=#playername)" />
 
 	    <lvar name="dir" value="config('CrystalCore.GameMenuLevel','')" />
 	    <lvar name="file" value="config('CrystalCore.GameMenuLevelFile','')" />
-	    <expr eval="addlevel(dir=#dir,file=#file,ent=hud_level,behaviour=cc_level,mode=loadall)" />
+	    <expr eval="addlevel(dir=#dir,file=#file,ent=hud_level,mode=loadall)" />
 	  </event>
 
 	  <!--
@@ -189,7 +188,7 @@
 	  <event name="activate">
 	    <lvar name="dir" value="config('CrystalCore.StartMenuLevel','')" />
 	    <lvar name="file" value="config('CrystalCore.StartMenuLevelFile','')" />
-	    <expr eval="addlevel(dir=#dir,file=#file,ent=menu_level,behaviour=cc_level,mode=loadall)" />
+	    <expr eval="addlevel(dir=#dir,file=#file,ent=menu_level,mode=loadall)" />
 	  </event>
 
 	  <event name="deactivate">

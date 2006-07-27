@@ -42,6 +42,7 @@ struct iObjectRegistry;
 struct iEvent;
 struct iVFS;
 struct iEngine;
+struct iLoader;
 struct iGraphics3D;
 struct iCelPlLayer;
 struct iCelBlLayer;
@@ -53,9 +54,6 @@ struct iMouseDriver;
 struct iCollideSystem;
 struct iPcCamera;
 struct iPcCommandInput;
-
-class ccLevelLoader;
-class ccScreenManager;
 
 /**
  * This is the main class of the Crystal Core project. It contains the
@@ -124,11 +122,6 @@ private:
    * to control this.
    */
   csRefArray<iCelEntity> levels;
-
-  /**
-   * Our Crystal Core specific level loader class.
-   */
-  ccLevelLoader* levelloader;
 
   /**
    * The entity loader.

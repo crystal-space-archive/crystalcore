@@ -3,6 +3,8 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+27-Jul-2006
+	- Jorrit cleaned up a lot of code from CC.
 26-Jul-2006
 	- Jorrit completed the first phase of the new gamecontrol
 	  entity. It works more or less. There is still a bug that it
