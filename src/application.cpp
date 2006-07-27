@@ -92,8 +92,7 @@ bool CrystalCore::CreateGameManager ()
 
   // @@@ Configure!
   const char* leveldir = "/cc/gamectrl";
-  const char* levelfile = "gamecontrol.xml";
-  // Make 'leveldir' current vfs directory.
+  const char* levelfile = "screenmanager.xml";
   if (!vfs->ChDirAuto (leveldir, 0, 0, levelfile))
     return false;
   return loader->LoadMapFile (levelfile, false);
