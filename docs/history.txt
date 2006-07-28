@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+28-Jul-2006
+	- Jorrit removed the mousemove code from CC since CC now uses
+	  the mousemove code out of pcactormove.
 27-Jul-2006
 	- Jorrit cleaned up a lot of code from CC.
 	- Jorrit renamed datacontrol.xml to screenmanager.xml.

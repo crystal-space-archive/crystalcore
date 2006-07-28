@@ -1,0 +1,16 @@
+<world>
+    <addon plugin="cel.addons.xmlscripts">
+	<layer>blxml</layer>
+        <pcfactory>cel.pcfactory.properties</pcfactory>
+
+	<script name="cc_player">
+	  <event name="init">
+	  </event>
+	</script>
+    </addon>
+
+    <addon plugin="cel.addons.celentity" entityname="ent_player">
+        <behaviour name="cc_player" layer="blxml" />
+    </addon>
+
+</world>

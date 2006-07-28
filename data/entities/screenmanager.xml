@@ -109,7 +109,6 @@
 	    <createpropclass entity="ent_player" name="pccommandinput" />
 	    <createpropclass entity="ent_player" name="pcproperties" />
 	    <createpropclass entity="ent_player" name="pcinventory" />
-	    <createpropclass entity="ent_player" name="pctimer" />
 	    <!-- @@@ Do player and sound settings! -->
 
 	    <var entity="ent_player" name="cc_health" value="100" />
@@ -177,8 +176,6 @@
 	    <expr eval="bind(cfg=pickup,def=',',action=pickup,doalt=true)" />
 
 	    <expr eval="bind(cfg=mousemove,def=MouseAxis0,action=mousemove,doalt=true)" />
-
-	    <action propclass="pc(ent_player,pctimer)" id="actid(WakeUpFrame)" />
 	  </event>
 	</script>
 

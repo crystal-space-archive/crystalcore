@@ -80,8 +80,6 @@ private:
   csStringID id_pccommandinput_teleport1;
   csStringID id_pccommandinput_pickup1;
 
-  csStringID id_pctimer_wakeupframe;
-
   csStringID id_cc_damage;
   csStringID id_cc_drop;
   csStringID id_damage_amount;
@@ -102,14 +100,6 @@ private:
   iPcMesh* GetMesh ();
   csWeakRef<iPcInventory> pcinv;
   iPcInventory* GetInv ();
-
-  // For mouse movement.
-  csRef<iVirtualClock> vc;
-  csTicks last_ticks;
-  float last_x, last_y;		// Last x,y coordinates for mouse.
-  iGraphics2D* g2d;
-  int frame_width, frame_height;
-  float totdelta;
 
   // Sounds.
   csRef<iSndSysSource> pickup_source;
@@ -133,7 +123,8 @@ private:
 
   // Pick up targetted item.
   void Pickup ();
-  // Drop item. This only plays a sound. The rest of the dropping is handled in hud entity.
+  // Drop item. This only plays a sound. The rest of the dropping is
+  // handled in hud entity.
   void Drop ();
 
   /**
