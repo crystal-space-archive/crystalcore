@@ -115,29 +115,9 @@ private:
   csRef<iCelEntity> gamemanager;
 
   /**
-   * An array of references to all levels we loaded. When the game
-   * is active this will typically at least contain two levels: one for
-   * the game and one for the hud system. In case of the start menu
-   * only the menu level will be active. Use AddLevel() and StopLevels()
-   * to control this.
-   */
-  csRefArray<iCelEntity> levels;
-
-  /**
    * The entity loader.
    */
   csRef<iEntityLoader> entityloader;
-
-  /**
-   * The reference to our player entity. This is created by CreatePlayer().
-   */
-  csWeakRef<iCelEntity> player;
-
-  /**
-   * Also keep a reference to the camera property class in the player
-   * entity.
-   */
-  csWeakRef<iPcCamera> player_camera;
 
   /**
    * Setup everything that needs to be rendered on screen. This routine
@@ -237,61 +217,9 @@ public:
   virtual bool Application ();
 
   /**
-   * Add a level on the given vfs path. This function will load the
-   * given level file it can find in the given directory. This level
-   * descriptor file will describe the zones, regions, and maps that
-   * are needed to fire a level.
-   * This function returns false if there is a failure to load the level.
-   * The error will be already reported.
-   * This function will also find all entities in the world file and create
-   * CEL entities for them. Entities in the world file are are indicated as
-   * follows:
-   *   <key name="CrystalCore.Entity" type="<type>" position="<x>,<y>,<z>" />
-   * These are placed in a sector.
-   * \param leveldir is the VFS path of the level.
-   * \param levelfile is the name level file in that dir.
-   * \param entityname name of the entity for this level.
-   * \param behaviour is the name of the behaviour to use for the
-   *        level entity.
-   * \param the loading mode for the zone manager (CEL_ZONE_xxx).
-   */
-  bool AddLevel (const char* leveldir, const char* levelfile,
-      const char* entityname, const char* behaviour,
-      int loadingmode = CEL_ZONE_NORMAL);
-
-  /**
    * Create the game manager entity.
    */
   bool CreateGameManager ();
-
-  /**
-   * Create a entity (usually called from within StartLevel()).
-   */
-  bool CreateEntityFromMap (const char* entityname, iSector* sector,
-  	iKeyValuePair* kvp, iCelRegion* region);
-
-  /**
-   * StartLevel() calls this function for a sector to find all
-   * entities in that sector. This will create all entities it
-   * can find in that sector (using key-value pairs with key name
-   * equal to 'CrystalCore.Entity'). Returns false on failure.
-   */
-  bool CreateEntitiesFromMap (iSector* sector, iCelRegion* region);
-
-  /**
-   * Find the mesh which we are currently targetting.
-   * Returns the intersection point in 'isect'. Returns 0 if there is
-   * no target within the given target limit (distance). If there is
-   * no target then 'isect' will be set to the final point we can
-   * reach along the given path.
-   */
-  iMeshWrapper* FindMouseTarget (csVector3& isect, float targetlimit);
-
-  /**
-   * Find the first mesh that we hit between start and end.
-   */
-  iMeshWrapper* TraceBeam (iSector* sector, const csVector3& start,
-  	const csVector3& end);
 };
 
 #endif

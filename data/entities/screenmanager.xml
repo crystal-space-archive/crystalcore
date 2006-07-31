@@ -21,39 +21,6 @@
 	</script>
 
 	<script name="cc_screen">
-
-	  <!--
-	    - Parse a config vector3.
-	    - Parameters:
-	    -    key = key name
-	    -    def = default value
-	    -->
-	  <event name="getcfgvector">
-	    <lvar name="vec" value="config(@key,@def)" />
-	    <strsplit string="#vec" left="x" delimiter="','" right="rem" />
-	    <strsplit string="?rem" left="y" delimiter="','" right="z" />
-	    <return value="[?x,?y,?z]" />
-	  </event>
-
-	  <!--
-	    - Bind a key based on config.
-	    -   cfg = config key name
-	    -   def = default
-	    -   action = action name
-	    -   doalt = true or false to do alternate
-	    -->
-	  <event name="bind">
-	    <lvar name="event" value="config('CrystalCore.Keys.'+@cfg,@def)" />
-	    <if eval="#event==''">
-	      <stop />
-	    </if>
-	    <default propclass="pc(ent_player,pccommandinput)" />
-	    <expr eval="Bind{trigger=#event,command=@action}" />
-	    <if eval="@doalt">
-	      <expr eval="bind(cfg=@cfg+'.alt',def='',action=@action,doalt=false)" />
-	    </if>
-	  </event>
-
 	  <!--
 	    - Parameters
 	    -   dir = directory
@@ -101,81 +68,10 @@
 	    -->
 	  <event name="createplayer">
 	    <lvar name="cfgkey" value="'CrystalCore.'+@name+'.'" />
-	    <createentity name="ent_player" behaviour="config(#cfgkey+Behaviour,cc_player)" />
-	    <createpropclass entity="ent_player" name="pcdefaultcamera" />
-	    <createpropclass entity="ent_player" name="pcmesh" />
-	    <createpropclass entity="ent_player" name="pclinearmovement" />
-	    <createpropclass entity="ent_player" name="pcactormove" />
-	    <createpropclass entity="ent_player" name="pccommandinput" />
-	    <createpropclass entity="ent_player" name="pcproperties" />
-	    <createpropclass entity="ent_player" name="pcinventory" />
-	    <!-- @@@ Do player and sound settings! -->
-
-	    <var entity="ent_player" name="cc_health" value="100" />
-	    <var entity="ent_player" name="cc_ammo" value="25" />
-
-	    <default propclass="pc(ent_player,pcdefaultcamera)" />
-	    <lvar name="region" value="property(pc(ent_level,pczonemanager),propid(lastregion))" />
-	    <lvar name="start" value="property(pc(ent_level,pczonemanager),propid(laststart))" />
-	    <expr eval="SetZoneManager{entity=ent(ent_level),region=#region,start=#start}" />
-	    <lvar name="spr1" value="float(config(#cfgkey+SpringCoef,'10.0'))" />
-	    <lvar name="spr2" value="float(config(#cfgkey+DampeningCoef,'0.1'))" />
-	    <lvar name="spr3" value="float(config(#cfgkey+SpringLength,'0.01'))" />
-	    <lvar name="spr" value="[#spr1,#spr2,#spr3]" />
-	    <lvar name="pitch" value="float(config(#cfgkey+Pitch,'-0.4'))" />
-	    <!-- @@@ Better config! -->
-	    <expr eval="SetCamera{modename=firstperson,spring=#spr,fpoffset=[0,1,0],tpoffset=[0,1,3]}" />
-
-	    <default propclass="pc(ent_player,pcmesh)" />
-	    <lvar name="path" value="config(#cfgkey+ModelPath,'')" />
-	    <lvar name="file" value="config(#cfgkey+ModelFile,'/cc/models/box')" />
-	    <lvar name="fact" value="config(#cfgkey+ModelName,box)" />
-	    <if eval="!LoadMeshPath{path=#path,filename=#file,factoryname=#fact}">
-	      <stop />
-	    </if>
-
-	    <default propclass="pc(ent_level,pczonemanager)" />
-	    <expr eval="PointMesh{entity=ent_player,region=#region,start=#start}" />
-
-	    <default propclass="pc(ent_player,pclinearmovement)" />
-	    <lvar name="body" value="getcfgvector(key=#cfgkey+Body,def='0.5,0.8,0.5')" />
-	    <lvar name="legs" value="getcfgvector(key=#cfgkey+Legs,def='0.5,0.4,0.5')" />
-	    <lvar name="offset" value="getcfgvector(key=#cfgkey+Offset,def='0,0,0')" />
-	    <expr eval="InitCD{body=#body,legs=#legs,offset=#offset}" />
-
-	    <default propclass="pc(ent_player,pcactormove)" />
-	    <lvar name="movespeed" value="float(config(#cfgkey+MoveSpeed,'2.0'))" />
-	    <lvar name="runspeed" value="float(config(#cfgkey+RunSpeed,'5.0'))" />
-	    <lvar name="rotspeed" value="float(config(#cfgkey+RotationSpeed,'1.75'))" />
-	    <lvar name="jumpspeed" value="float(config(#cfgkey+JumpingVelocity,'6.31'))" />
-	    <expr eval="SetSpeed{movement=#movespeed,running=#runspeed,rotation=#rotspeed,jumping=#jumpspeed}" />
-
-	    <default propclass="pc(ent_player,pccommandinput)" />
-	    <property id="propid(screenspace)" value="false" />
-	    <expr eval="bind(cfg=forward,def=up,action=forward,doalt=true)" />
-	    <expr eval="bind(cfg=backward,def=down,action=backward,doalt=true)" />
-	    <expr eval="bind(cfg=rotateleft,def=left,action=rotateleft,doalt=true)" />
-	    <expr eval="bind(cfg=rotateright,def=right,action=rotateright,doalt=true)" />
-	    <expr eval="bind(cfg=strafeleft,def=a,action=strafeleft,doalt=true)" />
-	    <expr eval="bind(cfg=straferight,def=d,action=straferight,doalt=true)" />
-	    <expr eval="bind(cfg=run,def=shift,action=run,doalt=true)" />
-	    <expr eval="bind(cfg=cammode,def=m,action=cammode,doalt=true)" />
-	    <expr eval="bind(cfg=jump,def=space,action=jump,doalt=true)" />
-	    <expr eval="bind(cfg=center,def=x,action=center,doalt=true)" />
-	    <expr eval="bind(cfg=lookup,def=pgup,action=lookup,doalt=true)" />
-	    <expr eval="bind(cfg=lookdown,def=pgdn,action=lookdown,doalt=true)" />
-	    <expr eval="bind(cfg=fire,def=ctrl,action=fire,doalt=true)" />
-
-	    <expr eval="bind(cfg=clip_no,def=f1,action=clip_no,doalt=true)" />
-	    <expr eval="bind(cfg=clip_1,def=f2,action=clip_1,doalt=true)" />
-	    <expr eval="bind(cfg=clip_2,def=f3,action=clip_2,doalt=true)" />
-	    <expr eval="bind(cfg=clip_3,def=f4,action=clip_3,doalt=true)" />
-	    <expr eval="bind(cfg=clip_4,def=f5,action=clip_4,doalt=true)" />
-
-	    <expr eval="bind(cfg=teleport,def=t,action=teleport,doalt=true)" />
-	    <expr eval="bind(cfg=pickup,def=',',action=pickup,doalt=true)" />
-
-	    <expr eval="bind(cfg=mousemove,def=MouseAxis0,action=mousemove,doalt=true)" />
+	    <createentity name="ent_player" layer="blxml"
+	      behaviour="config(#cfgkey+Behaviour,cc_player)" />
+	    <var entity="ent_player" name="name" value="@name" />
+	    <expr eval="ent_player::realinit()" /> 
 	  </event>
 	</script>
 

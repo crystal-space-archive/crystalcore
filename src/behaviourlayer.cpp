@@ -27,7 +27,6 @@
 // CC Includes
 #include "application.h"
 #include "behaviourlayer.h"
-#include "behaviours/be_player.h"
 #include "behaviours/be_creature.h"
 #include "behaviours/be_teleport.h"
 #include "behaviours/be_comscreenctrl.h"
@@ -56,9 +55,7 @@ iCelBehaviour* ccBehaviourLayer::CreateBehaviour (iCelEntity* entity,
   iCelBehaviour* behave = 0;
 
   // @@@ This is slow! We need to use a string set here!
-  if (!strcmp (name, "cc_player"))
-    behave = new ccBehaviourPlayer (this, entity);
-  else if (!strcmp (name, "cc_creature"))
+  if (!strcmp (name, "cc_creature"))
     behave = new ccBehaviourCreature (this, entity);
   else if (!strcmp (name, "cc_base"))
     behave = new ccBehaviourBase (this, entity);

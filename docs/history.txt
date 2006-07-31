@@ -3,6 +3,9 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+31-Jul-2006
+	- Jorrit cleaned up a lot more code from CC. The player behaviour
+	  has now been ported to XML.
 28-Jul-2006
 	- Jorrit removed the mousemove code from CC since CC now uses
 	  the mousemove code out of pcactormove.
