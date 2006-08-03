@@ -1,0 +1,73 @@
+<world>
+    <addon plugin="cel.addons.xmlscripts">
+	<layer>blxml</layer>
+        <pcfactory>cel.pcfactory.properties</pcfactory>
+
+	<script name="cc_gamemanager">
+	  <event name="init">
+	    <var name="explosion_number" value="0" />
+	  </event>
+
+	  <!--
+	    - Start the game.
+	    -->
+	  <event name="cc_startgame">
+	    <expr eval="cc_screenmanager::cc_switchscreen(screen=game)" />
+	  </event>
+
+	  <!--
+	    - Start the test game.
+	    -->
+	  <event name="cc_starttest">
+	    <expr eval="cc_screenmanager::cc_switchscreen(screen=test)" />
+	  </event>
+
+	  <!--
+	    - Exit the game.
+	    -->
+	  <event name="cc_exitgame">
+	    <expr eval="cc_screenmanager::cc_switchscreen(screen=start)" />
+	  </event>
+
+	  <!--
+	    - Exit CC in general.
+	    -->
+	  <event name="cc_exit">
+	    <quit />
+	  </event>
+
+	  <!--
+	    - Send out area damage.
+	    - Parameters:
+	    -    - amount: amount of damage
+	    -    - source: name of the source entity causing the damage
+	    -    - sector: sector where the damage originates
+	    -    - position: position where the damage origates
+	    -    - type: type of damage (one of 'cc_damage_...')
+	    -->
+	  <event name="cc_areadamage">
+	  </event>
+
+	  <!--
+	    - Create an explosion.
+	    -    - amount: amount of damage
+	    -    - source: source entity name generating the explosion
+	    -    - sector: sector where the damage originates
+	    -    - position: position where the damage origates
+	    -->
+	  <event name="cc_explosion">
+	    <var name="explosion_number" value="?explosion_number+1" />
+	    <createentity name="explosion+?explosion_number" template="explosiontpl">
+	      <par name="amount" value="@amount" />
+	      <par name="position" value="@position" />
+	      <par name="sector" value="@sector" />
+	    </createentity>
+	  </event>
+	</script>
+    </addon>
+
+    <addon plugin="cel.addons.celentity" entityname="ent_gamemanager">
+        <behaviour name="cc_gamemanager" layer="blxml" />
+    </addon>
+
+</world>

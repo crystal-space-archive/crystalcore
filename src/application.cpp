@@ -85,10 +85,6 @@ CrystalCore::~CrystalCore ()
 
 bool CrystalCore::CreateGameManager ()
 {
-  gamemanager = pl->CreateEntity ("ent_gamemanager", bl, "cc_gamemanager",
-	(const char*)0);
-  if (!gamemanager) return false;
-
   // @@@ Configure!
   const char* leveldir = "/cc/gamectrl";
   const char* levelfile = "screenmanager.xml";
@@ -101,6 +97,12 @@ bool CrystalCore::CreateGameManager ()
   if (!vfs->ChDirAuto (leveldir, 0, 0, playerfile))
     return false;
   if (!loader->LoadMapFile (playerfile, false))
+    return false;
+
+  const char* gamemgrfile = "gamemanager.xml";
+  if (!vfs->ChDirAuto (leveldir, 0, 0, gamemgrfile))
+    return false;
+  if (!loader->LoadMapFile (gamemgrfile, false))
     return false;
 
   return true;
@@ -368,6 +370,8 @@ bool CrystalCore::Application ()
     return ReportError ("Error loading projectile factory!");
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.soundsource"))
     return ReportError ("Error loading soundsource factory!");
+  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.damage"))
+    return ReportError ("Error loading damage factory!");
 
   // Here we create an instance of our own behaviour layer and register
   // that to the physical layer.

@@ -30,7 +30,6 @@
 #include "behaviours/be_creature.h"
 #include "behaviours/be_teleport.h"
 #include "behaviours/be_comscreenctrl.h"
-#include "behaviours/be_gamemgr.h"
 
 CS_LEAKGUARD_IMPLEMENT (ccBehaviourLayer);
 
@@ -63,8 +62,6 @@ iCelBehaviour* ccBehaviourLayer::CreateBehaviour (iCelEntity* entity,
     behave = new ccBehaviourTeleport (this, entity);
   else if (!strcmp (name, "cc_comscreenctrl"))
     behave = new ccBehaviourComScreenControl (this, entity);
-  else if (!strcmp (name, "cc_gamemanager"))
-    behave = new ccBehaviourGameManager (this, entity);
 
   if (behave)
   {

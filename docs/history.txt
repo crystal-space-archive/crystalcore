@@ -3,6 +3,10 @@ http://www.crystalspaced3d.org/
 
 The history order is reversed so that new features are at the top.
 
+3-Aug-2006
+	- Jorrit removed the cc game manager from C++ behaviour layer
+	  and rewrote it in XML.
+	- Jorrit changed CC to use the new pcdamage from CEL.
 31-Jul-2006
 	- Jorrit cleaned up a lot more code from CC. The player behaviour
 	  has now been ported to XML.

@@ -109,12 +109,6 @@ private:
   csRef<iCelBlLayer> bl;
 
   /**
-   * The reference to our game manager entity. This entity is responsible
-   * for switching between different states of the game.
-   */
-  csRef<iCelEntity> gamemanager;
-
-  /**
    * The entity loader.
    */
   csRef<iEntityLoader> entityloader;

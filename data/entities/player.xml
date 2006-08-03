@@ -233,10 +233,7 @@
 	  <!--
 	    - We got damage.
 	    -->
-	  <event name="cc_damage">
-	    <!-- Don't hit ourselves -->
-	    <if eval="@source==entname()"> <stop/> </if>
-
+	  <event name="pcdamage_hurt">
 	    <var name="cc_health" value="?cc_health-@amount" />
 	    <!-- @@@ Check on death! -->
 	  </event>
