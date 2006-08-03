@@ -77,7 +77,6 @@
 	    <pcfactory>cel.pcfactory.billboard</pcfactory>
 	    <pcfactory>cel.pcfactory.properties</pcfactory>
 	    <pcfactory>cel.pcfactory.inventory</pcfactory>
-	    <layer>blxml</layer>
 
 	    <script name="menu">
 	        <event name="init">
@@ -85,8 +84,8 @@
 		    <if eval="?cc_uivol>0.01">
 		        <sound name="ccintro" loop="false" volume="?cc_uivol" />
 		    </if>
-		    <createentity name="background" layer="blxml" behaviour="menu_bg" />
-		    <createentity name="start_menu" layer="blxml" behaviour="start_menu" />
+		    <createentity name="background" behaviour="menu_bg" />
+		    <createentity name="start_menu" behaviour="start_menu" />
 		</event>
 	    </script>
 
@@ -418,7 +417,7 @@
 		  -->
 		<event name="createslider">
 		    <lvar name="ent" value="'s'+?menu_ent" />
-		    <createentity name="#ent" layer="blxml" behaviour="menu_slider" />
+		    <createentity name="#ent" behaviour="menu_slider" />
 		    <expr eval="(#ent)::setup(y=?rightmenu_y,config=@config,text=@text,min=@min,max=@max,scale=@scale)" />
 		    <var name="rightmenu_y" value="?rightmenu_y+15000" />
 		    <var name="menu_ent" value="?menu_ent+1" />
@@ -434,7 +433,7 @@
 		  -->
 		<event name="createoptionbutton">
 		    <lvar name="ent" value="'o'+?menu_ent" />
-		    <createentity name="#ent" layer="blxml" behaviour="menu_optionbutton" />
+		    <createentity name="#ent" behaviour="menu_optionbutton" />
 		    <expr eval="(#ent)::setup(y=?rightmenu_y,config=@config)" />
 		    <var name="rightmenu_y" value="?rightmenu_y+15000" />
 		    <var name="menu_ent" value="?menu_ent+1" />
@@ -451,7 +450,7 @@
 		  -->
 		<event name="createitem">
 		    <lvar name="ent" value="'m'+?menu_ent" />
-		    <createentity name="#ent" layer="blxml" behaviour="menu_item" />
+		    <createentity name="#ent" behaviour="menu_item" />
 		    <expr eval="(#ent)::setup(text=@text,y=?menu_y,event=@event)" />
 		    <var name="menu_y" value="?menu_y+20100" />
 		    <var name="menu_ent" value="?menu_ent+1" />
@@ -513,7 +512,7 @@
 			    	<lvar name="menu" value="strsub(?exit_event,5,1000)" />
 				<expr eval="destroymenu()" />
 				<destroyentity name="ent()" />
-				<createentity name="#menu" layer="blxml" behaviour="#menu" />
+				<createentity name="#menu" behaviour="#menu" />
 				<stop />
 			    </if>
 			    <expr eval="destroymenu()" />
@@ -549,7 +548,7 @@
 		    <expr eval="createitem(text='SETTINGS',event=MENU_settings_menu)" />
 		    <expr eval="createitem(text='CREDITS',event=MENU_credits_menu)" />
 		    <expr eval="createitem(text='EXIT',event=cc_exit)" />
-		    <createentity name="outside" layer="blxml" behaviour="menu_outside" />
+		    <createentity name="outside" behaviour="menu_outside" />
 		</event>
 
 		<event name="destroymenu">
@@ -605,7 +604,7 @@
 	        <event name="init">
 		    <super />
 		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
-		    <createentity name="credits" layer="blxml" behaviour="menu_credits" />
+		    <createentity name="credits" behaviour="menu_credits" />
 		</event>
 
 		<event name="destroymenu">
@@ -655,7 +654,7 @@
 	        <event name="init">
 		    <super />
 		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
-		    <createentity name="notimplemented" layer="blxml" behaviour="menu_notimplemented" />
+		    <createentity name="notimplemented" behaviour="menu_notimplemented" />
 		</event>
 
 		<event name="destroymenu">
@@ -818,7 +817,7 @@
 
 	</addon>
     	<addon plugin="cel.addons.celentity" entityname="menu" >
-	    <behaviour layer="blxml" name="menu" />
+	    <behaviour name="menu" />
 	</addon>
 
     </sector>

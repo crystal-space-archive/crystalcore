@@ -1,13 +1,12 @@
 <world>
     <addon plugin="cel.addons.xmlscripts">
-	<layer>blxml</layer>
         <pcfactory>cel.pcfactory.properties</pcfactory>
 
 	<script name="cc_screenmanager">
 	  <event name="init">
-	    <createentity name="cc_screen_start" layer="blxml" behaviour="cc_screen_start" />
-	    <createentity name="cc_screen_game" layer="blxml" behaviour="cc_screen_game" />
-	    <createentity name="cc_screen_test" layer="blxml" behaviour="cc_screen_test" />
+	    <createentity name="cc_screen_start" behaviour="cc_screen_start" />
+	    <createentity name="cc_screen_game" behaviour="cc_screen_game" />
+	    <createentity name="cc_screen_test" behaviour="cc_screen_test" />
 	    <var name="cc_currentscreen" value="start" />
 	    <expr eval="('cc_screen_'+?cc_currentscreen)::activate()" />
 	  </event>
@@ -68,7 +67,7 @@
 	    -->
 	  <event name="createplayer">
 	    <lvar name="cfgkey" value="'CrystalCore.'+@name+'.'" />
-	    <createentity name="ent_player" layer="blxml"
+	    <createentity name="ent_player"
 	      behaviour="config(#cfgkey+Behaviour,cc_player)" />
 	    <var entity="ent_player" name="name" value="@name" />
 	    <expr eval="ent_player::realinit()" /> 
@@ -121,7 +120,7 @@
     </addon>
 
     <addon plugin="cel.addons.celentity" entityname="cc_screenmanager">
-        <behaviour name="cc_screenmanager" layer="blxml" />
+        <behaviour name="cc_screenmanager" />
     </addon>
 
 </world>

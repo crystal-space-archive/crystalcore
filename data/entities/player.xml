@@ -5,7 +5,6 @@
     </sounds>
 
     <addon plugin="cel.addons.xmlscripts">
-	<layer>blxml</layer>
         <pcfactory>cel.pcfactory.properties</pcfactory>
 
 	<script name="cc_player">

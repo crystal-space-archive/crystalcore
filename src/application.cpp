@@ -69,8 +69,6 @@
 
 // CC Includes
 #include "application.h"
-#include "behaviourlayer.h"
-#include "behaviours/be_base.h"
 
 //------------------------------------------------------------------------
 
@@ -373,20 +371,14 @@ bool CrystalCore::Application ()
   if (!pl->LoadPropertyClassFactory ("cel.pcfactory.damage"))
     return ReportError ("Error loading damage factory!");
 
-  // Here we create an instance of our own behaviour layer and register
-  // that to the physical layer.
-  bl.AttachNew (new ccBehaviourLayer (this));
-  pl->RegisterBehaviourLayer (bl);
-  object_reg->Register (bl, "iCelBlLayer");
-
-  // Now create the XML behaviour layer as well.
+  // Create the XML behaviour layer.
   csRef<iPluginManager> plugin_mgr = CS_QUERY_REGISTRY (object_reg,
   	iPluginManager);
   csRef<iCelBlLayer> blxml = CS_LOAD_PLUGIN (plugin_mgr,
       "cel.behaviourlayer.xml", iCelBlLayer);
   if (!blxml)
     return ReportError ("Can't load XML behaviour layer!");
-  object_reg->Register (blxml, "blxml");
+  object_reg->Register (blxml, "iCelBlLayer");
   pl->RegisterBehaviourLayer (blxml);
 
   // Mount all VFS paths we need from crystalcore.cfg.

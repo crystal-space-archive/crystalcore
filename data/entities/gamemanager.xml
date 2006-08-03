@@ -1,6 +1,5 @@
 <world>
     <addon plugin="cel.addons.xmlscripts">
-	<layer>blxml</layer>
         <pcfactory>cel.pcfactory.properties</pcfactory>
 
 	<script name="cc_gamemanager">
@@ -67,7 +66,7 @@
     </addon>
 
     <addon plugin="cel.addons.celentity" entityname="ent_gamemanager">
-        <behaviour name="cc_gamemanager" layer="blxml" />
+        <behaviour name="cc_gamemanager" />
     </addon>
 
 </world>

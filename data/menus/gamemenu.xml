@@ -58,7 +58,6 @@
 
     	<addon plugin="cel.addons.xmlscripts">
 	    <pcfactory>cel.pcfactory.pccommandinput</pcfactory>
-	    <layer>blxml</layer>
 
 	    <script name="crosshair">
 	        <event name="init">
@@ -117,10 +116,10 @@
 		</event>
 
 	        <event name="init">
-		    <createentity name="hud_health" layer="blxml" behaviour="hud_health" />
-		    <createentity name="hud_ammo" layer="blxml" behaviour="hud_ammo" />
-		    <createentity name="hud_inv" layer="blxml" behaviour="hud_inv" />
-		    <createentity name="hud_msg" layer="blxml" behaviour="hud_msg" />
+		    <createentity name="hud_health" behaviour="hud_health" />
+		    <createentity name="hud_ammo" behaviour="hud_ammo" />
+		    <createentity name="hud_inv" behaviour="hud_inv" />
+		    <createentity name="hud_msg" behaviour="hud_msg" />
 		</event>
 	    </script>
 
@@ -625,10 +624,10 @@
 	</addon>
 
     	<addon plugin="cel.addons.celentity" entityname="exit_watcher" >
-	    <behaviour layer="blxml" name="exit_watcher" />
+	    <behaviour name="exit_watcher" />
 	</addon>
     	<addon plugin="cel.addons.celentity" entityname="hud_system" >
-	    <behaviour layer="blxml" name="hud_system" />
+	    <behaviour name="hud_system" />
 	    <propclass name="pcquest" tag="health" >
 		<action name="NewQuest">
 		    <par name="name" string="listenproperty" />
@@ -657,6 +656,6 @@
 	    </propclass>
 	</addon>
     	<addon plugin="cel.addons.celentity" entityname="crosshair" >
-	    <behaviour layer="blxml" name="crosshair" />
+	    <behaviour name="crosshair" />
 	</addon>
 </world>

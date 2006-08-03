@@ -7,6 +7,8 @@ The history order is reversed so that new features are at the top.
 	- Jorrit removed the cc game manager from C++ behaviour layer
 	  and rewrote it in XML.
 	- Jorrit changed CC to use the new pcdamage from CEL.
+	- Jorrit completely removed the CC behaviour layer. It only
+	  uses XML behaviours now.
 31-Jul-2006
 	- Jorrit cleaned up a lot more code from CC. The player behaviour
 	  has now been ported to XML.
