@@ -166,26 +166,7 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
   // configs). In addition it also supports specifying plugins on the
   // commandline.
   if (!celInitializer::RequestPlugins (object_reg,
-  	CS_REQUEST_VFS,
-	CS_REQUEST_OPENGL3D,
-	CS_REQUEST_ENGINE,
-	CS_REQUEST_FONTSERVER,
-	CS_REQUEST_IMAGELOADER,
-	CS_REQUEST_LEVELLOADER,
-	CS_REQUEST_REPORTER,
-	CS_REQUEST_REPORTERLISTENER,
-	CS_REQUEST_PLUGIN ("crystalspace.documentsystem.xmlread",
-	  iDocumentSystem),
-	CS_REQUEST_PLUGIN ("cel.physicallayer", iCelPlLayer),
-	CS_REQUEST_PLUGIN ("cel.persistence.classic", iCelPersistence),
-	CS_REQUEST_PLUGIN ("cel.addons.celentity", iEntityLoader),
-	CS_REQUEST_PLUGIN ("crystalspace.collisiondetection.opcode",
-	  iCollideSystem),
-	CS_REQUEST_PLUGIN("crystalspace.sndsys.element.loader",
-	  iSndSysLoader),
-	CS_REQUEST_PLUGIN("crystalspace.sndsys.renderer.software",
-	  iSndSysRenderer),
-	CS_REQUEST_END))
+  	CS_REQUEST_VFS, CS_REQUEST_END))
     return ReportError ("Can't initialize plugins!");
 
   csBaseEventHandler::Initialize(GetObjectRegistry());
