@@ -7,6 +7,7 @@ The history order is reversed so that new features are at the top.
 	- Jorrit more modularized the CC game control system.
 	- Jorrit moved preloads and mounts to the CC game control
 	  zone manager.
+	- Jorrit did more cleanups. Will it ever end!
 3-Aug-2006
 	- Jorrit removed the cc game manager from C++ behaviour layer
 	  and rewrote it in XML.

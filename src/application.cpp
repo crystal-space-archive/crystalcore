@@ -80,34 +80,11 @@ CrystalCore::~CrystalCore ()
 {
 }
 
-bool CrystalCore::CreateGameManager ()
-{
-  // @@@ Configure!
-  const char* leveldir = "/this/data";
-  const char* gamemgrfile = "gamemanager.xml";
-  if (!vfs->ChDirAuto (leveldir, 0, 0, gamemgrfile))
-    return false;
-  if (!loader->LoadMapFile (gamemgrfile, false))
-    return false;
-
-  return true;
-}
-
-void CrystalCore::ProcessFrame ()
-{
-  // We let the CEL entity system do this so there is nothing here.
-}
-
 void CrystalCore::FinishFrame ()
 {
   // Just tell the 3D renderer that everything has been rendered.
   g3d->FinishDraw ();
   g3d->Print (0);
-}
-
-bool CrystalCore::OnKeyboard (iEvent &ev)
-{
-  return false;
 }
 
 bool CrystalCore::OnInitialize (int argc, char* argv[])
@@ -117,33 +94,17 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
   	iCommandLineParser);
   cmdline->AddOption ("silent", "true");
 
-  // Setup config manager sets up an application specific configuration
-  // file. In that config file we can add various tweaks and other
-  // options for the game.
-  // @@@ /this is not good! Need to fix! Much better would be to mount a
-  // virtual path at $* (application resource directory), and read the file
-  // from that location.
+  // @@@ Don't use /this!
   if (!csInitializer::SetupConfigManager (object_reg, "/this/crystalcore.cfg", 
       GetApplicationName ()))
     return ReportError ("Can't initialize configuration manager!");
 
-  // RequestPlugins() will load all plugins we specify. We call
-  // celInitializer::RequestPlugins() rather than
-  // csInitializer::RequestPlugins() in order to ensure that SCF also scans the
-  // CEL plugin directories (as well as the CS plugin directories).  In
-  // addition it will also check if there are plugins that need to be loaded
-  // from the config system (both the application config and CS or global
-  // configs). In addition it also supports specifying plugins on the
-  // commandline.
   if (!celInitializer::RequestPlugins (object_reg,
   	CS_REQUEST_VFS, CS_REQUEST_END))
     return ReportError ("Can't initialize plugins!");
 
   csBaseEventHandler::Initialize(GetObjectRegistry());
 
-  // Now we need to setup an event handler for our application.
-  // Crystal Space is fully event-driven. Everything (except for this
-  // initialization) happens in an event.
   if (!RegisterQueue (object_reg, csevAllEvents (object_reg)))
     return ReportError ("Can't setup event handler!");
 
@@ -162,62 +123,23 @@ void CrystalCore::OnExit ()
 
 bool CrystalCore::Application ()
 {
-  // Open the main system. This will open all the previously loaded plug-ins.
-  // i.e. all windows will be opened.
   if (!OpenApplication (object_reg))
     return ReportError ("Error opening system!");
 
-  // Now get the pointer to various modules we need. We fetch them
-  // from the object registry. The RequestPlugins() call we did earlier
-  // registered all loaded plugins with the object registry.
   g3d = CS_QUERY_REGISTRY (object_reg, iGraphics3D);
   if (!g3d)
     return ReportError ("Can't find 3D renderer!");
 
-  engine = CS_QUERY_REGISTRY (object_reg, iEngine);
-  if (!engine)
-    return ReportError ("Can't find 3D engine!");
-
-  loader = CS_QUERY_REGISTRY (object_reg, iLoader);
-  if (!loader)
-    return ReportError ("Can't find the map loader!");
-
-  cdsys = CS_QUERY_REGISTRY (object_reg, iCollideSystem);
-  if (!cdsys)
-    return ReportError ("Can't find the collision detection system!");
-
-  mouse_driver = CS_QUERY_REGISTRY (object_reg, iMouseDriver);
-  if (!mouse_driver)
-    return ReportError ("Can't find the mouse driver!");
-
-  vfs = CS_QUERY_REGISTRY (object_reg, iVFS);
-  if (!vfs)
-    return ReportError ("Can't find the virtual file system!");
-
-  pl = CS_QUERY_REGISTRY (object_reg, iCelPlLayer);
-  if (!pl)
-    return ReportError ("Can't find the CEL physical layer!");
-
-  app_cfg = CS_QUERY_REGISTRY (object_reg, iConfigManager);
-  if (!app_cfg)
-    return ReportError ("Can't find the config manager!");
-
-  // Create the XML behaviour layer.
-  csRef<iPluginManager> plugin_mgr = CS_QUERY_REGISTRY (object_reg,
-  	iPluginManager);
-  csRef<iCelBlLayer> blxml = CS_LOAD_PLUGIN (plugin_mgr,
-      "cel.behaviourlayer.xml", iCelBlLayer);
-  if (!blxml)
-    return ReportError ("Can't load XML behaviour layer!");
-  object_reg->Register (blxml, "iCelBlLayer");
-  pl->RegisterBehaviourLayer (blxml);
-
-  // Create the game manager entity.
-  if (!CreateGameManager ())
+  csRef<iVFS> vfs = csQueryRegistry<iVFS> (object_reg);
+  csRef<iLoader> loader = csQueryRegistry<iLoader> (object_reg);
+  // @@@ Don't use /this!
+  const char* leveldir = "/this/data";
+  const char* gamemgrfile = "gamemanager.xml";
+  if (!vfs->ChDirAuto (leveldir, 0, 0, gamemgrfile))
+    return false;
+  if (!loader->LoadMapFile (gamemgrfile, false))
     return false;
 
-  // This calls the default runloop. This will basically just keep
-  // broadcasting process events to keep the game going.
   Run ();
 
   return true;
