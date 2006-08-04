@@ -111,12 +111,6 @@ bool CrystalCore::OnInitialize (int argc, char* argv[])
   return true;
 }
 
-void CrystalCore::Exit ()
-{
-  csRef<iEventQueue> q = CS_QUERY_REGISTRY (object_reg, iEventQueue);
-  q->GetEventOutlet ()->Broadcast (csevQuit (object_reg));
-}
-
 void CrystalCore::OnExit ()
 {
 }

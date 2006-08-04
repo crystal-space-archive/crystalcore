@@ -70,7 +70,6 @@ private:
 public:
   CrystalCore ();
   virtual ~CrystalCore ();
-  void Exit ();
   virtual void OnExit ();
   virtual bool OnInitialize (int argc, char* argv[]);
   virtual bool Application ();
