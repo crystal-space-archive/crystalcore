@@ -1,5 +1,0 @@
-<entity>
-  <behaviour name="cc_spawn" />
-  <propclass name="pcspawn" />
-</entity>
-
