@@ -1,0 +1,10 @@
+<world>
+  <library file="/cc/entities/explosion_fact.xml" />
+  <library file="/cc/entities/bluelaser_fact.xml" />
+  <library file="/cc/entities/exploding_box.xml" />
+  <library file="/cc/entities/exploding_barrel.xml" />
+  <library file="/cc/entities/medkit_medium.xml" />
+  <library file="assaultrifle.xml" path="/cc/models/weapons" />
+  <library file="ammo.xml" path="/cc/models/ammo" />
+</world>
+

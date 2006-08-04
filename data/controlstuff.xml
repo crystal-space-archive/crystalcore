@@ -1,4 +1,17 @@
 <level name="gamecontrol" description="Crystal Core Game Control">
+    <mount vfs="/cc/entities" real="$(CCDATA)$/models/objects$/" />
+    <mount vfs="/cc/models" real="$(CCDATA)$/models$/" />
+    <mount vfs="/cc/txt" real="$(CCDATA)$/textures$/" />
+    <mount vfs="/cc/levels" real="$(CCDATA)$/levels$/" />
+    <mount vfs="/cc/testlevel" real="$(CCDATA)$/levels$/test$/" />
+    <mount vfs="/cc/lab_in1" real="$(CCDATA)$/levels$/lab_in1.zip" />
+    <mount vfs="/cc/sounds" real="$(CCDATA)$/sounds$/" />
+    <mount vfs="/cc/menu_sounds" real="$(CCDATA)$/sounds$/menu$/" />
+    <mount vfs="/cc/menu_textures" real="$(CCDATA)$/textures$/menu$/" />
+    <mount vfs="/cc/hud_textures" real="$(CCDATA)$/textures$/hud$/" />
+    <mount vfs="/cc/fonts" real="$(CCDATA)$/fonts$/" />
+    <mount vfs="/cc/gamectrl" real="$*data$/" />
+
     <region name="gamecontrol">
     	<map
 		name="screenmanager"
@@ -8,6 +21,10 @@
 		name="player"
 		path="/cc/gamectrl"
 		file="player.xml" />
+    	<map
+		name="preloads"
+		path="/cc/gamectrl"
+		file="preloads.xml" />
     </region>
     <region name="gamecontrol_ingame">
     	<map

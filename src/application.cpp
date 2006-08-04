@@ -83,7 +83,7 @@ CrystalCore::~CrystalCore ()
 bool CrystalCore::CreateGameManager ()
 {
   // @@@ Configure!
-  const char* leveldir = "/cc/gamectrl";
+  const char* leveldir = "/this/data";
   const char* gamemgrfile = "gamemanager.xml";
   if (!vfs->ChDirAuto (leveldir, 0, 0, gamemgrfile))
     return false;
@@ -160,53 +160,6 @@ void CrystalCore::OnExit ()
 {
 }
 
-bool CrystalCore::ProcessMounts ()
-{
-  csRef<iConfigIterator> it = app_cfg->Enumerate ("CrystalCore.Mount.");
-  if (it)
-    while (it->Next ())
-    {
-      const char* vp = it->GetKey (true);
-      csString virtualpath = "/";
-      virtualpath += vp;
-      vfs->Mount (virtualpath, it->GetStr ());
-    }
-
-  return true;
-}
-
-bool CrystalCore::ProcessPreLoads ()
-{
-  csRef<iConfigIterator> it = app_cfg->Enumerate ("CrystalCore.Preload.");
-  if (it)
-  {
-    iRegion* preload_region = engine->CreateRegion ("cc_preloads");
-    while (it->Next ())
-    {
-      csString key = it->GetKey (true);
-      iBase* result;
-      csString filename = it->GetStr ();
-      key = "CrystalCore.PreloadPath."+key;
-      const char* path = app_cfg->GetStr (key, 0);
-      if (path)
-      {
-        vfs->PushDir (path);
-      }
-      if (!loader->Load (filename, result, preload_region, false, true))
-      {
-	return ReportError ("Error loading '%s'!", (const char*)filename);
-      }
-      if (path)
-      {
-        vfs->PopDir ();
-      }
-    }
-    engine->PrecacheDraw (preload_region);
-  }
-
-  return true;
-}
-
 bool CrystalCore::Application ()
 {
   // Open the main system. This will open all the previously loaded plug-ins.
@@ -258,14 +211,6 @@ bool CrystalCore::Application ()
     return ReportError ("Can't load XML behaviour layer!");
   object_reg->Register (blxml, "iCelBlLayer");
   pl->RegisterBehaviourLayer (blxml);
-
-  // Mount all VFS paths we need from crystalcore.cfg.
-  if (!ProcessMounts ())
-    return false;
-
-  // Preload all models.
-  if (!ProcessPreLoads ())
-    return false;
 
   // Create the game manager entity.
   if (!CreateGameManager ())
