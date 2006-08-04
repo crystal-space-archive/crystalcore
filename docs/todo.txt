@@ -1,8 +1,0 @@
-- Add a visual indicator arround the current selected item in inventory (i.e. the
-  middle inventory slot).
-- Message system for in game messages ('object to heavy', 'can't pick up', 'can't use', ...)
-  Also for quest messages.
-- Pause button for in game.
-- When game is not focused it shouldn't attempt to center mouse.
-- Fix background of icons in inventory.
-
