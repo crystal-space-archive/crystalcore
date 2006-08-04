@@ -31,7 +31,7 @@
     <mount vfs="/cc/menu_textures" real="$(CCDATA)$/textures$/menu$/" />
     <mount vfs="/cc/hud_textures" real="$(CCDATA)$/textures$/hud$/" />
     <mount vfs="/cc/fonts" real="$(CCDATA)$/fonts$/" />
-    <mount vfs="/cc/gamectrl" real="$*data$/" />
+    <mount vfs="/cc/gamectrl" real="$.$/data$/" />
 
     <!-- ----------------------------
       - Global region.
