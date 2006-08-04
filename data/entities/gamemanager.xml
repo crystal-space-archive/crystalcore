@@ -6,6 +6,7 @@
 	<script name="cc_gamemanager">
 	  <event name="init">
 	    <var name="explosion_number" value="0" />
+	    <expr eval="cc_screenmanager::cc_switchscreen(screen=start)" />
 	  </event>
 
 	  <!--
@@ -69,10 +70,13 @@
     <addon plugin="cel.addons.celentity" entityname="ent_gamemanager">
       <propclass name="pczonemanager">
 	<action name="SetLoadingMode">
-	  <par name="mode" string="loadall" />
+	  <par name="mode" string="normal" />
 	</action>
 	<action name="Load">
 	  <par name="file" string="controlstuff.xml" />
+	</action>
+	<action name="ActivateRegion">
+	  <par name="region" string="gamecontrol_outgame" />
 	</action>
       </propclass>
       <behaviour name="cc_gamemanager" />

@@ -819,6 +819,5 @@
     	<addon plugin="cel.addons.celentity" entityname="menu" >
 	    <behaviour name="menu" />
 	</addon>
-
     </sector>
 </world>

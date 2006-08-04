@@ -8,19 +8,27 @@
 		name="player"
 		path="/cc/gamectrl"
 		file="player.xml" />
-	      <!--
-    	<map
-		name="startmenu"
-		path="/cc/menu"
-		file="startmenu.xml" />
+    </region>
+    <region name="gamecontrol_ingame">
     	<map
 		name="gamemenu"
-		path="/cc/menu"
+		path="/cc/gamectrl"
 		file="gamemenu.xml" />
-	      -->
     </region>
-    <zone name="gamecontrol">
+    <region name="gamecontrol_outgame">
+    	<map
+		name="startmenu"
+		path="/cc/gamectrl"
+		file="startmenu.xml" />
+    </region>
+
+    <zone name="gamecontrol_outgame">
     	<region>gamecontrol</region>
+    	<region>gamecontrol_outgame</region>
+    </zone>
+    <zone name="gamecontrol_ingame">
+    	<region>gamecontrol</region>
+    	<region>gamecontrol_ingame</region>
     </zone>
 </level>
 
