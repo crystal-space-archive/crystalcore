@@ -65,7 +65,6 @@
 #include "propclass/zone.h"
 #include "propclass/prop.h"
 #include "propclass/timer.h"
-#include "tools/entityloader.h"
 
 // CC Includes
 #include "application.h"
@@ -85,18 +84,6 @@ bool CrystalCore::CreateGameManager ()
 {
   // @@@ Configure!
   const char* leveldir = "/cc/gamectrl";
-  const char* levelfile = "screenmanager.xml";
-  if (!vfs->ChDirAuto (leveldir, 0, 0, levelfile))
-    return false;
-  if (!loader->LoadMapFile (levelfile, false))
-    return false;
-
-  const char* playerfile = "player.xml";
-  if (!vfs->ChDirAuto (leveldir, 0, 0, playerfile))
-    return false;
-  if (!loader->LoadMapFile (playerfile, false))
-    return false;
-
   const char* gamemgrfile = "gamemanager.xml";
   if (!vfs->ChDirAuto (leveldir, 0, 0, gamemgrfile))
     return false;
@@ -120,23 +107,6 @@ void CrystalCore::FinishFrame ()
 
 bool CrystalCore::OnKeyboard (iEvent &ev)
 {
-  // We got a keyboard event.
-  if (csKeyEventHelper::GetEventType (&ev) == csKeyEventTypeDown)
-  {
-    // The user pressed a key (as opposed to releasing it).
-#if 0
-    utf32_char code = csKeyEventHelper::GetCookedCode (&ev);
-    if (code == CSKEY_ESC)
-    {
-      // The user pressed escape. For now we will simply exit the
-      // application. The proper way to quit a Crystal Space application
-      // is by broadcasting a cscmdQuit event. That will cause the
-      // main runloop to stop. To do that we get the event queue from
-      // the object registry and then post the event.
-      Exit ();
-    }
-#endif
-  }
   return false;
 }
 
@@ -203,36 +173,6 @@ bool CrystalCore::ProcessMounts ()
     }
 
   return true;
-}
-
-bool CrystalCore::CheckMountVersions ()
-{
-  bool success = true;
-  csRef<iConfigIterator> it = app_cfg->Enumerate ("CrystalCore.TestVersion.");
-  if (it)
-    while (it->Next ())
-    {
-      const char* vp = it->GetKey (true);
-      csString virtualpath = "/vertest/";
-      virtualpath += vp;
-      virtualpath += "/version.txt";
-      csRef<iDataBuffer> buf = vfs->ReadFile (virtualpath);
-      int version = -1;
-      if (buf) sscanf (buf->GetData (), "%d", &version);
-      int desired_version;
-      sscanf (it->GetStr (), "%d", &desired_version);
-      if (desired_version != version)
-      {
-        success = false;
-        ReportError (
-	  "Version mismatch for '%s.zip': wanted %d but found %d!\n"
-	  "Get the proper version from:\n"
-	  "http://www.crystalspace3d.org/support/crystalcore/",
-	  it->GetKey (true), desired_version, version);
-      }
-    }
-
-  return success;
 }
 
 bool CrystalCore::ProcessPreLoads ()
@@ -309,49 +249,6 @@ bool CrystalCore::Application ()
   if (!app_cfg)
     return ReportError ("Can't find the config manager!");
 
-  entityloader = CS_QUERY_REGISTRY (object_reg, iEntityLoader);
-  if (!entityloader)
-    return ReportError ("Can't find the CEL entity loader!");
-
-  // For CEL we also need to load all property class factories that
-  // we will need in the game.
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.timer"))
-    return ReportError ("Error loading pctimer factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.defaultcamera"))
-    return ReportError ("Error loading pcdefaultcamera factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.mesh"))
-    return ReportError ("Error loading pcmesh factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.solid"))
-    return ReportError ("Error loading pcsolid factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.linmove"))
-    return ReportError ("Error loading pclinmove factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.pccommandinput"))
-    return ReportError ("Error loading pccommandinput factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.colldet"))
-    return ReportError ("Error loading pccolldet factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.actormove"))
-    return ReportError ("Error loading pcactormove factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.npcmove"))
-    return ReportError ("Error loading pcnpcmove factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.zonemanager"))
-    return ReportError ("Error loading pczonemanager factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.trigger"))
-    return ReportError ("Error loading trigger factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.awswindow"))
-    return ReportError ("Error loading awswindow factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.quest"))
-    return ReportError ("Error loading quest factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.inventory"))
-    return ReportError ("Error loading inventory factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.characteristics"))
-    return ReportError ("Error loading characteristics factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.projectile"))
-    return ReportError ("Error loading projectile factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.soundsource"))
-    return ReportError ("Error loading soundsource factory!");
-  if (!pl->LoadPropertyClassFactory ("cel.pcfactory.damage"))
-    return ReportError ("Error loading damage factory!");
-
   // Create the XML behaviour layer.
   csRef<iPluginManager> plugin_mgr = CS_QUERY_REGISTRY (object_reg,
   	iPluginManager);
@@ -364,10 +261,6 @@ bool CrystalCore::Application ()
 
   // Mount all VFS paths we need from crystalcore.cfg.
   if (!ProcessMounts ())
-    return false;
-
-  // Check if all zip files have the right version.
-  if (!CheckMountVersions ())
     return false;
 
   // Preload all models.

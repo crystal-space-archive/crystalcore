@@ -621,12 +621,17 @@
 		    <call event="show_inventory" />
 		</event>
 	    </script>
+
+	    <script name="gamemenu">
+	      <event name="init">
+		<createentity name="exit_watcher" behaviour="exit_watcher" />
+		<createentity name="hud_system" template="hud_system_tpl" />
+		<createentity name="crosshair" behaviour="crosshair" />
+	      </event>
+	    </script>
 	</addon>
 
-    	<addon plugin="cel.addons.celentity" entityname="exit_watcher" >
-	    <behaviour name="exit_watcher" />
-	</addon>
-    	<addon plugin="cel.addons.celentity" entityname="hud_system" >
+    	<addon plugin="cel.addons.celentitytpl" entityname="hud_system_tpl" >
 	    <behaviour name="hud_system" />
 	    <propclass name="pcquest" tag="health" >
 		<action name="NewQuest">
@@ -655,7 +660,8 @@
 		<property name="state" string="init" />
 	    </propclass>
 	</addon>
-    	<addon plugin="cel.addons.celentity" entityname="crosshair" >
-	    <behaviour name="crosshair" />
+
+    	<addon plugin="cel.addons.celentity" entityname="gamemenu" >
+	    <behaviour name="gamemenu" />
 	</addon>
 </world>

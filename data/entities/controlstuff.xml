@@ -1,0 +1,26 @@
+<level name="gamecontrol" description="Crystal Core Game Control">
+    <region name="gamecontrol">
+    	<map
+		name="screenmanager"
+		path="/cc/gamectrl"
+		file="screenmanager.xml" />
+    	<map
+		name="player"
+		path="/cc/gamectrl"
+		file="player.xml" />
+	      <!--
+    	<map
+		name="startmenu"
+		path="/cc/menu"
+		file="startmenu.xml" />
+    	<map
+		name="gamemenu"
+		path="/cc/menu"
+		file="gamemenu.xml" />
+	      -->
+    </region>
+    <zone name="gamecontrol">
+    	<region>gamecontrol</region>
+    </zone>
+</level>
+

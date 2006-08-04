@@ -1,6 +1,7 @@
 <world>
     <addon plugin="cel.addons.xmlscripts">
         <pcfactory>cel.pcfactory.properties</pcfactory>
+        <pcfactory>cel.pcfactory.zonemanager</pcfactory>
 
 	<script name="cc_gamemanager">
 	  <event name="init">
@@ -66,7 +67,15 @@
     </addon>
 
     <addon plugin="cel.addons.celentity" entityname="ent_gamemanager">
-        <behaviour name="cc_gamemanager" />
+      <propclass name="pczonemanager">
+	<action name="SetLoadingMode">
+	  <par name="mode" string="loadall" />
+	</action>
+	<action name="Load">
+	  <par name="file" string="controlstuff.xml" />
+	</action>
+      </propclass>
+      <behaviour name="cc_gamemanager" />
     </addon>
 
 </world>

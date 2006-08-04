@@ -6,6 +6,17 @@
 
     <addon plugin="cel.addons.xmlscripts">
         <pcfactory>cel.pcfactory.properties</pcfactory>
+        <pcfactory>cel.pcfactory.defaultcamera</pcfactory>
+        <pcfactory>cel.pcfactory.mesh</pcfactory>
+        <pcfactory>cel.pcfactory.linmove</pcfactory>
+        <pcfactory>cel.pcfactory.actormove</pcfactory>
+        <pcfactory>cel.pcfactory.pccommandinput</pcfactory>
+        <pcfactory>cel.pcfactory.inventory</pcfactory>
+        <pcfactory>cel.pcfactory.colldet</pcfactory>
+        <pcfactory>cel.pcfactory.characteristics</pcfactory>
+        <pcfactory>cel.pcfactory.quest</pcfactory>
+        <pcfactory>cel.pcfactory.projectile</pcfactory>
+        <pcfactory>cel.pcfactory.damage</pcfactory>
 
 	<script name="cc_player">
 	  <event name="init">

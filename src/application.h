@@ -104,16 +104,6 @@ private:
   csRef<iCelPlLayer> pl;
 
   /**
-   * A pointer to our own behaviour layer.
-   */
-  csRef<iCelBlLayer> bl;
-
-  /**
-   * The entity loader.
-   */
-  csRef<iEntityLoader> entityloader;
-
-  /**
    * Setup everything that needs to be rendered on screen. This routine
    * is called from the event handler in response to a cscmdProcess
    * broadcast message.
@@ -138,11 +128,6 @@ private:
    * on error (error already reported).
    */
   bool ProcessMounts ();
-
-  /**
-   * Check the version numbers of the data files.
-   */
-  bool CheckMountVersions ();
 
   /**
    * Process all models to preload in the application config. Returns false

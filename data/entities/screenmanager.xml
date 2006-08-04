@@ -1,6 +1,8 @@
 <world>
     <addon plugin="cel.addons.xmlscripts">
         <pcfactory>cel.pcfactory.properties</pcfactory>
+        <pcfactory>cel.pcfactory.zonemanager</pcfactory>
+        <pcfactory>cel.pcfactory.timer</pcfactory>
 
 	<script name="cc_screenmanager">
 	  <event name="init">
