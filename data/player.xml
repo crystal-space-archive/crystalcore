@@ -18,6 +18,11 @@
         <pcfactory>cel.pcfactory.projectile</pcfactory>
         <pcfactory>cel.pcfactory.damage</pcfactory>
 
+	<!-- ----------------------------
+	  - The player script.
+	  -
+	  - This script is attached to the 'ent_player' entity.
+	  -  ---------------------------- -->
 	<script name="cc_player">
 	  <event name="init">
 	    <createpropclass name="pcdefaultcamera" />
@@ -35,8 +40,8 @@
 	  <!--
 	    - Parse a config vector3.
 	    - Parameters:
-	    -    key = key name
-	    -    def = default value
+	    -    @key = key name
+	    -    @def = default value
 	    -->
 	  <event name="getcfgvector">
 	    <lvar name="vec" value="config(@key,@def)" />
@@ -47,10 +52,10 @@
 
 	  <!--
 	    - Bind a key based on config.
-	    -   cfg = config key name
-	    -   def = default
-	    -   action = action name
-	    -   doalt = true or false to do alternate
+	    -    @cfg = config key name
+	    -    @def = default
+	    -    @action = action name
+	    -    @doalt = true or false to do alternate
 	    -->
 	  <event name="bind">
 	    <lvar name="event" value="config('CrystalCore.Keys.'+@cfg,@def)" />
@@ -259,19 +264,19 @@
 	    <if eval="#dist>=?max_pickuprange"> <stop /> </if>
 	    <lvar name="pcchar" value="pc(?ent,pccharacteristics)" />
 	    <if eval="!#pcchar">
-	      <expr eval="hud_msg::cc_showmsg(msg='You cannot pick up this item!',time=0)" />
+	      <expr eval="ent_hud_msg::cc_showmsg(msg='You cannot pick up this item!',time=0)" />
 	      <stop />
 	    </if>
 	    <default propclass="#pcchar" />
 	    <if eval="!HasCharacteristic{name=weight}">
-	      <expr eval="hud_msg::cc_showmsg(msg='You cannot pick up this item (no weight)!',time=0)" />
+	      <expr eval="ent_hud_msg::cc_showmsg(msg='You cannot pick up this item (no weight)!',time=0)" />
 	      <stop />
 	    </if>
 
 	    <inventory propclass="pc(pcinventory)" />
 	    <inventory_add child="?ent" />
 	    <if eval="!inventory_in(?ent)">
-	      <expr eval="hud_msg::cc_showmsg(msg='Failed to pick up this item!',time=0)" />
+	      <expr eval="ent_hud_msg::cc_showmsg(msg='Failed to pick up this item!',time=0)" />
 	      <stop />
 	    </if>
 	    <sound name="pickup" volume="?inv_volume" />

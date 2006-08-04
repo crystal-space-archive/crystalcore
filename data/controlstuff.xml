@@ -1,3 +1,24 @@
+<!--
+  - This zonemanager definition is loaded at the start of Crystal Core
+  - and controls the loading of all major entities that control game
+  - logic and startup menu. It also takes care of handling the
+  - start and game menus. To do that it manages three different regions:
+  -     'gamecontrol': things that have to be in memory all the time.
+  -     'gamecontrol_ingame': things that have to be in memory when
+  -           in game.
+  -     'gamecontrol_outgame': things that have to be in memory when
+  -           not in game.
+  -
+  - There are two zones. One zone is for ingame and contains the regions
+  - 'gamecontrol' and 'gamecontrol_ingame'. The other zone is for outgame
+  - and contains the regions 'gamecontrol' and 'gamecontrol_outgame'.
+  -
+  - This zonemanager works with manual activation of the appropriate
+  - region. So there is no camera or mesh that is being followed.
+  -
+  - This zonemanager is attached to 'ent_gamemanager' which is the first
+  - entity that is created on startup of Crystal Core.
+  -->
 <level name="gamecontrol" description="Crystal Core Game Control">
     <mount vfs="/cc/entities" real="$(CCDATA)$/models/objects$/" />
     <mount vfs="/cc/models" real="$(CCDATA)$/models$/" />
@@ -12,26 +33,48 @@
     <mount vfs="/cc/fonts" real="$(CCDATA)$/fonts$/" />
     <mount vfs="/cc/gamectrl" real="$*data$/" />
 
+    <!-- ----------------------------
+      - Global region.
+      -  ---------------------------- -->
     <region name="gamecontrol">
+        <!--
+	  - This is the screenmanager which is responsible for managing
+	  - the current screen in game (start menu, game screen, highscores, ...).
+	  -->
     	<map
 		name="screenmanager"
 		path="/cc/gamectrl"
 		file="screenmanager.xml" />
+        <!--
+	  - This is the player script.
+	  -->
     	<map
 		name="player"
 		path="/cc/gamectrl"
 		file="player.xml" />
+        <!--
+	  - This is a simple map file containing library references to all
+	  - models we want to preload at startup.
+	  -->
     	<map
 		name="preloads"
 		path="/cc/gamectrl"
 		file="preloads.xml" />
     </region>
+
+    <!-- ----------------------------
+      - In game region.
+      -  ---------------------------- -->
     <region name="gamecontrol_ingame">
     	<map
 		name="gamemenu"
 		path="/cc/gamectrl"
 		file="gamemenu.xml" />
     </region>
+
+    <!-- ----------------------------
+      - Out game region.
+      -  ---------------------------- -->
     <region name="gamecontrol_outgame">
     	<map
 		name="startmenu"

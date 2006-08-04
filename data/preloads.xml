@@ -1,3 +1,7 @@
+<!--
+  - Add all models or entity templates here that you want to have in memory
+  - at startup of Crystal Core. Every file mentioned here should be a library.
+  -->
 <world>
   <library file="/cc/entities/explosion_fact.xml" />
   <library file="/cc/entities/bluelaser_fact.xml" />

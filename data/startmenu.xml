@@ -84,8 +84,8 @@
 		    <if eval="?cc_uivol>0.01">
 		        <sound name="ccintro" loop="false" volume="?cc_uivol" />
 		    </if>
-		    <createentity name="background" behaviour="menu_bg" />
-		    <createentity name="start_menu" behaviour="start_menu" />
+		    <createentity name="ent_background" behaviour="cc_menu_bg" />
+		    <createentity name="ent_startmenu" behaviour="cc_startmenu" />
 		</event>
 	    </script>
 
@@ -188,7 +188,7 @@
 	            <property id="propid(x)" value="#x5" />
 	            <property id="propid(width)" value="30000" />
 	            <property id="propid(height)" value="14000" />
-	            <property id="propid(text_font_size)" value="background::calc_font_size_bigger()" />
+	            <property id="propid(text_font_size)" value="ent_background::calc_font_size_bigger()" />
 	            <property id="propid(text_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
 		    <property id="propid(text_offset)" value="[1000,1000]" />
 		</event>
@@ -509,7 +509,7 @@
 		    	<if eval="?exit_event_counter<=0">
 		            <action propclass="pc(pctimer)" id="actid(Clear)" />
 			    <if eval="strsub(?exit_event,0,5)=='MENU_'">
-			    	<lvar name="menu" value="strsub(?exit_event,5,1000)" />
+			    	<lvar name="menu" value="'cc_'+strsub(?exit_event,5,1000)" />
 				<expr eval="destroymenu()" />
 				<destroyentity name="ent()" />
 				<createentity name="#menu" behaviour="#menu" />
@@ -538,7 +538,7 @@
 		</event>
 	    </script>
 
-	    <script name="start_menu">
+	    <script name="cc_startmenu">
 		<superscript name="menu_container" />
 	        <event name="init">
 		    <super />
@@ -562,32 +562,32 @@
 		<superscript name="menu_container" />
 	        <event name="init">
 		    <super />
-		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='BACK',event=MENU_startmenu)" />
 		</event>
 	    </script>
 	    -->
 
-	    <script name="newgame_menu">
+	    <script name="cc_newgame_menu">
 		<superscript name="menu_container" />
 	        <event name="init">
 		    <super />
 		    <expr eval="createitem(text='START',event=cc_startgame)" />
 		    <expr eval="createitem(text='TEST',event=cc_starttest)" />
-		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='BACK',event=MENU_startmenu)" />
 		</event>
 	    </script>
 
-	    <script name="loadgame_menu">
+	    <script name="cc_loadgame_menu">
 		<superscript name="menu_container" />
 	        <event name="init">
 		    <super />
 		    <expr eval="createitem(text='LOAD',event=MENU_notimplemented_menu)" />
 		    <expr eval="createitem(text='DELETE',event=MENU_notimplemented_menu)" />
-		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='BACK',event=MENU_startmenu)" />
 		</event>
 	    </script>
 
-	    <script name="settings_menu">
+	    <script name="cc_settings_menu">
 		<superscript name="menu_container" />
 	        <event name="init">
 		    <super />
@@ -595,15 +595,15 @@
 		    <expr eval="createitem(text='CONTROLS',event=MENU_controls_menu)" />
 		    <expr eval="createitem(text='DISPLAY',event=MENU_display_menu)" />
 		    <expr eval="createitem(text='SOUND',event=MENU_sound_menu)" />
-		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='BACK',event=MENU_startmenu)" />
 		</event>
 	    </script>
 
-	    <script name="credits_menu">
+	    <script name="cc_credits_menu">
 		<superscript name="menu_container" />
 	        <event name="init">
 		    <super />
-		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='BACK',event=MENU_startmenu)" />
 		    <createentity name="credits" behaviour="menu_credits" />
 		</event>
 
@@ -613,7 +613,7 @@
 		</event>
 	    </script>
 
-	    <script name="controls_menu">
+	    <script name="cc_controls_menu">
 		<superscript name="menu_container" />
 	        <event name="init">
 		    <super />
@@ -625,7 +625,7 @@
 		</event>
 	    </script>
 
-	    <script name="sound_menu">
+	    <script name="cc_sound_menu">
 		<superscript name="menu_container" />
 	        <event name="init">
 		    <super />
@@ -637,7 +637,7 @@
 		</event>
 	    </script>
 
-	    <script name="display_menu">
+	    <script name="cc_display_menu">
 		<superscript name="menu_container" />
 	        <event name="init">
 		    <super />
@@ -649,11 +649,11 @@
 		</event>
 	    </script>
 
-	    <script name="notimplemented_menu">
+	    <script name="cc_notimplemented_menu">
 		<superscript name="menu_container" />
 	        <event name="init">
 		    <super />
-		    <expr eval="createitem(text='BACK',event=MENU_start_menu)" />
+		    <expr eval="createitem(text='BACK',event=MENU_startmenu)" />
 		    <createentity name="notimplemented" behaviour="menu_notimplemented" />
 		</event>
 
@@ -776,7 +776,7 @@
 		</event>
 	    </script>
 
-	    <script name="menu_bg">
+	    <script name="cc_menu_bg">
 		<event name="calc_font_size">
 		    <lvar name="sw" value="scr_width()" />
 		    <if eval="#sw<=640"> <return value="12.0" /> </if>

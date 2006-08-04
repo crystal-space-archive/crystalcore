@@ -3,31 +3,38 @@
         <pcfactory>cel.pcfactory.properties</pcfactory>
         <pcfactory>cel.pcfactory.zonemanager</pcfactory>
 
+	<!--
+	  - This is the central game manager of Crystal Core.
+	  - This script manages all game global control stuff that
+	  - is relevant both (or either) for ingame and outgame situations.
+	  -
+	  - This script is attached to the 'ent_gamemanager' entity.
+	  -->
 	<script name="cc_gamemanager">
 	  <event name="init">
 	    <var name="explosion_number" value="0" />
-	    <expr eval="cc_screenmanager::cc_switchscreen(screen=start)" />
+	    <expr eval="ent_screenmanager::cc_switchscreen(screen=start)" />
 	  </event>
 
 	  <!--
 	    - Start the game.
 	    -->
 	  <event name="cc_startgame">
-	    <expr eval="cc_screenmanager::cc_switchscreen(screen=game)" />
+	    <expr eval="ent_screenmanager::cc_switchscreen(screen=game)" />
 	  </event>
 
 	  <!--
 	    - Start the test game.
 	    -->
 	  <event name="cc_starttest">
-	    <expr eval="cc_screenmanager::cc_switchscreen(screen=test)" />
+	    <expr eval="ent_screenmanager::cc_switchscreen(screen=test)" />
 	  </event>
 
 	  <!--
 	    - Exit the game.
 	    -->
 	  <event name="cc_exitgame">
-	    <expr eval="cc_screenmanager::cc_switchscreen(screen=start)" />
+	    <expr eval="ent_screenmanager::cc_switchscreen(screen=start)" />
 	  </event>
 
 	  <!--
@@ -38,23 +45,11 @@
 	  </event>
 
 	  <!--
-	    - Send out area damage.
-	    - Parameters:
-	    -    - amount: amount of damage
-	    -    - source: name of the source entity causing the damage
-	    -    - sector: sector where the damage originates
-	    -    - position: position where the damage origates
-	    -    - type: type of damage (one of 'cc_damage_...')
-	    -->
-	  <event name="cc_areadamage">
-	  </event>
-
-	  <!--
 	    - Create an explosion.
-	    -    - amount: amount of damage
-	    -    - source: source entity name generating the explosion
-	    -    - sector: sector where the damage originates
-	    -    - position: position where the damage origates
+	    -    @amount: amount of damage
+	    -    @source: source entity name generating the explosion
+	    -    @sector: sector where the damage originates
+	    -    @position: position where the damage origates
 	    -->
 	  <event name="cc_explosion">
 	    <var name="explosion_number" value="?explosion_number+1" />
@@ -67,6 +62,11 @@
 	</script>
     </addon>
 
+    <!--
+      - The global game manager entity. This is the first entity that is created by
+      - Crystal Core. It contains a zone manager that is responsible for loading
+      - ingame and outgame control stuff and also contains the 'cc_gamemanager' script.
+      -->
     <addon plugin="cel.addons.celentity" entityname="ent_gamemanager">
       <propclass name="pczonemanager">
 	<action name="SetLoadingMode">

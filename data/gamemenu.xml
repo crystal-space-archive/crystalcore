@@ -27,12 +27,13 @@
     </sounds>
 
     	<addon plugin="cel.addons.questdef">
-	    <!-- Parameters for this quest:
+	    <!--
+	      Parameters for this quest:
 	         $entity: we are listening for property changes on that entity.
 	         $prop: we are listening for property changes on that property.
 	         $message_ent: we will send a message to this entity.
 	         $message: we will send this message to the $message_ent.
-		 -->
+	      -->
 	    <quest name="listenproperty">
 	    	<state name="init">
 		    <trigger type="propertychange">
@@ -43,13 +44,14 @@
 		</state>
 	    </quest>
 
-	    <!-- Listen to inventory of player and notify hud_inv entity.
-		 -->
+	    <!--
+	      Listen to inventory of player and notify hud_inv entity.
+	      -->
 	    <quest name="listeninventory">
 	    	<state name="init">
 		    <trigger type="inventory">
 		    	<fireon entity="ent_player" />
-			<reward type="message" entity="hud_inv" id="cc_inventorychange" />
+			<reward type="message" entity="ent_hud_inv" id="cc_inventorychange" />
 		    	<reward type="newstate" state="init" />
 		    </trigger>
 		</state>
@@ -59,7 +61,7 @@
     	<addon plugin="cel.addons.xmlscripts">
 	    <pcfactory>cel.pcfactory.pccommandinput</pcfactory>
 
-	    <script name="crosshair">
+	    <script name="cc_crosshair">
 	        <event name="init">
 	            <createpropclass name="pcbillboard" />
 		    <default propclass="pc(pcbillboard)" />
@@ -72,7 +74,7 @@
 		</event>
 	    </script>
 
-	    <script name="exit_watcher">
+	    <script name="cc_exit_watcher">
 	        <event name="init">
 	            <createpropclass name="pccommandinput" />
 		    <default propclass="pc(pccommandinput)" />
@@ -95,7 +97,7 @@
 		</event>
 	    </script>
 
-	    <script name="hud_system">
+	    <script name="cc_hud_system">
 		<event name="calc_font_size">
 		    <lvar name="sw" value="scr_width()" />
 		    <if eval="#sw<=640"> <return value="12.0" /> </if>
@@ -116,14 +118,14 @@
 		</event>
 
 	        <event name="init">
-		    <createentity name="hud_health" behaviour="hud_health" />
-		    <createentity name="hud_ammo" behaviour="hud_ammo" />
-		    <createentity name="hud_inv" behaviour="hud_inv" />
-		    <createentity name="hud_msg" behaviour="hud_msg" />
+		    <createentity name="ent_hud_health" behaviour="cc_hud_health" />
+		    <createentity name="ent_hud_ammo" behaviour="cc_hud_ammo" />
+		    <createentity name="ent_hud_inv" behaviour="cc_hud_inv" />
+		    <createentity name="ent_hud_msg" behaviour="cc_hud_msg" />
 		</event>
 	    </script>
 
-	    <script name="hud_msg">
+	    <script name="cc_hud_msg">
 	        <event name="init">
 		    <var name="cc_msgcol" value="rgb(.3,.9,.2)" />
 		    <var name="cc_errcol" value="rgb(1.0,0.0,0.0)" />
@@ -139,7 +141,7 @@
 	            <property id="propid(x)" value="15000" />
 	            <property id="propid(y)" value="45000" />
 	            <property id="propid(text_default_fg_color)" value="?cc_msgcol" />
-	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
+	            <property id="propid(text_default_font_size)" value="ent_hud_system::calc_font_size()" />
 	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
 
 	            <createpropclass name="pcbillboard" tag="line1" />
@@ -151,7 +153,7 @@
 	            <property id="propid(x)" value="15000" />
 	            <property id="propid(y)" value="55000" />
 	            <property id="propid(text_default_fg_color)" value="?cc_msgcol" />
-	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
+	            <property id="propid(text_default_font_size)" value="ent_hud_system::calc_font_size()" />
 	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
 
 	            <createpropclass name="pcbillboard" tag="line2" />
@@ -163,7 +165,7 @@
 	            <property id="propid(x)" value="15000" />
 	            <property id="propid(y)" value="65000" />
 	            <property id="propid(text_default_fg_color)" value="?cc_msgcol" />
-	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
+	            <property id="propid(text_default_font_size)" value="ent_hud_system::calc_font_size()" />
 	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
 
 	            <createpropclass name="pctimer" />
@@ -268,7 +270,7 @@
 	        </event>
 	    </script>
 
-	    <script name="hud_health">
+	    <script name="cc_hud_health">
 	        <event name="init">
 	            <createpropclass name="pcbillboard" />
 		    <default propclass="pc(pcbillboard)" />
@@ -279,7 +281,7 @@
 	            <property id="propid(x)" value="15000" />
 	            <property id="propid(y)" value="270000" />
 	            <property id="propid(text_default_fg_color)" value="rgb(.3,.9,.2)" />
-	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
+	            <property id="propid(text_default_font_size)" value="ent_hud_system::calc_font_size()" />
 	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
 
 		    <property id="propid(text)" value="HEALTH" />
@@ -292,7 +294,7 @@
 	            <property id="propid(height)" value="24000" />
 	            <property id="propid(x)" value="15000" />
 	            <property id="propid(y)" value="270000" />
-	            <property id="propid(text_font_size)" value="hud_system::calc_font_size_big()" />
+	            <property id="propid(text_font_size)" value="ent_hud_system::calc_font_size_big()" />
 	            <property id="propid(text_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
 		    <property id="propid(text_offset)" value="[36000,5000]" />
 
@@ -308,7 +310,7 @@
 	        </event>
 	    </script>
 
-	    <script name="hud_ammo">
+	    <script name="cc_hud_ammo">
 	        <event name="init">
 	            <createpropclass name="pcbillboard" />
 		    <default propclass="pc(pcbillboard)" />
@@ -319,7 +321,7 @@
 	            <property id="propid(x)" value="307200-65000-15000" />
 	            <property id="propid(y)" value="270000" />
 	            <property id="propid(text_default_fg_color)" value="rgb(.3,.9,.2)" />
-	            <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
+	            <property id="propid(text_default_font_size)" value="ent_hud_system::calc_font_size()" />
 	            <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
 
 		    <property id="propid(text)" value="AMMO" />
@@ -332,7 +334,7 @@
 	            <property id="propid(height)" value="24000" />
 	            <property id="propid(x)" value="307200-65000-15000" />
 	            <property id="propid(y)" value="270000" />
-	            <property id="propid(text_font_size)" value="hud_system::calc_font_size_big()" />
+	            <property id="propid(text_font_size)" value="ent_hud_system::calc_font_size_big()" />
 	            <property id="propid(text_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
 		    <property id="propid(text_offset)" value="[36000,5000]" />
 
@@ -348,7 +350,7 @@
 	        </event>
 	    </script>
 
-	    <script name="hud_inv">
+	    <script name="cc_hud_inv">
 	        <event name="createempty">
 	            <destroypropclass name="pcbillboard" tag="inv+@n" />
 	            <createpropclass name="pcbillboard" tag="inv+@n" />
@@ -375,7 +377,7 @@
 		    <lvar name="entcnt" value="?li_count[entname(@ent)]" />
 		    <if eval="#entcnt > 1">
 	                <property id="propid(text_default_fg_color)" value="rgb(.3,.9,.2)" />
-	                <property id="propid(text_default_font_size)" value="hud_system::calc_font_size()" />
+	                <property id="propid(text_default_font_size)" value="ent_hud_system::calc_font_size()" />
 	                <property id="propid(text_default_font)" value="'/cc/fonts/Samba is Dead.TTF'" />
 		        <property id="propid(text)" value="#entcnt" />
 		        <property id="propid(text_offset)" value="[1000,1000]" />
@@ -462,7 +464,7 @@
 			    </if>
 			    <lvar name="i" value="#i+1" />
 			</while>
-			<expr eval="hud_msg::cc_showerror(msg='The impossible happened in select_item!',time=100)" />
+			<expr eval="ent_hud_msg::cc_showerror(msg='The impossible happened in select_item!',time=100)" />
 		    	<stop />
 		    </if>
 		    <!-- Item is no longer there. Find a new item to select -->
@@ -501,7 +503,7 @@
 		        <par id="parid(velocity)" value="[0,-.1,0]" />
 		    </action>
 
-		    <expr eval="hud_msg::cc_showmsg(msg='Dropped item '+entname(#dropent),time=0)" />
+		    <expr eval="ent_hud_msg::cc_showmsg(msg='Dropped item '+entname(#dropent),time=0)" />
 		    <call event="ent_player::cc_drop()" />
 		</event>
 
@@ -512,7 +514,7 @@
 		    <if eval="#cnt<=0 || !?inv_selected"> <stop /> </if>
 		    <lvar name="rc" value="(?inv_selected)::cc_use()" />
 		    <if eval="#rc==-1">
-		        <expr eval="hud_msg::cc_showerror(msg='You cannot use '+entname(?inv_selected)+' here!',time=0)" />
+		        <expr eval="ent_hud_msg::cc_showerror(msg='You cannot use '+entname(?inv_selected)+' here!',time=0)" />
 		    </if>
 		    <if eval="#rc>=1">
 		        <!-- Remove item from inventory and select a new item -->
@@ -622,23 +624,23 @@
 		</event>
 	    </script>
 
-	    <script name="gamemenu">
+	    <script name="cc_gamemenu">
 	      <event name="init">
-		<createentity name="exit_watcher" behaviour="exit_watcher" />
-		<createentity name="hud_system" template="hud_system_tpl" />
-		<createentity name="crosshair" behaviour="crosshair" />
+		<createentity name="ent_exit_watcher" behaviour="cc_exit_watcher" />
+		<createentity name="ent_hud_system" template="hud_system_tpl" />
+		<createentity name="ent_crosshair" behaviour="cc_crosshair" />
 	      </event>
 	    </script>
 	</addon>
 
     	<addon plugin="cel.addons.celentitytpl" entityname="hud_system_tpl" >
-	    <behaviour name="hud_system" />
+	    <behaviour name="cc_hud_system" />
 	    <propclass name="pcquest" tag="health" >
 		<action name="NewQuest">
 		    <par name="name" string="listenproperty" />
 		    <par name="entity" string="ent_player" />
 		    <par name="prop" string="cc_health" />
-		    <par name="message_ent" string="hud_health" />
+		    <par name="message_ent" string="ent_hud_health" />
 		    <par name="message" string="showhealth" />
 		</action>
 		<property name="state" string="init" />
@@ -648,7 +650,7 @@
 		    <par name="name" string="listenproperty" />
 		    <par name="entity" string="ent_player" />
 		    <par name="prop" string="cc_ammo" />
-		    <par name="message_ent" string="hud_ammo" />
+		    <par name="message_ent" string="ent_hud_ammo" />
 		    <par name="message" string="showammo" />
 		</action>
 		<property name="state" string="init" />
@@ -661,7 +663,7 @@
 	    </propclass>
 	</addon>
 
-    	<addon plugin="cel.addons.celentity" entityname="gamemenu" >
-	    <behaviour name="gamemenu" />
+    	<addon plugin="cel.addons.celentity" entityname="ent_gamemenu" >
+	    <behaviour name="cc_gamemenu" />
 	</addon>
 </world>
